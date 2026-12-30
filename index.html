@@ -9454,14 +9454,14 @@ const ASK={
   mean(d,done){return["👆 Choose the meaning",div("wc-word",el("span",face(d)),el("b",d.w),ear(d.w)),pick(mix([d,...others(d)]).map(o=>[o.m,o===d,o.w]),done,"long")]},
   word(d,done){return["👆 Choose the word",el("p",(face(d)+" "+d.m).trim(),"wc-q"),pick(options(d).map(w=>[w,w===d.w,w]),done)]},
   // similar word / opposite: the other one of the pair is the trap
-  near(d,done){return family2(d,done,"≈ Choose the SIMILAR word",d.also,d.opp)},
-  opp(d,done){return family2(d,done,"↔ Choose the OPPOSITE",d.opp,d.also)},
+  near(d,done){return family2(d,done,["≈","Choose the ","SIMILAR"," word"],d.also,d.opp)},
+  opp(d,done){return family2(d,done,["↔","Choose the ","OPPOSITE"," word"],d.opp,d.also)},
   gap(d,done,n){return["👆 Complete the sentence",gap(d,n),pick(options(d).map(w=>[w,w===d.w,w]),done)]},
   build(d,done,n){
     const many=d.w.includes(" "),parts=many?d.w.split(" "):d.w.match(d.w.length>7?/.{1,2}/g:/./g);
     const extra=many&&parts.length<5?mix(["up","on","after","over","off","with"].filter(x=>!parts.includes(x))).slice(0,2):[];
     let tiles=mix([...parts,...extra]);if(tiles.join()===parts.join())tiles.reverse();
-    const line=div("wc-line"),bank=div("wc-bank"),check=btn("✓ Check","go",()=>{
+    const line=div("wc-line"+(many?"":" join")),bank=div("wc-bank"),check=btn("✓ Check","go",()=>{
       const made=[...line.children].map(b=>b.textContent).join(many?" ":"");
       line.classList.add(same(made,d)?"right":"wrong");done(same(made,d),"",made)});
     const ready=()=>{check.disabled=line.children.length<parts.length};
@@ -9473,23 +9473,25 @@ const ASK={
     i.onkeydown=e=>{if(e.key==="Enter"&&!i.disabled)check.click()};
     return["✏️ Write the missing word",el("p",d.e+" "+d.m,"wc-m"),gap(d,n),el("p",hintOf(d.w),"wc-hint"),i,check]}
 };
-function family2(d,done,title,good,trap){
+// what is asked (similar or opposite) stands out: its own colour (card class t), a big word in the title and a sign next to the word
+function family2(d,done,[sign,...title],good,trap){
   const g=anyOf(terms(good)),bad=[...(trap?[anyOf(terms(trap))]:[]),...mix(d.ex)].slice(0,3);
-  return[title,div("wc-word",el("span",face(d)),el("b",d.w),ear(d.w)),pick(mix([g,...bad]).map(t=>[t,t===g,t]),done)];
+  return[[sign+" "+title[0],el("strong",title[1]),title[2]],div("wc-word",el("span",face(d)),el("b",d.w),ear(d.w),el("i",sign+" ?","wc-sign")),pick(mix([g,...bad]).map(t=>[t,t===g,t]),done)];
 }
 const pairs=l=>mix(l.filter(d=>d.also||d.opp)).map((d,i)=>({d,t:!d.also||(d.opp&&i%2)?"opp":"near"}));
+const asked=(t,title,parts)=>{const h=how("pick","");h.append(...[].concat(title));return div("card"+(t==="near"||t==="opp"?" ask-"+t:""),h,...parts)};
 function pick(list,done,cls=""){
   const o=div("wc-opts "+cls);
   list.forEach(([t,ok,w])=>{const b=btn(t,"",()=>{b.classList.add("chosen");done(ok,w)});if(ok)b.dataset.right=1;o.append(b)});
   return o;
 }
 // after the answer: the full sentence, the meaning, and what the chosen wrong word means
-function feedback(card,d,n,ok,chosen,next,again){
+function feedback(card,d,n,ok,chosen,next,again,t){
   card.querySelectorAll(".wc-opts button").forEach(b=>{b.disabled=true;if(b.dataset.right)b.classList.add("right");else if(b.classList.contains("chosen"))b.classList.add("wrong")});
   card.querySelectorAll(".wc-bank,.wc-hint,.go,.wc-m").forEach(e=>e.remove());card.querySelectorAll(".wc-line button").forEach(b=>b.disabled=true);
   card.querySelectorAll(".wc-q").forEach(e=>e.remove());
-  const o=chosen&&!ok&&chosen!==d.w&&byWord(chosen),why=div("wc-why "+(ok?"ok":"no"));
-  const draw=()=>{why.replaceChildren(el("b",ok?"✅ Great!":"❌ Not yet"+(again?" – this word comes again soon":"")),gap(d,n,true),
+  const o=chosen&&!ok&&chosen!==d.w&&byWord(chosen),mixed=!ok&&(t==="near"&&terms(d.opp).includes(chosen)?["OPPOSITE","SIMILAR"]:t==="opp"&&terms(d.also).includes(chosen)?["SIMILAR","OPPOSITE"]:null),why=div("wc-why "+(ok?"ok":"no"));
+  const draw=()=>{why.replaceChildren(el("b",ok?"✅ Great!":"❌ Not yet"+(again?" – this word comes again soon":"")),mixed?el("p",`Careful! “${chosen}” is the ${mixed[0]} word. The question asks for the ${mixed[1]} word.`,"wc-mixed"):"",gap(d,n,true),
     el("p",`${d.e} ${d.w} = ${d.m}`+(turk?` (${d.tr})`:"")),family(d),...(o?[el("p",`${o.e} ${o.w} = ${o.m}`+(turk?` (${o.tr})`:""),"wc-o")]:[]));
     foot.replaceChildren(ear(fill(d,n)),turkBtn(()=>{draw();fit()}),btn("Next ▶","go",next));pic(card)};
   const foot=div("wc-foot");card.append(why,foot);draw();fit();
@@ -9526,9 +9528,9 @@ function learn(all,name){
   go();
 }
 function question(d,t,n,bar,answered,next){
-  let over=false;const card=div("card");
-  const[title,...parts]=ASK[t](d,(ok,w,made)=>{if(over)return;over=true;tell(d,t,n,ok,made||(t==="mean"&&byWord(w)?byWord(w).m:w));const again=answered(ok);feedback(card,d,n,ok,w,next,again)},n);
-  card.append(how("pick",title),...parts);screen("ask",bar,card);
+  let over=false;
+  const[title,...parts]=ASK[t](d,(ok,w,made)=>{if(over)return;over=true;tell(d,t,n,ok,made||(t==="mean"&&byWord(w)?byWord(w).m:w));const again=answered(ok);feedback(card,d,n,ok,w,next,again,t)},n),card=asked(t,title,parts);
+  screen("ask",bar,card);
   if(t==="type"&&innerWidth>=900)card.querySelector("input").focus();
 }
 
@@ -9575,7 +9577,7 @@ function test(){
       if(i>=q.length)return over();
       const{d,t}=q[i];let used=false;
       const[title,...parts]=ASK[t](d,(ok,w)=>{if(used)return;used=true;tell(d,t,1,ok,t==="mean"&&byWord(w)?byWord(w).m:w);if(!ok)bad.push(d);i++;setTimeout(ask,160)},1);
-      screen("ask",topBar(i,q.length,start),div("card",how("pick",title),...parts));A.querySelectorAll(".wc-opts button").forEach(b=>delete b.dataset.right);
+      screen("ask",topBar(i,q.length,start),asked(t,title,parts));A.querySelectorAll(".wc-opts button").forEach(b=>delete b.dataset.right);
     };
     const over=()=>{live=false;const n=q.length,score=Math.round((n-bad.length)/n*100);
       bad.forEach(d=>{if(box(d))P[d.w]=[1,today()]});keep();   // a missed word comes back in today's review
@@ -9653,6 +9655,13 @@ main.wc{max-width:76rem;min-height:100dvh;margin:auto;padding:.9rem 1.2rem 4.6re
 .wc-line{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem;min-height:5.4rem;width:100%;border:4px dashed var(--ink);border-radius:18px;background:#fff;padding:.7rem .7rem 1.1rem}
 .wc-bank{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem .8rem;min-height:4.4rem;padding-bottom:7px}
 .wc-line button,.wc-bank button{font-size:2.1rem;min-width:4.2rem;padding:.2rem .9rem;color:var(--ink)}.wc-line button{background:#ffd447}
+/* the letters of one word join in the answer box: one strip, no gaps. Tap a letter to take it back. */
+.wc-line.join{gap:0;min-height:6.4rem}.wc .wc-line.join button{min-width:0;margin:0;padding:.2rem 0;font-size:2.8rem;line-height:1.2;letter-spacing:0;border-width:3px 0;border-radius:0;box-shadow:0 4px 0 var(--ink);transform:none}
+.wc .wc-line.join button:first-child{border-left-width:3px;border-radius:14px 0 0 14px;padding-left:1.1rem}.wc .wc-line.join button:last-child{border-right-width:3px;border-radius:0 14px 14px 0;padding-right:1.1rem}.wc .wc-line.join button:only-child{border-radius:14px}
+.wc .ask-near{--c:#1c7a35;background:#ecfbe2}.wc .ask-opp{--c:#c22f1f;background:#ffeae6}
+.wc .ask-near .how,.wc .ask-opp .how{background:var(--c);color:#fff;font-size:2rem;padding:.35rem .8rem}.wc .how strong{font-size:1.45em;font-weight:800;letter-spacing:.03em;background:#fff;color:var(--c);border-radius:.3em;padding:0 .35em;margin:0 .1em;line-height:1.15;display:inline-block}
+@media(max-width:599px){.wc .ask-near .how,.wc .ask-opp .how{font-size:1.6rem;padding:.35rem .2rem}}
+.wc .wc-sign{font-style:normal;color:var(--c);white-space:nowrap;font-size:1.2em}.wc .wc-why .wc-mixed{background:#fff;border:3px solid var(--c);border-radius:14px;padding:.3rem 1rem;color:var(--c);font-weight:800}
 .wc .wc-in{font:inherit;font-size:2.3rem;font-weight:800;text-align:center;width:min(100%,34rem);border:3px solid var(--ink);border-radius:16px;padding:.4rem;color:var(--ink);background:#fff;opacity:1}
 .wc .wc-hint{font-size:2.1rem;font-weight:800;white-space:pre-wrap}
 .wc-why{width:100%;display:flex;flex-direction:column;gap:.7rem;align-items:center}.wc-why>b{font-size:1.9rem}.wc-why>p:not(.wc-q){font-size:1.7rem}.wc .wc-why p{color:var(--ink)}.wc-why.no .wc-q{background:#fff8d6}.wc .wc-why .wc-o{color:#9a3412}
@@ -9679,13 +9688,17 @@ const css=document.createElement("style");css.textContent=`
 @page{size:A4 portrait;margin:0}
 *{box-sizing:border-box}
 html,body{margin:0;background:#dfe5ee;color:#000;font-family:Arial,"Liberation Sans",Helvetica,sans-serif}
-#bar{position:sticky;top:0;z-index:5;background:#fffdf5;border-bottom:3px solid #16255c;color:#16255c;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:16px;font-weight:700}
+#bar{background:#fffdf5;border-bottom:3px solid #16255c;color:#16255c;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:16px;font-weight:700}
 #bar select,#bar input[type=text]{font:inherit;color:inherit;border:2px solid #16255c;border-radius:9px;padding:4px 8px;background:#fff;max-width:100%}
 #bar button,.tool button{font:inherit;color:#16255c;border:2px solid #16255c;border-radius:9px;padding:5px 13px;background:#fff;cursor:pointer}
 #bar button.on{background:#8fd0ff}#bar button.go{background:#ffd447}#bar button:disabled{opacity:.45}
 #bar .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#bar .units{flex-basis:100%}#bar .units label{border:2px solid #c9d3e6;border-radius:9px;padding:3px 9px;font-weight:400;font-size:15px;cursor:pointer;background:#fff}#bar .units label:has(:checked){border-color:#16255c;background:#d9efff;font-weight:700}
 #msg{flex-basis:100%;font-weight:400;font-size:15px}
-@media(max-width:700px),(max-height:560px){#bar{position:static}}#bar label{max-width:100%}
+#bar label{max-width:100%}
+/* wide screen: the settings stand on the left, the paper is on the right. Narrow screen: the settings are above the paper. */
+@media screen and (min-width:900px){#bar{position:fixed;left:0;top:0;bottom:0;z-index:5;width:326px;overflow-y:auto;border-bottom:0;border-right:3px solid #16255c;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:9px;padding:12px 12px 52px;font-size:15px}
+#bar>*,#bar .units,#bar #msg{flex:none}#bar .units{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:4px}#bar .units label{font-size:14px;padding:2px 8px}#bar .units button{align-self:flex-start}
+#bar label.t{display:grid;gap:3px}#bar input[type=text]{width:100%}#bar .p{order:1;position:sticky;bottom:40px;background:#fffdf5;box-shadow:0 40px 0 #fffdf5;border-top:2px solid #c9d3e6;padding-top:9px}#msg{font-size:13.5px}body{padding-left:326px}}
 #pages{padding:16px 0 70px}
 .page{width:210mm;height:296.5mm;margin:0 auto 16px;padding:9mm 11mm 8mm;background:#fff;display:flex;flex-direction:column;overflow:hidden;position:relative;font-size:10pt;line-height:1.28}
 #lab{position:absolute;left:-9999px;top:0;width:90mm;visibility:hidden;font-size:10pt;line-height:1.28}
@@ -9896,12 +9909,13 @@ function wordPages(){
 }
 
 // ---- screen
+const zoom=()=>{const w=document.documentElement.clientWidth;$("pages").style.zoom=Math.min(1,(w-(innerWidth>=900?326:0)-12)/(210*MM))};   // 326: the settings on the left
 function show(){
   const P=$("pages");let l=[];
   if(S.kind==="test"&&T)l=[...testPages("A"),...(S.ab?testPages("B"):[]),...keyPages()];
   if(S.kind==="words"&&W)l=wordPages();
   P.replaceChildren(...l);$("lab").replaceChildren();
-  P.style.zoom=Math.min(1,(document.documentElement.clientWidth-12)/(210*MM));bar();
+  zoom();const y=$("bar").scrollTop;bar();$("bar").scrollTop=y;
 }
 function print(parts){
   const l=[...document.querySelectorAll("#pages .page")].filter(p=>{const on=!parts||parts.includes(p.dataset.part);p.classList.toggle("on",on);p.classList.remove("end");return on});
@@ -9923,13 +9937,13 @@ function bar(){
   n.append(new Option("Best fit",0));[5,8,10,12,15,16,20,25,30,40].forEach(x=>n.append(new Option(x,x,false,x===S.n)));n.onchange=()=>{S.n=+n.value;make()};
   $("bar").replaceChildren(grp("",B("Test",test,()=>kindOf("test")),B("Word sheet",!test,()=>kindOf("words"))),g,
     ...(test?[grp("Pages",...[1,2,4].map(x=>B(x,S.pages===x,()=>{S.pages=x;make()}))),mk("label","","Questions ",n),grp("Groups",B("One",!S.ab,()=>{S.ab=false;show()}),B("A and B",S.ab,()=>{S.ab=true;show()}))]:[grp("Small pictures",B("Yes",S.pics,()=>{S.pics=true;show()}),B("No",!S.pics,()=>{S.pics=false;show()}))]),
-    mk("label","","Title ",t),u,B(test?"New questions":"New exercises",false,make),
+    u,mk("label","t","Title ",t),B(test?"New questions":"New exercises",false,make),
     ...(ready?[grp("Print:",...(test?[...(S.ab?["A","B"]:["A"]).map(x=>B(S.ab?"Group "+x:"Test",false,()=>print([x]),"go")),B("Answer key",false,()=>print(["K"]),"go"),B("All",false,()=>print(),"go")]:[B("Word sheet",false,()=>print(),"go")]))]:[]),mk("div",""));
-  $("bar").lastChild.id="msg";tell();
+  $("bar").lastChild.id="msg";if(ready)$("msg").previousSibling.classList.add("p");tell();
 }
 document.body.append(Object.assign(mk("div"),{id:"bar"}),Object.assign(mk("div"),{id:"pages"}),Object.assign(mk("div"),{id:"lab"}));
 addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="p"){e.preventDefault();print()}});
-addEventListener("resize",()=>{$("pages").style.zoom=Math.min(1,(document.documentElement.clientWidth-12)/(210*MM))});
+addEventListener("resize",zoom);
 window.PRINT={S,make,show,height,draw,words,get T(){return T},get W(){return W}};   // for the tests
 reset();
 })();
