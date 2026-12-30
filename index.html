@@ -7509,22 +7509,30 @@ function askName(mode){
   i.onkeydown=e=>{if(e.key==="Enter")go()};
   show(el("h1","What is your name?"),i,el("button","Join ▶",go),el("button","← Back",main));i.focus();
 }
+// a student sees only the grade of the own class: "6A" -> "6". Teachers, and classes that do not say 6 or 8, get "" and choose.
+function myGrade(){
+  if(!user||user.role!=="student")return"";
+  const g=["6","8"].filter(n=>String(user.cls||"").split(/\D+/).includes(n));   // "6A 8A" is not clear either
+  return g.length===1?g[0]:"";
+}
 function grades(mode){
-  const home=mode==="home";
+  const home=mode==="home",mine=myGrade();
+  if(mine)return mine==="6"?pools(home?"home":"test"):home?homeUnits():pools("test8");
   show(el("h1","Choose your grade"),modes(el("button","6️⃣ Grade 6",()=>pools(home?"home":"test")),el("button","8️⃣ Grade 8",()=>home?homeUnits():pools("test8"))),el("button","← Back",()=>user?main():askName(home?"home":"test")));
 }
 // the Grade 8 units of Home Practice
 function homeUnits(){
-  show(el("h1","Choose a unit"),row(...POOLS.home8.map(p=>el("button",p.name,()=>play("home",p)))),el("button","← Back",()=>grades("home")));
+  show(el("h1","Choose a unit"),row(...POOLS.home8.map(p=>el("button",p.name,()=>play("home",p)))),el("button","← Back",()=>myGrade()?main():grades("home")));
 }
 function wordGrades(){
+  const mine=myGrade();if(mine)return pools("words"+mine);
   const known=typeof user!=="undefined"&&user;   // signed in with a code: no question about the name
   show(el("h1","WordCraft – choose your grade"),modes(el("button","6️⃣ Grade 6",()=>pools("words6")),el("button","8️⃣ Grade 8",()=>pools("words8"))),el("button","← Back",()=>known?main():askName("words")));
 }
 function pools(mode){
   if(mode==="words")return wordGrades();
   const test=mode.startsWith("test"),words=mode.startsWith("words");
-  show(el("h1",words?"WordCraft – Grade "+mode[5]+" words":mode==="test8"?"Choose a unit":"Choose a word pool"),row(...POOLS[mode].map(p=>{const b=el("button",p.name+(p.soon?" (soon)":""),()=>play(test?"test":words?"words":mode,p));b.disabled=!!p.soon;return b})),el("button","← Back",test?grades:words?wordGrades:main));
+  show(el("h1",words?"WordCraft – Grade "+mode[5]+" words":mode==="test8"?"Choose a unit":"Choose a word pool"),row(...POOLS[mode].map(p=>{const b=el("button",p.name+(p.soon?" (soon)":""),()=>play(test?"test":words?"words":mode,p));b.disabled=!!p.soon;return b})),el("button","← Back",()=>myGrade()?main():test?grades("test"):words?wordGrades():main()));
 }
 const decode=id=>new TextDecoder().decode(Uint8Array.from(atob($(id).textContent.trim()),c=>c.charCodeAt(0)));
 function play(mode,pool){
@@ -7634,8 +7642,11 @@ function signIn(r,code){
   player=user.name;write("sc_user",user);
 }
 function signOut(){flush();cur=null;forget("sc_cur");user=null;player="";forget("sc_user");main()}
-// a code that the teacher changed stops working on every device
-if(user&&user.role==="student")api({a:"login",code:user.code}).then(r=>{if(r.error==="code"&&user){user=null;player="";forget("sc_user");if($("back").hidden)main()}}).catch(()=>{});
+// a code that the teacher changed stops working on every device; a new class or name in the list arrives here too
+if(user&&user.role==="student")api({a:"login",code:user.code}).then((was=>r=>{
+  if(user!==was)return;   // another student signed in meanwhile
+  if(r.ok&&r.role==="student"){signIn(r,was.code);if((user.cls!==was.cls||user.name!==was.name)&&$("back").hidden)main();return}
+  if(r.error==="code"){user=null;player="";forget("sc_user");if($("back").hidden)main()}})(user)).catch(()=>{});
 
 // ---- WHAT THE STUDENT DOES: answers and minutes. Sent when a game ends, when the student leaves, or later if there is no internet.
 // One piece of work (a test, a game, a set of words) can arrive in several parts; "work" keeps them together, "chunk" stops doubles.
