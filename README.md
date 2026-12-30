@@ -1,6 +1,9 @@
 # Tikabo
 İngilizce oyunu (eski adı: SentenceCraft). Adres: https://alikaytanenglish.github.io/tikabo/
 
+## Tanıtım sayfası
+`tanitim/` klasörü öğrenci, veli ve öğretmen için tanıtım sayfasıdır: https://alikaytanenglish.github.io/tikabo/tanitim/ . Resimler oyunun gerçek ekranlarıdır, içindeki öğrenci adları uydurmadır.
+
 ## Öğrenci girişi ve kayıt
 Öğrenciler kendi koduyla girer. Liste, kodlar ve sonuçlar öğretmenin Google tablosunda durur; bu depoya öğrenci bilgisi konmaz.
 Tablonun betiği: `google-sheet/Code.gs`. Betik değişince: Apps Script > Dağıt > Dağıtımları yönet > Düzenle > Yeni sürüm (adres aynı kalır).
