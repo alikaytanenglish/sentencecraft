@@ -7485,6 +7485,11 @@ POOLS.home8=POOLS.test8;   // Home Practice of Grade 8 (questions: block f_home8
 // WordCraft (block f_words): Grade 6 themes and Grade 8 units. "words" is only the choice of the grade.
 POOLS.words6=POOLS.home.map(p=>({...p,sheet:p.name}));
 POOLS.words8=POOLS.test8;
+// Grade 5: a list stays empty until its questions are in the game, and an empty list is never shown.
+POOLS.home5=[];POOLS.test5=[];POOLS.words5=[];
+const GRADES=[["5","5️⃣ Grade 5"],["6","6️⃣ Grade 6"],["8","8️⃣ Grade 8"]];
+const poolKey=(mode,g)=>mode==="words"?"words"+g:g==="6"?mode:mode+g;   // Grade 6 of Home Practice and Practice Test: "home" and "test"
+const openGrades=mode=>GRADES.filter(([g])=>(POOLS[poolKey(mode,g)]||[]).length);
 let player="";
 const el=(tag,text,fn)=>{const e=document.createElement(tag);e.textContent=text||"";if(fn)e.onclick=fn;return e};
 const row=(...k)=>{const d=el("div");d.className="row";d.append(...k);return d};
@@ -7505,34 +7510,26 @@ function main(){asked++;flush();cur=null;forget("sc_cur");show($("logoT").conten
   mini(...(user?[el("span",user.name+(user.cls?" · "+user.cls:"")),el("button","Sign out",signOut)]:[]),el("button","Teacher page",teacherPage)))}
 function askName(mode){
   const i=el("input");i.placeholder="First name + initial (Ali K.)";i.maxLength=20;i.value=player;
-  const go=()=>{player=i.value.trim();if(player)mode==="test"||mode==="home"?grades(mode):pools(mode);else i.focus()};
+  const go=()=>{player=i.value.trim();if(player)grades(mode);else i.focus()};
   i.onkeydown=e=>{if(e.key==="Enter")go()};
   show(el("h1","What is your name?"),i,el("button","Join ▶",go),el("button","← Back",main));i.focus();
 }
-// a student sees only the grade of the own class: "6A" -> "6". Teachers, and classes that do not say 6 or 8, get "" and choose.
+// a student sees only the grade of the own class: "6A" -> "6". Teachers, and classes that do not say a grade of the game, get "" and choose.
 function myGrade(){
   if(!user||user.role!=="student")return"";
-  const g=["6","8"].filter(n=>String(user.cls||"").split(/\D+/).includes(n));   // "6A 8A" is not clear either
+  const g=GRADES.map(x=>x[0]).filter(n=>["home","test","words"].some(m=>POOLS[poolKey(m,n)].length)&&String(user.cls||"").split(/\D+/).includes(n));   // "6A 8A" is not clear either
   return g.length===1?g[0]:"";
 }
+// mode: home, test or words
 function grades(mode){
-  const home=mode==="home",mine=myGrade();
-  if(mine)return mine==="6"?pools(home?"home":"test"):home?homeUnits():pools("test8");
-  show(el("h1","Choose your grade"),modes(el("button","6️⃣ Grade 6",()=>pools(home?"home":"test")),el("button","8️⃣ Grade 8",()=>home?homeUnits():pools("test8"))),el("button","← Back",()=>user?main():askName(home?"home":"test")));
+  const mine=myGrade();
+  if(mine)return POOLS[poolKey(mode,mine)].length?pools(poolKey(mode,mine)):show(el("h1","Coming soon"),note("This part is not ready for Grade "+mine+" yet."),el("button","← Back",main));
+  show(el("h1",(mode==="words"?"WordCraft – choose":"Choose")+" your grade"),modes(...openGrades(mode).map(([g,name])=>el("button",name,()=>pools(poolKey(mode,g))))),el("button","← Back",()=>user?main():askName(mode)));
 }
-// the Grade 8 units of Home Practice
-function homeUnits(){
-  show(el("h1","Choose a unit"),row(...POOLS.home8.map(p=>el("button",p.name,()=>play("home",p)))),el("button","← Back",()=>myGrade()?main():grades("home")));
-}
-function wordGrades(){
-  const mine=myGrade();if(mine)return pools("words"+mine);
-  const known=typeof user!=="undefined"&&user;   // signed in with a code: no question about the name
-  show(el("h1","WordCraft – choose your grade"),modes(el("button","6️⃣ Grade 6",()=>pools("words6")),el("button","8️⃣ Grade 8",()=>pools("words8"))),el("button","← Back",()=>known?main():askName("words")));
-}
-function pools(mode){
-  if(mode==="words")return wordGrades();
-  const test=mode.startsWith("test"),words=mode.startsWith("words");
-  show(el("h1",words?"WordCraft – Grade "+mode[5]+" words":mode==="test8"?"Choose a unit":"Choose a word pool"),row(...POOLS[mode].map(p=>{const b=el("button",p.name+(p.soon?" (soon)":""),()=>play(test?"test":words?"words":mode,p));b.disabled=!!p.soon;return b})),el("button","← Back",()=>myGrade()?main():test?grades("test"):words?wordGrades():main()));
+// the themes or units of one list in POOLS
+function pools(key){
+  const mode=/^[a-z]+/.exec(key)[0],g=/\d*$/.exec(key)[0]||"6";
+  show(el("h1",mode==="words"?"WordCraft – Grade "+g+" words":g==="8"?"Choose a unit":g==="5"?"Choose a theme":"Choose a word pool"),row(...POOLS[key].map(p=>{const b=el("button",p.name+(p.soon?" (soon)":""),()=>play(mode,p));b.disabled=!!p.soon;return b})),el("button","← Back",()=>myGrade()?main():grades(mode)));
 }
 const decode=id=>new TextDecoder().decode(Uint8Array.from(atob($(id).textContent.trim()),c=>c.charCodeAt(0)));
 function play(mode,pool){
@@ -7606,7 +7603,7 @@ const status=()=>gate||(gate=fetch(SCORE_URL+"?v=1",{signal:AbortSignal.timeout(
 const LOCKED={class:"Class Game",box:"Mystery Boxes"};   // these two are for the board
 const note=t=>{const p=el("p",t);p.className="note";return p};
 const mini=(...k)=>{const d=el("div");d.className="mini";d.append(...k);return d};
-function go(mode){LOCKED[mode]?play(mode):mode==="words"?pools(mode):grades(mode)}
+function go(mode){LOCKED[mode]?play(mode):grades(mode)}
 let asked=0;
 async function enter(mode){
   const mine=++asked;
