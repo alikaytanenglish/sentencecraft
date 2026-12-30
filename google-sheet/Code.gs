@@ -84,7 +84,7 @@ const num_ = (v, max) => Math.min(max, Math.max(0, Math.round(Number(v) || 0)));
 
 function doPost(e) {
   const r = JSON.parse(e.postData.contents);
-  if (!r.a) return oldPost_(r);
+  if (!r.a) return ContentService.createTextOutput("ok");   // a page from before the student codes: nothing is saved
   const list = students_();
   if (r.a === "login") {
     if (isTeacher_(r.code)) return json_({ ok: true, role: "teacher", name: "Teacher" });
@@ -149,24 +149,8 @@ function answers_(id) {
   return { ok: true, answers: list };
 }
 
-// ---- The game before student codes: old pages that are still open keep working. Their results stay in the old sheet.
-function old_() {
-  return SpreadsheetApp.getActiveSpreadsheet().getSheets().find(s => s.getName() !== LOG && s.getName() !== SETTINGS && !isList_(heads_(s)));
-}
-function oldPost_(r) {
-  const s = old_();
-  if (s) s.appendRow([new Date(), safe_(r.name, 500), safe_(r.pool, 500), Number(r.score) || 0, safe_(r.mistakes, 500)]);
-  return ContentService.createTextOutput("ok");
-}
+// Opening the address shows no names and no results. The game only asks if student codes are ready: {"v":2,"login":true}
 function doGet(e) {
-  // the game asks if student codes are ready: {"v":2,"login":true}
   if (e.parameter.v) return json_({ v: 2, login: students_().some(s => s.code) });
-  const best = {}, s = old_();
-  (s && s.getLastRow() ? s.getDataRange().getValues() : []).forEach(row => {
-    const name = String(row[1]).trim(), score = Number(row[3]);
-    if (!name || !(score >= 0) || row[2] !== e.parameter.pool) return;
-    const key = name.toLowerCase();
-    if (!best[key] || score > best[key].score) best[key] = { name: name, score: score };
-  });
-  return json_(Object.values(best).sort((a, b) => b.score - a.score).slice(0, 10));
+  return json_([]);   // the ranking of the old pages, without a code, is closed
 }

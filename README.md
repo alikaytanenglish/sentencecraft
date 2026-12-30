@@ -8,3 +8,12 @@ Tablonun betiği: `google-sheet/Code.gs`. Betik değişince: Apps Script > Dağ�
 
 ## Yazdırma (test ve kelime kâğıdı)
 Teacher page > "Print tests and words". Program `index.html` içinde `f_print` bölümündedir; soruları ve kelimeleri oyunun kendi listelerinden alır, yeni soru ya da kelime eklenince kâğıtlara kendiliğinden girer.
+
+## Telif
+© 2026 Ali (alikaytanenglish). Tüm hakları saklıdır.
+
+Oyunun özgün kısımları (soru seçimi ve düzeni, özgün cümleler, tasarım) izinsiz kopyalanamaz, değiştirilip yayımlanamaz ve satılamaz. Öğrenciler, veliler ve öğretmenler oyunu kendi adresinden ücretsiz oynayabilir. Başka bir kullanım için önce izin isteyin.
+
+Ders kitaplarından ve Millî Eğitim Bakanlığı kaynaklarından gelen kısımlar kendi sahiplerinindir; bunlar üzerinde hak iddia edilmez. Üçüncü taraf parçalar (yazı tipi, ses modeli gibi) kendi lisanslarına bağlıdır.
+
+*All rights reserved. The original parts of this game may not be copied, republished or sold without permission. Textbook, ministry and third-party material belongs to its owners.*
