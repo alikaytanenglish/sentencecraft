@@ -8,6 +8,9 @@
 Öğrenciler kendi koduyla girer. Liste, kodlar ve sonuçlar öğretmenin Google tablosunda durur; bu depoya öğrenci bilgisi konmaz.
 Tablonun betiği: `google-sheet/Code.gs`. Betik değişince: Apps Script > Dağıt > Dağıtımları yönet > Düzenle > Yeni sürüm (adres aynı kalır).
 
+## Deneme bağlantısı
+https://alikaytanenglish.github.io/tikabo/?deneme : başka okullardaki öğretmenler ve öğrencileri için. Kod ve isim istemez, bütün sınıflar ve bölümler açıktır, hiçbir sonuç kaydedilmez, Teacher page görünmez.
+
 ## Ana ekran simgesi
 `manifest.webmanifest` ve `icon-*.png` dosyaları telefondaki simgeyi ve tam ekran açılışı sağlar. İnternetsiz kopya (service worker) bilerek yoktur, böylece eski sürüm takılı kalmaz.
 
