@@ -69,7 +69,7 @@ button,input{line-height:1.3}
 /* teacher page */
 #desk{min-height:100%;max-width:1200px;margin:auto;padding:16px;background:#fffdf5;color:#16255c;font-weight:600;font-size:1.05rem}
 #desk button{min-width:0;font-size:1rem;padding:5px 16px;box-shadow:0 3px 0 #16255c}
-#desk .mini{justify-content:flex-start}#desk h2{font-size:1.9rem;margin:0;flex:1}#desk h3{font-size:1.4rem;margin:20px 0 6px}#desk p{margin:12px 0}#desk h3+.mini{margin-bottom:12px}#desk .note{font-size:.95rem}
+#desk .mini{justify-content:flex-start}#desk h2{font-size:1.9rem;margin:0;flex:1}#desk h3{font-size:1.4rem;margin:20px 0 6px}#desk p{margin:12px 0}#desk h3+.mini{margin-bottom:12px}#desk h4{font-size:1.25rem;margin:0 0 4px}.classes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:16px 20px}#desk .note{font-size:.95rem}
 #desk select{font:inherit;font-weight:800;color:inherit;border:3px solid #16255c;border-radius:12px;padding:4px 10px;background:#fff}
 .top3{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
 .wide{overflow-x:auto}#desk table{border-collapse:collapse;width:100%;background:#fff}#desk th,#desk td{border:2px solid #c9d3e6;padding:6px 10px;text-align:left;vertical-align:top;overflow-wrap:break-word;max-width:26rem}
@@ -7749,7 +7749,7 @@ function grid(heads,rows,sortable){
   wrap.append(t);return wrap;
 }
 const pickBox=(label,list,value,fn)=>{const l=el("label",label+" "),s=el("select");list.forEach(([v,t])=>{const o=el("option",t);o.value=v;s.append(o)});s.value=value;s.onchange=()=>fn(s.value);l.append(s);return l};
-// Who worked the most in one week, Monday to Sunday in Turkey (always UTC+3). Only the teacher sees this list.
+// Who worked the most in one week, the first 10 of every grade (6A and 6B together), or of one class. Monday to Sunday in Turkey (always UTC+3). Only the teacher sees this list.
 const trDay=t=>Math.floor((t+3*36e5)/DAY);
 function topWeek(all){
   const{data,cls,week}=desk,today=trDay(Date.now()),mon=today-(today+3)%7-7*week;   // day 0 was a Thursday
@@ -7761,10 +7761,16 @@ function topWeek(all){
   // the same minutes: more days first, then more questions; students who are equal in all three share a place
   const by=(a,b)=>b.mins-a.mins||b.days-a.days||b.n-a.n;
   list.sort((a,b)=>by(a,b)||a.name.localeCompare(b.name,"tr"));
-  const top=list.map(x=>({...x,place:1+list.filter(y=>by(y,x)<0).length})).filter(x=>x.place<=10);
+  const box=el("div");box.className="classes";
+  const group=c=>{const n=/\d+/.exec(c);return cls||(n?"Grade "+n[0]:"Other")};   // the grade is the number in the class name
+  [...new Set(data.students.filter(s=>!cls||s[2]===cls).map(s=>group(s[2])))].sort((a,b)=>a.localeCompare(b,"tr",{numeric:true})).forEach(g=>{
+    const mates=list.filter(x=>group(x.c)===g),top=mates.map(x=>({...x,place:1+mates.filter(y=>by(y,x)<0).length})).filter(x=>x.place<=10),d=el("div");
+    d.append(el("h4",g),top.length?grid(["Student","Class","Minutes","Days","Correct"],top.map(x=>({open:()=>deskStudent(x.id,x.name,x.c),cells:[x.place+". "+x.name,x.c,x.mins,x.days+" / 7",show100(pct(x.right,x.n))]}))):el("p","Nobody worked in this week yet."));
+    box.append(d);
+  });
   return[el("h3",`Hardest workers of the week · ${day(mon)} – ${day(mon+6)}`),
     mini(pickBox("Week",[[0,"This week"],[1,"Last week"]],week,v=>{desk.week=+v;deskList(scrollY)})),
-    top.length?grid(["Student","Class","Minutes","Days","Questions","Correct"],top.map(x=>({open:()=>deskStudent(x.id,x.name,x.c),cells:[x.place+". "+x.name,x.c,x.mins,x.days+" / 7",x.n,show100(pct(x.right,x.n))]}))):el("p","Nobody worked in this week yet.")];
+    box];
 }
 function deskList(y=0){
   const{data,cls,days}=desk,from=days?day0(days-1):0,all=works(data);
