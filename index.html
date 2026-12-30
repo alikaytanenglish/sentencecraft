@@ -10115,7 +10115,7 @@ function show(...k){
 // the five modes: a big picture on the left, the name next to it
 const modes=(...k)=>{const d=row(...k);d.classList.add("modes");k.forEach(b=>{const[name]=b.textContent.split(" ",1);b.replaceChildren(picture(name),el("span",b.textContent.slice(name.length+1)))});return d};
 function main(){asked++;flush();cur=null;forget("sc_cur");show($("logoT").content.cloneNode(true),el("h2","Choose a mode"),modes(el("button","🏠 Home Practice",()=>enter("home")),el("button","🏫 Class Game",()=>enter("class")),el("button","🎁 Mystery Boxes",()=>enter("box")),el("button","📝 Practice Test",()=>enter("test")),el("button","🔤 WordCraft",()=>enter("words"))),
-  mini(...(user?[el("span",user.name+(user.cls?" · "+user.cls:"")),el("button","Sign out",signOut)]:[]),el("button","Teacher page",teacherPage)),COPY())}
+  mini(...(user?[el("span",user.name+(user.cls?" · "+user.cls:"")),el("button","Sign out",signOut)]:[]),el("button","About Tikabo",()=>{location.href="tanitim/"}),el("button","Teacher page",teacherPage)),COPY())}   // tanitim/ = the introduction page for students, parents and teachers
 // the copyright line under the main menu
 const COPY=()=>{const p=el("p","© 2026 Ali Kaytan. All rights reserved. Textbook material belongs to its owners.");p.className="copy";return p};
 function askName(mode){
