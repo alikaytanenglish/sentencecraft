@@ -5212,16 +5212,21 @@ function show(...k){
 function main(){show($("logoT").content.cloneNode(true),el("p","Choose a mode"),row(el("button","🏠 Home Practice",()=>askName("home")),el("button","🏫 Class Game",()=>play("class")),el("button","🎁 Mystery Boxes",()=>play("box")),el("button","📝 Practice Test",()=>askName("test"))))}
 function askName(mode){
   const i=el("input");i.placeholder="First name + initial (Ali K.)";i.maxLength=20;i.value=player;
-  const go=()=>{player=i.value.trim();if(player)grades(mode);else i.focus()};
+  const go=()=>{player=i.value.trim();if(player)mode==="test"||mode==="home"?grades(mode):pools(mode);else i.focus()};
   i.onkeydown=e=>{if(e.key==="Enter")go()};
   show(el("h1","What is your name?"),i,el("button","Join ▶",go),el("button","← Back",main));i.focus();
 }
 function grades(mode){
-  show(el("h1","Choose your grade"),row(el("button","6️⃣ Grade 6",()=>pools(mode)),el("button","8️⃣ Grade 8",()=>pools(mode+"8"))),el("button","← Back",()=>askName(mode)));
+  const home=mode==="home";
+  show(el("h1","Choose your grade"),row(el("button","6️⃣ Grade 6",()=>pools(home?"home":"test")),el("button","8️⃣ Grade 8",()=>home?homeUnits():pools("test8"))),el("button","← Back",()=>askName(home?"home":"test")));
+}
+// the Grade 8 units of Home Practice
+function homeUnits(){
+  show(el("h1","Choose a unit"),row(...POOLS.home8.map(p=>el("button",p.name,()=>play("home",p)))),el("button","← Back",()=>grades("home")));
 }
 function pools(mode){
-  const base=mode.replace("8","");
-  show(el("h1",mode!==base?"Choose a unit":"Choose a word pool"),row(...POOLS[mode].map(p=>{const b=el("button",p.name+(p.soon?" (soon)":""),()=>play(base,p));b.disabled=!!p.soon;return b})),el("button","← Back",()=>grades(base)));
+  const test=mode.startsWith("test");
+  show(el("h1",mode==="test8"?"Choose a unit":"Choose a word pool"),row(...POOLS[mode].map(p=>{const b=el("button",p.name+(p.soon?" (soon)":""),()=>play(test?"test":mode,p));b.disabled=!!p.soon;return b})),el("button","← Back",test?grades:main));
 }
 const decode=id=>new TextDecoder().decode(Uint8Array.from(atob($(id).textContent.trim()),c=>c.charCodeAt(0)));
 function play(mode,pool){
@@ -5240,11 +5245,11 @@ function play(mode,pool){
   };
   f.style.opacity=0;f.hidden=false;
   // Mystery Boxes and Practice Test run on top of the Home page, so all of them use the same questions and voice
-  const grade8=pool&&pool.id.startsWith("G8");
-  const extra={home:grade8&&(()=>`const UNIT_NAME=${JSON.stringify(pool.name)};`+$("f_sol").textContent+$("f_lgs").textContent+$("f_home8").textContent),box:()=>"const THEMES="+JSON.stringify(POOLS.home)+";"+$("f_box").textContent,
+  const extra={box:()=>"const THEMES="+JSON.stringify(POOLS.home)+";"+$("f_box").textContent,
     test:()=>`const PLAYER=${JSON.stringify(player).replace(/</g,"\\u003c")},TEST_ID=${JSON.stringify(pool.id)},THEME_NAME=${JSON.stringify(pool.name)};`+$("f_sol").textContent+(pool.id[0]==="G"?$("f_lgs").textContent:"")+$("f_test").textContent}[mode];
   const add=code=>"<script>"+code+"<\/script>";
-  f.srcdoc=mode==="class"?decode("f_class"):decode("f_home")+add($("f_quiz").textContent)+(extra?add(extra()):"");
+  f.srcdoc=mode==="class"?decode("f_class"):decode("f_home")+add($("f_quiz").textContent)+(extra?add(extra()):"")
+    +(mode==="home"&&pool.id[0]==="G"?add(`const UNIT_NAME=${JSON.stringify(pool.name)};`+$("f_sol").textContent+$("f_lgs").textContent+$("f_home8").textContent):"");
 }
 // results are kept on the device and re-sent later if there is no internet
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};
