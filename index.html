@@ -69,7 +69,7 @@ button,input{line-height:1.3}
 /* teacher page */
 #desk{min-height:100%;max-width:1200px;margin:auto;padding:16px;background:#fffdf5;color:#16255c;font-weight:600;font-size:1.05rem}
 #desk button{min-width:0;font-size:1rem;padding:5px 16px;box-shadow:0 3px 0 #16255c}
-#desk .mini{justify-content:flex-start}#desk h2{font-size:1.9rem;margin:0;flex:1}#desk h3{font-size:1.4rem;margin:20px 0 6px}#desk p{margin:12px 0}#desk .note{font-size:.95rem}
+#desk .mini{justify-content:flex-start}#desk h2{font-size:1.9rem;margin:0;flex:1}#desk h3{font-size:1.4rem;margin:20px 0 6px}#desk p{margin:12px 0}#desk h3+.mini{margin-bottom:12px}#desk .note{font-size:.95rem}
 #desk select{font:inherit;font-weight:800;color:inherit;border:3px solid #16255c;border-radius:12px;padding:4px 10px;background:#fff}
 .top3{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
 .wide{overflow-x:auto}#desk table{border-collapse:collapse;width:100%;background:#fff}#desk th,#desk td{border:2px solid #c9d3e6;padding:6px 10px;text-align:left;vertical-align:top;overflow-wrap:break-word;max-width:26rem}
@@ -7106,14 +7106,14 @@ function watchHome(w,d){
 
 // ---- TEACHER PAGE: who worked, when, how long, and every right and wrong answer. Asks for the teacher code every time.
 const DAY=864e5,MODE={home:"Home Practice",test:"Practice Test",words:"WordCraft"};
-let desk=null;   // {code,data,cls,days,sort,down}
+let desk=null;   // {code,data,cls,days,week,sort,down}
 function teacherPage(){
   asked++;
   askCode("Teacher page","Write the teacher code.","password",async code=>{
     const r=await api({a:"report",code});
     if(!r.ok)return r.error==="code"?"This is not the teacher code.":"The Google Sheet is not ready.";
     if(!r.students)return"The Google Sheet is not ready.";
-    desk={code,data:r,cls:"",days:7,sort:0,down:false};deskList();
+    desk={code,data:r,cls:"",days:7,week:0,sort:0,down:false};deskList();
   });
 }
 const day0=n=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-n);return d.getTime()};
@@ -7140,13 +7140,30 @@ function deskClose(){desk=null;$("desk").hidden=true;$("desk").replaceChildren()
 // rows: {cells:[…], sort:[…], open}
 function grid(heads,rows,sortable){
   const t=el("table"),h=el("tr"),wrap=el("div");wrap.className="wide";
-  heads.forEach((x,i)=>{const c=el("th");if(sortable){const b=el("button",x+(desk.sort===i?(desk.down?" ▼":" ▲"):""),()=>{desk.down=desk.sort===i?!desk.down:i>1;desk.sort=i;deskList()});c.append(b)}else c.textContent=x;h.append(c)});
+  heads.forEach((x,i)=>{const c=el("th");if(sortable){const b=el("button",x+(desk.sort===i?(desk.down?" ▼":" ▲"):""),()=>{desk.down=desk.sort===i?!desk.down:i>1;desk.sort=i;deskList(scrollY)});c.append(b)}else c.textContent=x;h.append(c)});
   t.append(h);
   rows.forEach(r=>{const tr=el("tr");r.cells.forEach((x,i)=>{const c=el("td");if(r.open&&!i)c.append(el("button",x,r.open));else c.textContent=x;if(r.mark&&r.mark[i])c.className=r.mark[i];tr.append(c)});t.append(tr)});
   wrap.append(t);return wrap;
 }
 const pickBox=(label,list,value,fn)=>{const l=el("label",label+" "),s=el("select");list.forEach(([v,t])=>{const o=el("option",t);o.value=v;s.append(o)});s.value=value;s.onchange=()=>fn(s.value);l.append(s);return l};
-function deskList(){
+// Who worked the most in one week, Monday to Sunday in Turkey (always UTC+3). Only the teacher sees this list.
+const trDay=t=>Math.floor((t+3*36e5)/DAY);
+function topWeek(all){
+  const{data,cls,week}=desk,today=trDay(Date.now()),mon=today-(today+3)%7-7*week;   // day 0 was a Thursday
+  const day=n=>new Date(n*DAY).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
+  const list=data.students.filter(s=>!cls||s[2]===cls).map(([id,name,c])=>{
+    const p=all.parts.filter(x=>x.id===id&&trDay(x.t)>=mon&&trDay(x.t)<mon+7),right=sum(p,"right");
+    return{id,name,c,mins:Math.round(sum(p,"secs")/60),days:new Set(p.map(x=>trDay(x.t))).size,n:right+sum(p,"wrong"),right};
+  }).filter(x=>x.mins);
+  // the same minutes: more days first, then more questions; students who are equal in all three share a place
+  const by=(a,b)=>b.mins-a.mins||b.days-a.days||b.n-a.n;
+  list.sort((a,b)=>by(a,b)||a.name.localeCompare(b.name,"tr"));
+  const top=list.map(x=>({...x,place:1+list.filter(y=>by(y,x)<0).length})).filter(x=>x.place<=10);
+  return[el("h3",`Hardest workers of the week · ${day(mon)} – ${day(mon+6)}`),
+    mini(pickBox("Week",[[0,"This week"],[1,"Last week"]],week,v=>{desk.week=+v;deskList(scrollY)})),
+    top.length?grid(["Student","Class","Minutes","Days","Questions","Correct"],top.map(x=>({open:()=>deskStudent(x.id,x.name,x.c),cells:[x.place+". "+x.name,x.c,x.mins,x.days+" / 7",x.n,show100(pct(x.right,x.n))]}))):el("p","Nobody worked in this week yet.")];
+}
+function deskList(y=0){
   const{data,cls,days}=desk,from=days?day0(days-1):0,all=works(data);
   const rows=data.students.filter(s=>!cls||s[2]===cls).map(([id,name,c])=>{
     const p=all.parts.filter(x=>x.id===id&&x.t>=from),w=all.list.filter(x=>x.id===id&&x.t>=from&&x.done),last=Math.max(0,...all.parts.filter(x=>x.id===id).map(x=>x.t));
@@ -7159,12 +7176,14 @@ function deskList(){
   rows.sort((a,b)=>{const x=a.v[k]??-1,y=b.v[k]??-1;return dir*(typeof x==="string"?x.localeCompare(y,"tr"):x-y)||a.v[0].localeCompare(b.v[0],"tr")});
   const classes=[...new Set(data.students.map(s=>s[2]))].sort(),active=rows.filter(r=>r.v[5]).length;
   deskShow(top3("Teacher page",el("button","↻ Refresh",deskLoad),el("button","⌂ Menu",deskClose)),
-    mini(pickBox("Class",[["","All"],...classes.map(c=>[c,c])],cls,v=>{desk.cls=v;deskList()}),
-      pickBox("Time",[[1,"Today"],[7,"Last 7 days"],[30,"Last 30 days"],[0,"All time"]],days,v=>{desk.days=+v;deskList()})),
+    mini(pickBox("Class",[["","All"],...classes.map(c=>[c,c])],cls,v=>{desk.cls=v;deskList(scrollY)})),
+    ...topWeek(all),
+    el("h3","All students"),mini(pickBox("Time",[[1,"Today"],[7,"Last 7 days"],[30,"Last 30 days"],[0,"All time"]],days,v=>{desk.days=+v;deskList(scrollY)})),
     el("p",`${active} of ${rows.length} students worked in this time. Tap a name to see the answers.`),
     ...(data.problems?[el("p",`⚠ ${data.problems} problem(s) in the student list. Run “kurulum” in the Google Sheet to see them.`)]:[]),
     grid(["Student","Class","Last seen","Days","Minutes","Questions","Correct","First try","Later tries"],rows,true),
     note("First try = the average of the first finished tries. Later tries = the average of the second, third… tries. A big difference can mean that the student learned, or remembered the answers."));
+  scrollTo(0,y);
 }
 const top3=(title,...b)=>{const d=el("div");d.className="top3";d.append(el("h2",title),...b);return d};
 async function deskLoad(){
