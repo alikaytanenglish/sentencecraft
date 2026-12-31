@@ -13866,8 +13866,8 @@ async function bookPlace(p){const r=await api({a:"place",key:user.key,...(p?{dat
 // A QUIZ LINK from the teacher: …/tikabo/?quiz=… The questions are in the link itself. "s" = the student signs in with the own code and the result goes to the Teacher page.
 // "n" = the student writes a name; it stays on the phone and nothing is sent.
 function quizStart(){
-  const n=(/\.((?:[wpto]\d+)+)$/.exec(new URLSearchParams(QUIZ).get("quiz"))||["",""])[1].split(/[wpto]/).length-1,codes=/^s\./.test(new URLSearchParams(QUIZ).get("quiz"));
-  const go=()=>play("quiz",{name:"Theme "+(/\.T(\d)\./.exec(QUIZ)||[])[1]});
+  const n=(new URLSearchParams(QUIZ).get("quiz").split(".").pop().match(/[a-z]\d+/g)||[]).length,codes=/^s\./.test(new URLSearchParams(QUIZ).get("quiz"));
+  const go=()=>play("quiz",{name:(/\.G5T/.test(QUIZ)?"Grade 5 – ":"")+"Theme "+(/\.(?:G5)?T(\d)\./.exec(QUIZ)||[])[1]});
   const head=[$("logoT").content.cloneNode(true),el("h2","📝 Quiz from your teacher"),note(n+(n===1?" question":" questions"))];
   if(!codes){const i=el("input");i.placeholder="Your name";i.maxLength=30;i.setAttribute("aria-label","Your name");
     const start=()=>{const t=i.value.trim();if(!t)return i.focus();player=t;user=null;go()};i.onkeydown=e=>{if(e.key==="Enter")start()};
