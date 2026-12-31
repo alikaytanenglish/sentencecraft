@@ -1,15 +1,15 @@
 # Enbika
-İngilizce oyunu (eski adları: Tikabo, SentenceCraft). Adres: https://alikaytanenglish.github.io/tikabo/
+İngilizce oyunu (eski adları: Tikabo, SentenceCraft). Adres: https://enbika.com/
 
 ## Tanıtım sayfası
-`tanitim/` klasörü öğrenci, veli ve öğretmen için tanıtım sayfasıdır: https://alikaytanenglish.github.io/tikabo/tanitim/ . Resimler oyunun gerçek ekranlarıdır, içindeki öğrenci adları uydurmadır.
+`tanitim/` klasörü öğrenci, veli ve öğretmen için tanıtım sayfasıdır: https://enbika.com/tanitim/ . Resimler oyunun gerçek ekranlarıdır, içindeki öğrenci adları uydurmadır.
 
 ## Öğrenci girişi ve kayıt
 Öğrenciler kendi koduyla girer. Liste, kodlar ve sonuçlar öğretmenin Google tablosunda durur; bu depoya öğrenci bilgisi konmaz.
 Tablonun betiği: `google-sheet/Code.gs`. Betik değişince: Apps Script > Dağıt > Dağıtımları yönet > Düzenle > Yeni sürüm (adres aynı kalır).
 
 ## Deneme bağlantısı
-https://alikaytanenglish.github.io/tikabo/?deneme : başka okullardaki öğretmenler ve öğrencileri için. Kod ve isim istemez, bütün sınıflar ve bölümler açıktır, hiçbir sonuç kaydedilmez, Teacher page görünmez.
+https://enbika.com/?deneme : başka okullardaki öğretmenler ve öğrencileri için. Kod ve isim istemez, bütün sınıflar ve bölümler açıktır, hiçbir sonuç kaydedilmez, Teacher page görünmez.
 
 ## Ana ekran simgesi
 `manifest.webmanifest` ve `icon-*.png` dosyaları telefondaki simgeyi ve tam ekran açılışı sağlar. İnternetsiz kopya (service worker) bilerek yoktur, böylece eski sürüm takılı kalmaz.
@@ -25,3 +25,6 @@ Oyunun özgün kısımları (soru seçimi ve düzeni, özgün cümleler, tasarı
 Ders kitaplarından ve Millî Eğitim Bakanlığı kaynaklarından gelen kısımlar kendi sahiplerinindir; bunlar üzerinde hak iddia edilmez. Üçüncü taraf parçalar (yazı tipi, ses modeli gibi) kendi lisanslarına bağlıdır.
 
 *All rights reserved. The original parts of this game may not be copied, republished or sold without permission. Textbook, ministry and third-party material belongs to its owners.*
+
+## Alan adı
+`CNAME` dosyası siteyi enbika.com adresine bağlar, silmeyin. DNS kayıtları Porkbun'dadır. Eski adres (alikaytanenglish.github.io/tikabo) GitHub tarafından buraya yönlendirilir.
