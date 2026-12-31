@@ -9,7 +9,7 @@
 Tablonun betiği: `google-sheet/Code.gs`. Betik değişince: Apps Script > Dağıt > Dağıtımları yönet > Düzenle > Yeni sürüm (adres aynı kalır).
 
 ## Deneme bağlantısı
-https://enbika.com/?deneme : başka okullardaki öğretmenler ve öğrencileri için. Kod ve isim istemez, bütün sınıflar ve bölümler açıktır, hiçbir sonuç kaydedilmez, Teacher page görünmez. Videolardaki kısa adresi: https://enbika.com/dene (`dene/` klasörü).
+https://enbika.com/?deneme : başka okullardaki öğretmenler ve öğrencileri için. Kod ve isim istemez, bütün sınıflar ve bölümler açıktır, hiçbir sonuç kaydedilmez, Teacher page görünmez; çıktı alma ("Print tests and words") ana menüdedir. Videolardaki kısa adresi: https://enbika.com/dene (`dene/` klasörü).
 
 ## Ana ekran simgesi
 `manifest.webmanifest` ve `icon-*.png` dosyaları telefondaki simgeyi ve tam ekran açılışı sağlar. İnternetsiz kopya (service worker) bilerek yoktur, böylece eski sürüm takılı kalmaz.
