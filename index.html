@@ -59,6 +59,7 @@ button,input{line-height:1.3}
 .modes .pic{flex:none;width:54px;height:54px}
 .modes button:nth-child(4){background:#ffd447;box-shadow:0 4px 0 #d99a00,0 7px 0 #16255c}
 .modes button:nth-child(5){background:#d3b5ff;box-shadow:0 4px 0 #a57fe0,0 7px 0 #16255c}
+.modes button:nth-child(6){background:#74e3d2;box-shadow:0 4px 0 #3fb09f,0 7px 0 #16255c}
 @media (max-width:500px){
   #menu h2{font-size:1.6rem}
   .modes .pic{width:40px;height:40px}
@@ -9679,6 +9680,323 @@ start();
 pic(document.body);new MutationObserver(l=>new Set(l.map(r=>r.target)).forEach(e=>e.isConnected&&pic(e))).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+<script type="text/plain" id="f_lesson">
+// ===== LESSONS: slides for the smart board, then a quick quiz that the teacher makes. Only the teacher opens this part. =====
+// Runs on top of the Home Practice page (card design, voice), f_quiz + f_test5 (test questions), f_g5 (choice questions) and the word lists of f_words (WORDS_CODE).
+// All texts and pictures on the slides are our own; "pages" only says where the same topic is in the Student's Book.
+// Nothing moves by itself: the big button shows the next hidden thing, and after the last one it opens the next slide.
+(()=>{
+// ---- CONTENT. One theme = lessons, one lesson = slides + the questions that belong to it.
+// {…} and […] in a "rule" are the parts that stay hidden first. quiz: w = words of WordCraft, p = places in BANK5[theme].p (new questions go to the END of that list), t = numbers of the test questions.
+const LESSONS={
+G5T4:[
+{name:"Family hobbies",pages:"69–75",can:["say 16 family activities","talk about the people in your family","say what you do together"],
+ quiz:{w:["camping","fishing","cycling","swimming","barbecue","picnic","pet","museum","camera","tent","guitar","uncle","aunt","cousin","grandparents","parents","hobby","rest","garden","take photos","board game","tidy up","take care of"],p:[0,1,2,3,4,5,6,7,9,10,11,12,13,14,15,16,18,33,52,53,69,72,88],t:[10,11,13,14,15,26,30]},
+ slides:[
+ {k:"talk",how:"💬 Talk with your partner",q:"What do you do with your family at weekends?",pics:[["🎣","go fishing"],["🧺","have a picnic"],["🎲","play board games"],["👵","visit my grandparents"],["🍳","cook together"],["🎬","watch films"]],model:["What do you do with your family at weekends?","We play board games, and we visit my grandparents."]},
+ {k:"words",how:"👀 What is it?",l:[["camping","🏕️","We go camping in the forest every summer.","kamp yapma"],["fishing","🎣","My uncle goes fishing by the lake.","balık tutma"],["cycling","🚴","My cousins go cycling in the park.","bisiklet sürme"],["swimming","🏊","We go swimming in the sea.","yüzme"],["taking photos","📸","My aunt loves taking photos.","fotoğraf çekme"],["playing the guitar","🎸","Grandpa enjoys playing the guitar.","gitar çalma"],["having a picnic","🧺","We like having a picnic under a tree.","piknik yapma"],["playing a board game","🎲","We love playing a board game after dinner.","kutu oyunu oynama"]]},
+ {k:"words",how:"👀 What is it?",l:[["having a barbecue","🍖","We like having a barbecue in the garden.","mangal yapma"],["taking care of a pet","🐶","Taking care of a pet is not easy.","evcil hayvana bakma"],["tidying up the house","🧹","We are good at tidying up the house.","evi toplama"],["resting","🛋️","Grandma loves resting on the sofa.","dinlenme"],["dancing","💃","My parents love dancing.","dans etme"],["visiting a museum","🏛️","We enjoy visiting a museum on Sundays.","müze gezme"],["washing the car","🚗","Washing the car with Dad is fun.","araba yıkama"],["watering the flowers","🌷","Grandma likes watering the flowers.","çiçekleri sulama"]]},
+ {k:"ask",how:"👨‍👩‍👧 Who is it?",l:[["👨","my mum's brother","my uncle"],["👩","my dad's sister","my aunt"],["👧","my uncle's daughter","my cousin"],["👵","my mother's mother","my grandmother"],["👫","my mum and dad","my parents"],["👵👴","my dad's mum and dad","my grandparents"]]},
+ {k:"ask",how:"🎒 What do we need?",l:[["🏕️","for camping","We need a tent."],["🎣","for fishing","We need a fishing rod."],["🌅","for beautiful photos","We need a camera."],["🚴","for cycling","We need a bike and a helmet."],["🧺","for a picnic","We need some food and a blanket."],["🎶","for a family concert","We need a guitar."]]},
+ {k:"talk",how:"💬 Ask and answer",q:"What is your family's favourite hobby?",pics:[["1️⃣","Our favourite hobby is …"],["2️⃣","We go … / We play … / We have …"],["3️⃣","My dad likes … -ing"],["4️⃣","My mum loves … -ing"]],model:["What is your family's favourite hobby?","Our favourite hobby is camping. My dad likes fishing, and my mum loves taking photos."]}
+ ]},
+{name:"What are they doing now?",pages:"76–77",can:["say what people are doing now","ask “What are you doing?”","use “isn't he?” and “are you?”"],
+ quiz:{w:[],p:[19,20,23,24,25,26,27,34,35,36,37,45,46,48,56,60,62,63,65,68,70,71,73,74,75,76,77,78,82,86,87],t:[1,3,5,6,8,9,24,25,27,29,34,36]},
+ slides:[
+ {k:"scene",how:"👀 What are they doing now?",l:[["👴","🎸","Grandpa is playing the guitar.",10,34],["👵","🌷","Grandma is watering the flowers.",35,30],["👨","🍖","Dad is cooking on the barbecue.",61,32],["👨‍🦱","⛺","Uncle Kerem is putting up the tent.",86,30],["👦","🐕","Mete is playing with the dog.",12,77],["👩","📷","Mum is taking photos.",37,79],["👧🧒","🎲","The twins are playing a board game.",63,78],["🐈","💤","The cat is sleeping.",88,76]]},
+ {k:"rule",how:"🔎 Find the rule",g:[["➕",["I [am] rest{ing}.","She [is] cook{ing}.","They [are] danc{ing}."]],["➖",["I [am not] sleep{ing}.","He [isn't] fish{ing}.","We [aren't] work{ing}."]],["❓",["[Are] you listen{ing}?","[Is] he camp{ing}?","What [are] they do{ing}?"]]],note:"now · at the moment · today · Look! · Listen!"},
+ {k:"rule",how:"✏️ Write the -ing form",g:[["+ ing",["cook → {cooking}","play → {playing}","rest → {resting}"]],["e goes away",["dance → {dancing}","ride → {riding}","take → {taking}"]],["one more letter",["swim → {swimming}","sit → {sitting}","run → {running}"]]]},
+ {k:"ask",how:"🧩 Make a sentence",l:[["👩📰","Mum / read / a newspaper","Mum is reading a newspaper."],["👦🚲","Mete / ride / his bike","Mete is riding his bike."],["👵🍪","Grandma / make / biscuits","Grandma is making biscuits."],["👧🏊","the children / swim / in the lake","The children are swimming in the lake."],["👴🛋️","Grandpa / rest / on the sofa","Grandpa is resting on the sofa."],["✍️📔","I / write / my diary","I am writing my diary."]]},
+ {k:"ask",how:"💬 Look and answer",l:[["👨🎣","Is Dad cooking?","No, he isn't. He is fishing."],["👩📷","Is Mum taking photos?","Yes, she is."],["👧💃","Are the girls dancing?","Yes, they are."],["👴📺","Is Grandpa reading a book?","No, he isn't. He is watching TV."],["👵🌷","What is Grandma doing?","She is watering the flowers."],["👨‍👩‍👧🧺","What are they doing?","They are having a picnic."]]},
+ {k:"rule",how:"🏷️ Complete the question tag",g:[["is / are → n't",["He is swimming, {isn't he}?","They are dancing, {aren't they}?","You are having fun, {aren't you}?"]],["isn't / aren't → is / are",["She isn't working, {is she}?","They aren't watching TV, {are they}?","You aren't sleeping, {are you}?"]]]},
+ {k:"talk",how:"🎭 Play the game",q:"Act an activity. Your friends ask and guess!",pics:[["🎸","play the guitar"],["🚗","wash the car"],["📸","take photos"],["🐶","take care of a pet"],["🏊","swim"],["🍖","have a barbecue"]],model:["Are you washing the car?","No, I'm not.","Are you swimming?","Yes, I am!"]}
+ ]},
+{name:"Usually, but today …",pages:"76–79",can:["tell the difference between “usually” and “now”","read about a strange day","use “mine”, “hers” and “ours”"],
+ quiz:{w:["normally","unusual","strange","diary"],p:[8,17,21,22,28,29,30,31,32,38,39,40,41,47,49,54,55,57,58,59,64,66,67,79,80,81,83,89],t:[2,16,17,19,20,23,31,32,37]},
+ slides:[
+ {k:"rule",how:"🔎 Find the rule",g:[["🔁 usually",["I usually {walk} to school.","My mum always {drives} to work.","We {have} dinner together every day."]],["📍 now",["Today I {am going} by bus.","She {is riding} her bike now.","We {are having} a picnic at the moment."]]],note:"usually · always · every day   ↔   now · today · at the moment"},
+ {k:"cmp",how:"🙃 Today is different!",l:[["🍵","Dad usually drinks tea.","🍋","But today he is drinking lemonade."],["🚗","Mum usually drives to work.","🚌","But today she is taking the bus."],["🎮","Mete usually plays computer games.","🪁","But today he is flying a kite."],["📰","Grandma usually reads the newspaper.","🥁","But today she is playing the drums."],["🏠","We usually have lunch at home.","🧺","But today we are having a picnic."]]},
+ {k:"read",how:"📖 Read and answer",title:"An Upside-Down Sunday",l:["Hello, I'm Elif. Today is Sunday, but everything is different at our house!","Mum usually goes cycling on Sundays. Today it is raining, so she is riding her bike in the living room!","Dad usually washes the car. Now he is washing the dog in the bath.","My brother Mete normally plays computer games. At the moment, he is teaching chess to his teddy bear.","And Grandpa? He usually rests after lunch, but now he is dancing with his umbrella.","I'm taking photos of my family. This funny album is mine!"],
+  q:[["Why is Mum riding her bike in the house?","Because it is raining."],["What is Dad washing?","He is washing the dog."],["What is Mete doing at the moment?","He is teaching chess to his teddy bear."],["Does Grandpa usually dance after lunch?","No, he doesn't. He usually rests."],["Whose album is it?","It is Elif's album. It is hers."]]},
+ {k:"rule",how:"🔑 Whose is it?",g:[["🙋",["This is my tent. It is {mine}.","This is your camera. It is {yours}.","This is our car. It is {ours}."]],["👥",["This is his guitar. It is {his}.","This is her diary. It is {hers}.","This is their dog. It is {theirs}."]]],note:"my tent → mine"},
+ {k:"talk",how:"✏️ Write and tell",q:"Imagine a strange day in your family. What is different?",pics:[["1️⃣","I usually … on Sundays."],["2️⃣","But today I am … -ing!"],["3️⃣","My dad usually …"],["4️⃣","But now he is … -ing!"]],model:["I usually play football on Sundays, but today I am playing football with my grandma!","My dad usually cooks dinner, but now he is cooking for our cat!"]}
+ ]},
+{name:"Let me help you!",pages:"80–82",can:["offer help to your family","answer in a kind way","talk about hobbies in different countries"],
+ quiz:{w:["popular","famous","fold","lemonade","wash","get on well","lend you a hand","tidy up","have fun","public transport","ocean","interview"],p:[42,43,44,50,61,84,85,88],t:[7,12,18,21,22,28,33,35,38,40]},
+ slides:[
+ {k:"dlg",how:"💬 Listen and act",who:[["👧","Defne"],["👦","Arda"]],l:[[0,"Hi, Arda! What are you doing?"],[1,"Hi, Defne! I'm cleaning the garage with my grandma."],[0,"There are a lot of boxes here! Can I lend you a hand?"],[1,"Yes, please! That's very kind of you."],[0,"Let's tidy up these books together."],[1,"Look, this is our family album. Here is my uncle!"],[0,"He is wearing a very funny hat, isn't he?"],[1,"Yes, he is! Thank you for your help, Defne."],[0,"Any time!"]]},
+ {k:"ask",how:"🔑 What does it mean?",l:[["🤝","Can I lend you a hand?","I want to help you."],["🧹","Let's tidy up together!","Let's put everything in its place."],["🥰","We get on well.","We are good friends. We don't fight."],["😊","Any time!","You're welcome. I am happy to help you."]]},
+ {k:"ask",how:"💬 What do you say?",l:[["🚗","Dad is washing the car. You want to help.","Can I lend you a hand, Dad?"],["🧸","Your room is in a mess. Your sister is there, too.","Let's tidy up our room together!"],["🙏","Your friend says, “Thank you for your help!”","Any time!"],["🛍️","Your cousin carries your heavy bag.","That's very kind of you."],["👫","You and your brother never fight.","We always get on well."],["🍪","Grandma gives you some biscuits.","Thank you! They look yummy!"]]},
+ {k:"ask",how:"🌍 What do people enjoy there?",l:[["🦢","Japan","In Japan, many people make birds from paper."],["⚽","Brazil","In Brazil, children play football on the beach."],["🍕","Italy","In Italy, families make pizza together."],["🏄","Australia","In Australia, many people go surfing in the ocean."],["📚","the UK","In the UK, people read books on the train."],["🧺","Türkiye","In Türkiye, families have picnics in the park."]]},
+ {k:"talk",how:"🎙️ Interview your partner",q:"Ask four questions about your partner's family.",pics:[["1️⃣","What do you usually do at weekends?"],["2️⃣","Who likes cooking in your family?"],["3️⃣","What is your mum doing now?"],["4️⃣","Do you get on well with your cousins?"]],model:["Who likes cooking in your family?","My grandpa likes cooking. He makes great soup!"]}
+ ]}
+]};
+// ---- small helpers
+const btn=(t,c,f)=>{const b=el("button",t,c,f);b.type="button";return b};
+const div=(c,...k)=>{const d=el("div","",c);d.append(...k);return d};
+const readJ=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},keepJ=(k,v)=>save(k,JSON.stringify(v));
+const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const nameOf=t=>{const p=THEMES[t.slice(1,2)].find(x=>x.id===t);return p?p.name:t};
+const LAST="sc_lesson_last",SET="sc_lesson_quiz",OWN="sc_lesson_own",SEEN="sc_lesson_seen";
+let theme=Object.keys(LESSONS)[0],at=0,scr="",live=false,onKey=null;
+
+// ---- voice: a sentence can be in the pack of the lessons, of the words or of the questions. The first one that has it reads it.
+const packNames=()=>["lesson-"+theme.toLowerCase(),"words-"+theme.toLowerCase(),theme];
+const loadVoices=()=>{packNames().slice(0,2).forEach(n=>{packs[n]=packs[n]||fetch("voice-"+n+".dat").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(readPack).catch(()=>null)});loadPack(theme)};
+let voiceTurn=0;
+const say=async(t,wait=0)=>{
+  if(muted||!t)return;const mine=++voiceTurn,key=speakable(t);
+  for(const n of packNames()){const p=await packs[n];if(mine!==voiceTurn)return;if(p&&p.index[key]){THEME="Theme "+n;return speak(t,wait)}}
+  speak(t,wait);
+};
+const quiet=()=>{voiceTurn++;chain=null;hush()};
+// several sentences one after another; line(i) shows which one is read
+let chain=null;
+const sayAll=(l,line)=>{quiet();const c=chain={l,line,i:-1};step(c)};
+const step=c=>{if(chain!==c)return;c.i++;c.line(c.i<c.l.length?c.i:-1);if(c.i<c.l.length)say(c.l[c.i],c.i?350:0);else chain=null};
+player.addEventListener("ended",()=>{const c=chain;if(c&&player.src.startsWith("blob:"))step(c)});
+
+function screen(name,...kids){
+  quiet();window.tapLock=Date.now()+350;const again=scr===name;scr=name;A.className="ls ls-"+name;A.replaceChildren(...kids);pic(A);fit();
+  FX.in(A.querySelector(".ls-body")||A.firstElementChild,again?{x:40,y:0,ms:260}:{y:18,ms:320});
+}
+// everything gets a little smaller until the slide fits on one screen; lists may scroll
+function fit(){
+  const r=document.documentElement;r.style.fontSize="";if(/^(home|make|own)$/.test(scr))return;
+  const s=parseFloat(getComputedStyle(r).fontSize);
+  for(let k=.97;k>.5&&(r.scrollHeight>innerHeight+1||r.scrollWidth>innerWidth+1);k-=.03)r.style.fontSize=s*k+"px";
+}
+addEventListener("resize",fit);
+addEventListener("keydown",e=>{   // keyboard and presentation remote
+  if(!onKey||/INPUT|SELECT/.test(e.target.tagName))return;
+  const d=/^(ArrowRight|PageDown)$/.test(e.key)?1:/^(ArrowLeft|PageUp)$/.test(e.key)?-1:0;if(d){e.preventDefault();onKey(d)}});
+
+// ---- first screen: theme, then lesson
+function home(){
+  live=false;onKey=null;loadVoices();
+  const last=readJ(LAST),row=div("ls-themes",...THEMES["5"].map(t=>{const b=btn(t.name.replace(/^Theme (\d) – .*/,"Theme $1"),t.id===theme?"on":"",()=>{theme=t.id;home()});b.disabled=!LESSONS[t.id];return b}));
+  const l=LESSONS[theme],go=last&&last.t===theme&&l[last.n]&&last.s>0&&last.s<=l[last.n].slides.length?btn(`▶ Continue Lesson ${last.n+1}, slide ${last.s+1}`,"go",()=>lesson(last.n,last.s)):"";
+  screen("home",div("card ls-body",el("h1","📖 Lessons"),row,el("h2","Grade 5 · "+nameOf(theme)),
+    div("ls-lessons",...l.map((x,n)=>{const c=div("ls-lesson",el("b","Lesson "+(n+1)),el("strong",x.name),el("small","Student's Book, pages "+x.pages),div("ls-row",btn("▶ Slides","go",()=>lesson(n,0)),btn("📝 Quiz","",()=>maker(n))));return c})),
+    go));
+}
+
+// ---- the slides
+let turk=false;
+function lesson(n,s=0){
+  at=n;const L=LESSONS[theme][n],N=L.slides.length;live=true;s=Math.max(0,Math.min(N,s));keepJ(LAST,{t:theme,n,s});
+  if(s===N)return finish(n);
+  const d=L.slides[s],body=div("ls-body ls-"+d.k),covers=[];
+  // a covered part: a tap or the big button opens it, another tap reads it again
+  const cover=(e,text,open)=>{
+    e.classList.add("cov");e.tabIndex=0;e.setAttribute("role","button");
+    const show=(sound=true)=>{const was=e.classList.contains("cov");e.classList.remove("cov");if(open)open(was);if(sound){chain=null;say(text)}if(was){tone([660],"sine",.07);big()}};
+    e.onclick=()=>{show()};e.onkeydown=k=>{if(k.key==="Enter")show()};covers.push({e,show});return e};
+  const next=btn("","go ls-next",()=>go(1)),left=()=>covers.filter(c=>c.e.classList.contains("cov"));
+  const big=()=>{const k=left().length;next.textContent=k?"Show ▶":s===N-1?"Finish ▶":"Next ▶";next.classList.toggle("show",!!k);all.hidden=!k};
+  const go=x=>{const l=left();if(x>0&&l.length)return l[0].show();if(x<0&&!s)return;lesson(n,s+x)};
+  const all=btn("Show all","",()=>{left().forEach(c=>c.show(false));fit()}),back=btn("◀","ls-prev",()=>lesson(n,s-1));back.disabled=!s;back.setAttribute("aria-label","Previous slide");
+  const extra=SLIDE[d.k](d,body,cover)||[];
+  const dots=div("ls-dots",...[...L.slides,0].map((_,i)=>{const b=btn(i===N?"📝":String(i+1),i===s?"on":i<s?"was":"",()=>lesson(n,i));b.setAttribute("aria-label",i===N?"Quick quiz":"Slide "+(i+1));return b}));
+  screen("slide",div("ls-top",btn("✕","ls-x",home),el("div",d.how,"how read"),dots,el("span","📖 "+L.pages,"ls-page")),body,div("ls-foot",back,...extra,all,next));
+  onKey=go;big();
+}
+// {…} […] → hidden parts of a rule
+const bare=t=>t.replace(/[{}[\]]/g,"");
+const SLIDE={
+  talk(d,body){
+    const model=div("ls-model",...d.model.map((t,i)=>{const p=btn("🔊 "+t,"ls-line"+(i%2?" b":""),()=>say(t));return p}));model.hidden=true;
+    body.append(el("p",d.q,"ls-q"),div("ls-pics n"+d.pics.length,...d.pics.map(([e,t])=>div("ls-pic",el("span",e),el("b",t)))),model);
+    const b=btn("👀 Example","",()=>{model.hidden=!model.hidden;b.classList.toggle("on",!model.hidden);fit()});return[b];
+  },
+  words(d,body,cover){
+    const line=btn("Tap a picture.","ls-sent");let sent="";line.onclick=()=>say(sent);
+    const trs=[];
+    body.append(div("ls-words",...d.l.map(([w,e,x,tr])=>{const t=el("i",tr);t.hidden=!turk;trs.push(t);const name=div("ls-name",el("b",w),t);return cover(div("ls-word",el("span",e),name),w,()=>{sent=x;line.textContent="🔊 "+x;pic(line)})})),line);
+    const b=btn(turk?"Türkçe gizle":"Türkçe göster","",()=>{turk=!turk;trs.forEach(t=>{t.hidden=!turk});b.textContent=turk?"Türkçe gizle":"Türkçe göster";fit()});return[b];
+  },
+  ask(d,body,cover){body.append(...d.l.map(([e,q,a])=>div("ls-ask",el("span",e,[...e].length>2?"two":""),div("",el("p",q),cover(el("b",a,"ls-ans"),a)))));body.classList.add("n"+d.l.length)},
+  scene(d,body,cover){
+    const line=btn("Tap a person.","ls-sent");let sent="";line.onclick=()=>say(sent);
+    const box=div("ls-garden");box.innerHTML=GARDEN;
+    d.l.forEach(([who,what,t,x,y])=>{const a=cover(div("ls-actor",el("span",who),el("em",what)),t,()=>{sent=t;line.textContent="🔊 "+t;pic(line);box.querySelectorAll(".now").forEach(z=>z.classList.remove("now"));a.classList.add("now","seen")});a.style.left=x+"%";a.style.top=y+"%";a.setAttribute("aria-label",t);box.append(a)});
+    body.append(box,line);
+  },
+  rule(d,body,cover){
+    body.append(div("ls-groups n"+d.g.length,...d.g.map(([h,l])=>div("ls-group",el("h2",h),...l.map(t=>{const p=el("p","","ls-rule");t.split(/([[{][^\]}]+[\]}])/).forEach(x=>/^[[{]/.test(x)?p.append(el("mark",x.slice(1,-1),x[0]==="["?"be":"")):p.append(x));return cover(p,bare(t).replace(/^.* → /,""))})))));
+    if(d.note)body.append(el("p",d.note,"ls-note"));
+  },
+  cmp(d,body,cover){
+    body.append(div("ls-cmp",el("h2","🔁 Usually"),el("h2","📍 Today"),...d.l.flatMap(([e,a,f,b])=>{const u=btn("","ls-use",()=>say(a));u.append(el("span",e),el("b",a));return[u,cover(div("ls-use t",el("span",f),el("b",b)),b)]})));
+  },
+  read(d,body,cover){
+    const ps=d.l.map(t=>{const p=el("p",t);p.onclick=()=>{chain=null;mark(-1);say(t)};return p}),mark=i=>ps.forEach((p,k)=>p.classList.toggle("now",k===i));
+    body.append(div("ls-text",el("h2",d.title),...ps),div("ls-qs",...d.q.map(([q,a])=>div("",el("p",q),cover(el("b",a,"ls-ans"),a)))));
+    return[btn("🔊 Listen","",()=>chain?quiet()||mark(-1):sayAll(d.l,mark))];
+  },
+  dlg(d,body,cover){
+    const ls=d.l.map(([w,t])=>{const b=el("b",t),p=div("ls-say"+(w?" r":""),div("ls-who",el("span",d.who[w][0]),el("small",d.who[w][1])),cover(b,t));p.b=b;p.w=w;return p}),mark=i=>ls.forEach((p,k)=>p.classList.toggle("now",k===i));
+    body.append(...ls);
+    // a role without its lines: the students say them from memory; a tap shows the line again
+    const act=d.who.map(([e,n],w)=>{const b=btn("🎭 Hide "+n,"",()=>{const on=b.classList.toggle("on");quiet();mark(-1);ls.forEach(p=>{if(p.w===w)p.b.classList.toggle("role",on)})});return b});
+    ls.forEach(p=>p.b.addEventListener("click",()=>p.b.classList.remove("role"),true));
+    return[btn("🔊 Listen","",()=>{if(chain)return quiet(),mark(-1);ls.forEach(p=>p.b.classList.remove("cov"));A.querySelector(".ls-next").textContent="Next ▶";A.querySelector(".ls-next").classList.remove("show");sayAll(d.l.map(x=>x[1]),mark)}),...act];
+  }
+};
+const GARDEN=`<svg viewBox="0 0 1600 760" preserveAspectRatio="none" aria-hidden="true"><path fill="#bfe6ff" d="M0 0h1600v760H0z"/><circle cx="1460" cy="90" r="58" fill="#ffd447"/><g fill="#fff"><ellipse cx="300" cy="80" rx="110" ry="34"/><ellipse cx="380" cy="62" rx="80" ry="34"/><ellipse cx="1080" cy="70" rx="120" ry="32"/></g><path fill="#7cc65a" d="M0 230q400-120 800-20t800-30v580H0z"/><path fill="#93d86d" d="M0 330q420-70 820 0t780-20v450H0z"/><g stroke="#16255c" stroke-width="5" stroke-linejoin="round"><path fill="#fff3d6" d="M640 210V90h200v120z"/><path fill="#f0776a" d="M615 95l125-80 125 80z"/><path fill="#8a5a33" d="M715 210v-70h50v70z"/><path fill="#8fd0ff" d="M662 120h32v32h-32zM786 120h32v32h-32z"/></g><g fill="#fffdf5" stroke="#16255c" stroke-width="4">${Array.from({length:14},(_,i)=>`<path d="M${i<8?20+i*75:900+(i-8)*110} 250v-54l14-16 14 16v54z"/>`).join("")}</g><g fill="none" stroke="#5aa83c" stroke-width="6" stroke-linecap="round">${[[120,420],[520,640],[980,430],[1420,560],[800,700],[260,690],[1180,700]].map(([x,y])=>`<path d="M${x} ${y}l-8-20M${x+8} ${y}v-26M${x+16} ${y}l8-20"/>`).join("")}</g></svg>`;
+
+function finish(n){
+  const L=LESSONS[theme][n],more=LESSONS[theme][n+1];live=false;onKey=x=>{if(x<0)lesson(n,L.slides.length-1)};
+  screen("end",div("card ls-body",el("h1","🎉 Well done!"),el("h2","Now you can …"),div("ls-can",...L.can.map(t=>el("p","✅ "+t))),
+    div("ls-row",btn("📝 Quick quiz","go",()=>maker(n)),more?btn(`Lesson ${n+2} ▶`,"",()=>lesson(n+1)):"",btn("◀ Slides","",()=>lesson(n,0)),btn("📖 Lessons","",home))));
+}
+
+// ---- QUICK QUIZ. Every question becomes {id,kind,how,src,q,o,why,say}, o[0] is the right answer (the form of the test questions).
+const KIND={w:"🔤 Words",g:"✏️ Grammar",r:"📖 Read and think",own:"👩‍🏫 My questions"};
+const WORD=(()=>{let all;return t=>{all=all||new Function("return {"+WORDS_CODE+"}")();return all[t].flatMap(([,...l])=>l)}})();
+const own=()=>(readJ(OWN)||[]).filter(x=>x.t===theme).map(x=>({id:x.id,kind:"own",n:x.n,how:"👩‍🏫 Choose the answer",src:"",q:esc(x.q).replace(/_{2,}/g,QZ.K.G),o:x.o,why:""}));
+function bank(n){   // n = lesson, -1 = the whole theme
+  const L=LESSONS[theme],all=[],K=QZ.K,ls=n<0?L.map((_,i)=>i):[n];
+  for(const i of ls){const z=L[i].quiz;
+    for(const a of WORD(theme).filter(a=>z.w.includes(a[0]))){
+      // the word in the gap, and the voice that reads the full sentence, are the same as in WordCraft
+      const[w,,,m,,,,g0]=a,big=/(^|[.!?“”:] ?“?)____/.test(g0)&&!/[,:] ?____/.test(g0)?w[0].toUpperCase()+w.slice(1):w;
+      const full=g0.replace(/\b([Aa])\(n\) (?=____)/,(_,x)=>x+(/^[aeiou]/i.test(w)&&!/^(use|usual)/.test(w)?"n ":" ")).replace("____",big);
+      all.push({id:"w:"+w,kind:"w",how:"✏️ Complete the sentence",src:"",q:esc(g0).replace("____",K.G),o:[w,...a[9]],why:w+" = "+m,say:full})}
+    for(const j of z.p){const d=BANK5[theme].p[j];if(!d)continue;const[t,right,x,y,hint,name]=d,parts=t.split("\n"),tf=/True or False/.test(name);
+      const kind=/^(Which word is it|Odd one out)/.test(name)?"w":parts.length>1||/^(Read|What do you say|What are they doing)/.test(name)?"r":"g",a=pickAnswer(parts,right,tf);
+      all.push({id:"p:"+t,kind,how:tf?"⚖️ True or False?":"👆 "+name,src:parts.length>1?K.box(esc(parts[0]).replace(/_{3,}/g,K.G)):"",q:esc(parts[parts.length-1]).replace(/_{3,}/g,K.G),o:[right,x,y].filter(Boolean),why:tf?"":hint&&!/[?]$/.test(hint)?"💡 "+hint:"",say:a.say,tf})}
+    for(const no of z.t){const d=QZ.BANK[theme].find(x=>x.id===theme+"-"+String(no).padStart(2,"0"));if(d)all.push({...d,kind:"r"})}
+  }
+  return[...own().filter(x=>n<0||x.n===n),...all.filter((x,i)=>all.findIndex(y=>y.id===x.id)===i)];
+}
+const opt=Object.assign({n:10,kinds:["w","g","r"]},readJ(SET));
+let list=[],from=0;
+// not used lately first, the kinds in turn
+function choose(k,skip=[]){
+  const seen=readJ(SEEN)||{},all=mix(bank(from).filter(x=>x.kind!=="own"&&opt.kinds.includes(x.kind)&&!skip.some(y=>y.id===x.id))).sort((a,b)=>(seen[a.id]||0)-(seen[b.id]||0)),out=[];
+  const by=opt.kinds.map(t=>all.filter(x=>x.kind===t)).filter(l=>l.length);
+  while(out.length<k&&by.some(l=>l.length))for(const l of by)if(out.length<k&&l.length)out.push(l.shift());
+  return out;
+}
+function maker(n,keepList){
+  live=false;onKey=null;from=n;loadVoices();
+  if(!keepList)list=choose(opt.n);
+  const draw=()=>{keepJ(SET,opt);maker(from,true)},fresh=()=>{list=choose(opt.n);draw()};
+  const group=(title,...b)=>div("ls-set",el("b",title),...b),on=(b,x)=>{b.classList.toggle("on",x);return b};
+  const has=t=>bank(from).some(x=>x.kind===t),L=LESSONS[theme];
+  const rows=list.map((d,i)=>{const r=div("ls-item");const t=div("");t.innerHTML=`<b>${i+1}. ${QZ.brief({q:d.q,src:""})}</b><small>${KIND[d.kind]} · ✅ ${esc(QZ.label(d.o[0]))}</small>`;
+    const ch=btn("↻","",()=>{const x=choose(1,list)[0];if(x){list[i]=x;draw()}});ch.title="Another question";ch.setAttribute("aria-label","Another question");const no=btn("✕","",()=>{list.splice(i,1);draw()});no.title="Remove";no.setAttribute("aria-label","Remove");
+    r.append(t,ch,no);return r});
+  const mine=own().filter(x=>(from<0||x.n===from)&&!list.some(y=>y.id===x.id));
+  const y=keepList&&scr==="make"?scrollY:0;
+  screen("make",div("card ls-body",el("h1","📝 Quick quiz"),
+    group("Questions from",...L.map((x,i)=>on(btn("Lesson "+(i+1),"",()=>maker(i)),from===i)),on(btn("All lessons","",()=>maker(-1)),from<0)),
+    group("Kinds",...["w","g","r"].map(t=>{const b=on(btn(KIND[t],"",()=>{const k=opt.kinds.includes(t)?opt.kinds.filter(x=>x!==t):[...opt.kinds,t];if(k.some(has)){opt.kinds=k;fresh()}}),opt.kinds.includes(t)&&has(t));b.disabled=!has(t);return b})),
+    group("How many?",...[5,10,15].map(k=>on(btn(String(k),"",()=>{opt.n=k;fresh()}),opt.n===k)),btn("🎲 New questions","",fresh)),
+    div("ls-list",...rows),
+    div("ls-row",btn("＋ One more","",()=>{const x=choose(1,list)[0];if(x){list.push(x);draw()}}),btn("✏️ Write a question","",()=>write()),mine.length?btn(`👩‍🏫 Add my questions (${mine.length})`,"",()=>{list=[...mine,...list];draw()}):""),
+    div("ls-row ls-stick",btn("📖 Lessons","",home),(()=>{const b=btn(`▶ Start (${list.length})`,"go",()=>quiz(list));b.disabled=!list.length;return b})())));
+  scrollTo(0,y);
+}
+// the teacher's own question stays on this computer
+function write(){
+  live=false;
+  const inp=(ph,max)=>{const i=el("input");i.placeholder=ph;i.maxLength=max;i.setAttribute("aria-label",ph);return i},q=inp("Your question. Write ___ for a gap.",140),o=[inp("✅ Right answer",60),inp("Wrong answer",60),inp("Wrong answer (you can leave this empty)",60),inp("Wrong answer (you can leave this empty)",60)],msg=el("p","The game mixes the answers.","ls-note");
+  const saveIt=()=>{const a=o.map(i=>i.value.trim());
+    if(!q.value.trim()||!a[0]||a.filter(Boolean).length<2){msg.textContent="Write a question, the right answer and one wrong answer.";return}
+    if(new Set(a.filter(Boolean).map(x=>x.toLowerCase())).size<a.filter(Boolean).length){msg.textContent="Two answers are the same.";return}
+    const x={id:"own"+Date.now().toString(36),t:theme,n:Math.max(0,from),q:q.value.trim(),o:a.filter(Boolean)};keepJ(OWN,[...(readJ(OWN)||[]),x].slice(-200));
+    list=[own().find(y=>y.id===x.id),...list];maker(from,true)};
+  const old=(readJ(OWN)||[]).filter(x=>x.t===theme);
+  screen("own",div("card ls-body",el("h1","✏️ Write a question"),q,...o,msg,div("ls-row",btn("← Back","",()=>maker(from,true)),btn("✓ Add to the quiz","go",saveIt)),
+    old.length?el("h2","My questions"):"",...old.map(x=>{const r=div("ls-item"),t=div("",el("b",x.q),el("small","Lesson "+(x.n+1)+" · ✅ "+x.o[0])),b=btn("✕","",()=>{if(b.dataset.sure){keepJ(OWN,(readJ(OWN)||[]).filter(y=>y.id!==x.id));list=list.filter(y=>y.id!==x.id);write()}else{b.dataset.sure=1;b.textContent="Delete?"}});r.append(t,b);return r})));
+}
+// one question on one screen. One tap chooses, Check decides; the next question waits for the teacher.
+function quiz(qs){
+  const seen=readJ(SEEN)||{};qs.forEach(d=>{seen.n=(seen.n||0)+1;seen[d.id]=seen.n});keepJ(SEEN,seen);
+  const res=[];let i=0;live=true;
+  const pages=from<0?"69–82":LESSONS[theme][from].pages;
+  const ask=()=>{
+    if(i>=qs.length)return over();
+    const d=qs[i];let mine=-1,done=false;
+    const order=d.tf?(d.o[0]==="True"?[0,1]:[1,0]):mix(d.o.map((_,k)=>k)),v=QZ.view(d,order,(k,b)=>{if(done)return;mine=k;v.querySelectorAll(".qz-opts button").forEach(x=>x.classList.toggle("on",x===b));check.disabled=false});
+    if(!d.src)v.classList.add("solo");
+    const out=div("ls-out"),check=btn("✓ Check","go",()=>show(true)),skip=btn("👀 Show the answer","",()=>show(false)),foot=div("ls-foot",skip,check);check.disabled=true;
+    const show=chosen=>{if(done)return;done=true;const ok=chosen&&mine===0;res[i]=ok;
+      v.querySelectorAll(".qz-opts button").forEach(b=>{b.disabled=true;if(b.dataset.right)b.classList.add("right");else if(b.classList.contains("on"))b.classList.add("wrong")});
+      out.append(el("b",ok?"✅ Correct!":chosen?"❌ Not correct.":"✅ "+QZ.label(d.o[0]),ok||!chosen?"ok":"no"));if(d.why)out.append(el("span",QZ.text(d.why)));
+      foot.replaceChildren(...(d.say?[btn("🔊 Listen","",()=>say(d.say))]:[]),btn(i===qs.length-1?"Finish ▶":"Next ▶","go",()=>{i++;ask()}));pic(out);pic(foot);fit();window.tapLock=Date.now()+350;
+      ok?tone([523,659,784,1047],"triangle",.18):chosen&&tone([220,160],"sawtooth",.28);say(d.say,650)};
+    onKey=x=>{if(x>0)done?(i++,ask()):mine>=0&&show(true)};
+    screen("quiz",div("ls-top",btn("✕","ls-x",()=>maker(from,true)),el("div",d.how,"how read"),el("span",`${i+1} / ${qs.length}`,"ls-page"),el("span","📖 Open your book: "+pages,"ls-page")),div("card ls-body",v,out),foot);
+  };
+  const over=()=>{live=false;onKey=null;const good=res.filter(Boolean).length,miss=qs.filter((_,k)=>!res[k]);tone([523,523,784,659,784,1047],"square",.2);
+    screen("end",div("card ls-body",el("h1",`⭐ ${good} / ${qs.length}`),miss.length?el("h2","Look at these again:"):el("h2","No mistakes! 🌟"),
+      div("ls-miss",...miss.slice(0,8).map(d=>{const p=el("p");p.append(QZ.brief({q:d.q,src:""})+" ",el("b","→ "+QZ.label(d.o[0])));return p})),miss.length>8?el("p",`… and ${miss.length-8} more`,"ls-note"):"",
+      div("ls-row",miss.length?btn(`🔁 Ask these again (${miss.length})`,"go",()=>quiz(mix(miss))):"",btn("📝 New quiz","",()=>maker(from)),btn("📖 Lessons","",home))))};
+  ask();
+}
+// for the voice kit: every sentence of the slides
+window.lessonTexts=t=>[...new Set(LESSONS[t].flatMap(L=>L.slides.flatMap(d=>({talk:()=>d.model,words:()=>d.l.flatMap(x=>[x[0],x[2]]),ask:()=>d.l.map(x=>x[2]),scene:()=>d.l.map(x=>x[2]),rule:()=>d.g.flatMap(g=>g[1].map(x=>bare(x).replace(/^.* → /,""))),cmp:()=>d.l.flatMap(x=>[x[1],x[3]]),read:()=>[...d.l,...d.q.map(x=>x[1])],dlg:()=>d.l.map(x=>x[1])})[d.k]()))).map(speakable))];
+window.lessonBank=(t,n)=>{theme=t;return bank(n)};   // for the test script
+window.liveGame=()=>live;window.saveSession=()=>{};window.leaveText="You can continue this lesson later from the same slide.";
+document.title="Tikabo – Lessons";
+document.head.append(el("style",`
+html{font-size:clamp(9px,min(1.2vw,2.15vh),30px)}
+html body{padding:0;display:block;min-height:100dvh;background-attachment:fixed}
+main.ls{max-width:none;width:100%;min-height:100dvh;padding:.8rem 1.4rem 4.6rem;display:flex;flex-direction:column;gap:.9rem}
+.ls-slide,.ls-quiz{max-width:105rem!important;margin:auto}
+.ls button{margin:0;font-size:1.6rem;padding:.35rem 1.2rem;touch-action:manipulation;color:var(--ink)}.ls button:disabled{opacity:.4;cursor:default}
+.ls .on{background:#ffd447;outline:0}.ls .go{background:#ff9a1f}
+.ls p{margin:0;line-height:1.3}.ls h1{font-size:3rem;margin:0;line-height:1.1}.ls h2{font-size:2rem;margin:0;line-height:1.2}
+.ls .pic{width:1.25em;height:1.25em;vertical-align:-.28em}
+.ls .card{width:100%;max-width:88rem;margin:auto;padding:1.4rem 1.8rem 1.8rem;display:flex;flex-direction:column;gap:1.3rem;align-items:center}
+.ls-row{display:flex;flex-wrap:wrap;gap:1.2rem;justify-content:center;padding-bottom:7px}
+.ls-themes{display:flex;flex-wrap:wrap;gap:1rem .8rem;justify-content:center}.ls .ls-themes button{font-size:1.4rem}
+.ls-lessons{display:grid;grid-template-columns:repeat(2,1fr);gap:1.3rem;width:100%}
+.ls-lesson{border:3px solid var(--ink);border-radius:20px;padding:.8rem 1rem 1rem;display:grid;gap:.4rem;justify-items:center;font-size:1.5rem}.ls-lesson strong{font-size:2.1rem;line-height:1.15}.ls-lesson small{font-size:1.25rem;font-weight:600}
+.ls-lesson:nth-child(1){background:#dff0ff}.ls-lesson:nth-child(2){background:#ffe3df}.ls-lesson:nth-child(3){background:#e6f8d8}.ls-lesson:nth-child(4){background:#ece0ff}
+.ls-top{display:flex;align-items:center;gap:1rem}.ls .ls-top .how{flex:1;margin:0;font-size:2.1rem;padding:.25rem 1rem;text-transform:none;letter-spacing:0;background:#ffd447}
+.ls-page{white-space:nowrap;background:#fffdf5;border:3px solid var(--ink);border-radius:12px;padding:.15rem .8rem;font-weight:800;font-size:1.4rem}
+.ls-dots{display:flex;gap:.45rem}.ls .ls-dots button{font-size:1.3rem;min-width:3.4rem;height:3.4rem;padding:0 .4rem;border-radius:12px;box-shadow:0 3px 0 var(--ink)}.ls .ls-dots .was{background:#b5ec8c}.ls .ls-dots .on{background:#ffd447}
+.ls-foot{display:flex;gap:1.1rem;justify-content:flex-end;align-items:center;padding:0 0 7px}.ls-foot .go{min-width:15rem;font-size:2.1rem!important}.ls-foot .show{background:#8fd0ff}.ls-foot .ls-prev{margin-right:auto}.ls-quiz .ls-foot{justify-content:center}
+.ls-slide .ls-body{flex:1;background:#fffdf5;border:3px solid var(--ink);border-radius:24px;box-shadow:0 7px 0 var(--ink);padding:1.4rem 1.6rem;display:flex;flex-direction:column;gap:1.3rem;justify-content:center;margin-bottom:7px;color:var(--ink)}
+.ls .cov{cursor:pointer}.ls [role=button]{cursor:pointer;-webkit-tap-highlight-color:transparent}.ls [role=button]:focus-visible{outline:4px solid #3b7bf6}
+.ls .ls-q{font-size:3rem;font-weight:800;text-align:center}
+.ls-pics{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}.ls-pics.n4{grid-template-columns:1fr 1fr}
+.ls-pic{border:3px solid var(--ink);border-radius:18px;padding:1rem;background:#e0f2fe;display:flex;align-items:center;gap:1.2rem;font-size:2.2rem;line-height:1.2}.ls-pic:nth-child(3n+2){background:#ffe9e6}.ls-pic:nth-child(3n){background:#e6f8d8}.ls-pic span{font-size:4.6rem;line-height:1}.n4 .ls-pic span{font-size:3rem}
+.ls-model{display:grid;gap:1rem}.ls .ls-line,.ls .ls-sent{font-size:2.1rem;text-align:left;line-height:1.2;padding:.6rem 1.2rem}.ls .ls-line.b{background:#e6f8d8}
+.ls-words{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;flex:1}.ls-word{border:3px solid var(--ink);border-radius:20px;background:#fff;box-shadow:0 4px 0 #b9c6e8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;padding:.8rem .5rem}
+.ls-word span{font-size:7.4rem;line-height:1.05}.ls-name{min-height:5.6rem;display:grid;align-content:center;text-align:center;width:100%}.ls-name b{font-size:2.3rem;line-height:1.1}.ls-name i{font-style:normal;font-size:1.6rem;font-weight:600;color:#7c3aed}
+.ls-word:not(.cov){background:#e6f8d8}.ls-word.cov .ls-name{background:repeating-linear-gradient(45deg,#e8eefb 0 12px,#dbe5fa 12px 24px);border-radius:12px}.ls-word.cov .ls-name *{visibility:hidden}
+.ls .ls-sent{width:100%;text-align:center;font-size:2.4rem;background:#e0f2fe}
+.ls-body.ls-ask{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;align-content:center;font-size:inherit}.ls-body>.ls-ask{border:3px solid var(--ink);border-radius:20px;background:#fff;display:flex;align-items:center;gap:1.2rem;padding:.8rem 1.2rem}
+.ls-ask>span{font-size:5.6rem;line-height:1;flex:none;min-width:7rem;text-align:center}.ls-ask>span.two{font-size:4.2rem;min-width:9.4rem;white-space:nowrap}.ls-ask>div{flex:1;display:grid;gap:.6rem;text-align:left}.ls-ask p{font-size:2.1rem;font-weight:800}
+.ls-ans{display:block;font-size:2.2rem;line-height:1.2;background:#e6f8d8;border:3px solid #65a30d;border-radius:12px;padding:.35rem .9rem;min-height:3.5rem;text-align:left}
+.ls-ans.cov{color:transparent;background:repeating-linear-gradient(45deg,#e8eefb 0 12px,#dbe5fa 12px 24px);border:3px dashed #7f93c9;user-select:none}
+.ls-garden{position:relative;flex:1;min-height:36rem;border:3px solid var(--ink);border-radius:20px;overflow:hidden}.ls-garden svg{position:absolute;inset:0;width:100%;height:100%}.ls-body.ls-scene{padding:.9rem;gap:.9rem}
+.ls-actor{position:absolute;transform:translate(-50%,-50%);background:#fffdf5;border:4px solid var(--ink);border-radius:26px;padding:.6rem 1rem;display:flex;align-items:flex-end;box-shadow:0 5px 0 #0003}.ls-actor span{font-size:6.6rem;line-height:1}.ls-actor em{font-style:normal;font-size:4.8rem;line-height:1;margin-left:-.4rem}.ls-actor.seen{background:#e6f8d8}.ls-actor.now{background:#ffd447}
+.ls-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;flex:1;align-items:stretch}.ls-groups.n2{grid-template-columns:1fr 1fr}.ls-group{border:3px solid var(--ink);border-radius:20px;padding:1rem;display:flex;flex-direction:column;gap:1rem;justify-content:space-evenly;background:#e0f2fe}.ls-group:nth-child(2){background:#ffe9e6}.ls-group:nth-child(3){background:#fff3c4}.ls-group h2{text-align:center;font-size:2.2rem}
+.ls .ls-rule{font-size:2.5rem;font-weight:800;background:#fff;border-radius:14px;padding:.8rem 1rem;border:2px solid #16255c55;line-height:1.35}.ls-rule mark{background:#ffd447;color:inherit;border-radius:.25em;padding:0 .14em}.ls-rule mark.be{background:#8fd0ff}.ls-rule.cov mark{color:transparent;background:#dbe5fa;box-shadow:inset 0 -.12em 0 #16255c}
+.ls .ls-note{text-align:center;font-size:1.9rem;font-weight:800;white-space:pre-wrap}
+.ls-cmp{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1.4rem}.ls-cmp h2{text-align:center;font-size:2.2rem}.ls .ls-use{display:flex;align-items:center;gap:1.1rem;text-align:left;font-size:2.1rem;line-height:1.2;background:#e0f2fe;border:3px solid var(--ink);border-radius:18px;padding:.4rem 1rem;box-shadow:none}.ls-use span{font-size:4rem;line-height:1.05}.ls .ls-use.t{background:#ffe08a}.ls .ls-use.cov{background:#fff}.ls-use.cov b{color:transparent;background:repeating-linear-gradient(45deg,#e8eefb 0 12px,#dbe5fa 12px 24px);border-radius:10px;flex:1}
+.ls-body.ls-read{display:grid;grid-template-columns:1.15fr 1fr;align-items:stretch}.ls-text{border:3px solid var(--ink);border-radius:18px;background:#fff8dc;padding:1rem 1.2rem;display:flex;flex-direction:column;justify-content:space-evenly;gap:.5rem}.ls-text h2{text-align:center}.ls-text p{font-size:2rem;font-weight:600;cursor:pointer;border-radius:10px;padding:.2rem .5rem}.ls-text .now{background:#ffd447}
+.ls-qs{display:flex;flex-direction:column;justify-content:space-evenly;gap:.7rem}.ls-qs>div{display:grid;gap:.35rem}.ls-qs p{font-size:2rem;font-weight:800}.ls-qs .ls-ans{font-size:1.95rem;min-height:0}
+.ls-body.ls-dlg{gap:.6rem}.ls-say{display:flex;align-items:center;gap:1rem}.ls-say.r{flex-direction:row-reverse}.ls-who{display:grid;justify-items:center;width:6.5rem;flex:none}.ls-who span{font-size:3.1rem;line-height:1.05}.ls-who small{font-size:1.15rem;font-weight:800;line-height:1}.ls-say>b{font-size:2.05rem;line-height:1.2;background:#dff0ff;border:3px solid var(--ink);border-radius:18px;padding:.4rem 1.2rem;max-width:75%}.ls-say.r>b{background:#e6f8d8}.ls-say .cov,.ls-say .role{color:transparent;background:repeating-linear-gradient(45deg,#e8eefb 0 12px,#dbe5fa 12px 24px)}.ls-say.now>b{background:#ffd447}.ls-say.now>.cov,.ls-say.now>.role{background:#ffe9a3}
+.ls-can{display:grid;gap:.7rem;font-size:2.2rem;font-weight:800;text-align:left}
+.ls-set{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;width:100%;padding-bottom:5px}.ls-set>b{font-size:1.6rem;min-width:12rem;text-align:left}.ls .ls-set button{font-size:1.45rem}
+.ls-list{display:grid;gap:.6rem;width:100%}.ls-item{width:100%;display:flex;align-items:center;gap:.8rem;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:.4rem .9rem .6rem;text-align:left}.ls-item>div{flex:1;display:grid;min-width:0}.ls-item b{font-size:1.5rem;line-height:1.25}.ls-item small{font-size:1.2rem;font-weight:600}.ls .ls-item button{font-size:1.4rem;padding:.1rem .9rem;box-shadow:0 3px 0 var(--ink)}
+.ls-stick{position:sticky;bottom:.6rem;z-index:3}
+.ls input{font:inherit;font-size:1.7rem;font-weight:800;width:min(100%,60rem);border:3px solid var(--ink);border-radius:14px;padding:.5rem 1rem;color:var(--ink);background:#fff}
+.ls-quiz .card{max-width:none;flex:1;justify-content:center;margin:0 0 7px}.ls .qz{--u:1.45rem;grid-template-columns:1.05fr 1fr}.ls .qz.solo{grid-template-columns:1fr;max-width:72rem;margin:auto}.ls .solo .qz-src{display:none}.ls .solo .qz-q{font-size:2.8rem}.ls .solo .qz-opts{grid-template-columns:1fr 1fr}
+.ls-out{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;justify-content:center;align-items:center;min-height:3.6rem;font-size:1.9rem;font-weight:600}.ls-out b{font-size:2.3rem}
+.ls-miss{display:grid;gap:.6rem;font-size:1.7rem;font-weight:600;text-align:left;width:100%}.ls-miss p{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:.3rem 1rem}
+@media(max-width:699px){html{font-size:10px}main.ls{padding:.8rem .8rem 5.4rem}.ls-top{flex-wrap:wrap}.ls .ls-top .how{font-size:1.7rem;order:-1;flex-basis:100%}.ls-lessons,.ls-body.ls-ask,.ls-groups,.ls-groups.n2,.ls-body.ls-read,.ls .qz,.ls .solo .qz-opts{grid-template-columns:1fr}.ls-words,.ls-pics,.ls-pics.n4{grid-template-columns:1fr 1fr}.ls .ls-dots button{min-width:2.9rem;height:2.9rem}.ls-foot{flex-wrap:wrap}.ls-foot .go{min-width:9rem}.ls-actor span{font-size:3.6rem}.ls-actor em{font-size:2.6rem}}
+`));
+home();
+})();
+</script>
 <script type="text/plain" id="f_print">
 // ===== PRINT: paper tests from the Practice Test questions and word sheets from the WordCraft words. Only the teacher page opens it. =====
 // It runs on its own empty page (printDoc in the last script). Black and white A4: white background, thin lines, no filled colours.
@@ -10113,9 +10431,9 @@ function show(...k){
   else{f.style.opacity=0;fade(f,1,0,280);setTimeout(close,280)}
   k.forEach((e,i)=>fade(e,0,1,380,18,i*60));
 }
-// the five modes: a big picture on the left, the name next to it
+// the modes: a big picture on the left, the name next to it
 const modes=(...k)=>{const d=row(...k);d.classList.add("modes");k.forEach(b=>{const[name]=b.textContent.split(" ",1);b.replaceChildren(picture(name),el("span",b.textContent.slice(name.length+1)))});return d};
-function main(){asked++;flush();cur=null;forget("sc_cur");show($("logoT").content.cloneNode(true),el("h2","Choose a mode"),modes(el("button","🏠 Home Practice",()=>enter("home")),el("button","🏫 Class Game",()=>enter("class")),el("button","🎁 Mystery Boxes",()=>enter("box")),el("button","📝 Practice Test",()=>enter("test")),el("button","🔤 WordCraft",()=>enter("words"))),
+function main(){asked++;flush();cur=null;forget("sc_cur");show($("logoT").content.cloneNode(true),el("h2","Choose a mode"),modes(el("button","🏠 Home Practice",()=>enter("home")),el("button","🏫 Class Game",()=>enter("class")),el("button","🎁 Mystery Boxes",()=>enter("box")),el("button","📝 Practice Test",()=>enter("test")),el("button","🔤 WordCraft",()=>enter("words")),...(user&&user.role==="student"?[]:[el("button","📖 Lessons",()=>enter("lesson"))])),
   mini(...(TRIAL?[el("span","Trial version · results are not saved")]:user?[el("span",user.name+(user.cls?" · "+user.cls:"")),el("button","Sign out",signOut)]:[]),el("button","About Tikabo",()=>{location.href="tanitim/"+(TRIAL?"?deneme":"")}),...(TRIAL?[]:[el("button","Teacher page",teacherPage)])),COPY())}   // tanitim/ = the introduction page for students, parents and teachers
 // the copyright line under the main menu
 const COPY=()=>{const p=el("p","© 2026 Ali Kaytan. All rights reserved. Textbook material belongs to its owners.");p.className="copy";return p};
@@ -10164,6 +10482,8 @@ function play(mode,pool){
   // Mystery Boxes and Practice Test run on top of the Home page, so all of them use the same questions and voice
   const extra={words:()=>`const PLAYER=${JSON.stringify(player).replace(/</g,"\\u003c")},UNIT_ID=${JSON.stringify(pool.id)},THEME_NAME=${JSON.stringify(pool.name)};`+$("icons").textContent+$("f_words").textContent,
     box:()=>"const THEMES="+JSON.stringify({5:POOLS.home5,6:POOLS.home})+";"+$("icons").textContent+$("f_test5").textContent+$("f_g5").textContent+$("f_box").textContent,
+    // Lessons (block f_lesson): slides and a quick quiz from the questions and words that are already in the game
+    lesson:()=>{const w=$("f_words").textContent;return"const THEMES="+JSON.stringify({5:POOLS.home5,6:POOLS.home,8:POOLS.home8})+",WORDS_CODE="+JSON.stringify(w.slice(w.indexOf("const SETS={")+12,w.indexOf("\n}[UNIT_ID]"))).replace(/</g,"\\u003c")+";"+$("icons").textContent+$("f_test5").textContent+$("f_g5").textContent+$("f_lesson").textContent},
     test:()=>`const PLAYER=${JSON.stringify(player).replace(/</g,"\\u003c")},TEST_ID=${JSON.stringify(pool.id)},THEME_NAME=${JSON.stringify(pool.name)};`+$("f_sol").textContent+(pool.id[0]==="G"?$(pool.id.startsWith("G5")?"f_test5":"f_lgs").textContent:"")+$("f_test").textContent}[mode];
   const add=code=>"<script>"+code+"<\/script>";
   const teams=()=>add($("icons").textContent+"watchTeams();");
@@ -10224,7 +10544,7 @@ let user=TRIAL?{role:"teacher",name:"Guest",cls:""}:load1("sc_user");   // {role
 if(user)player=user.name;
 let gate=null;
 const status=()=>gate||(gate=fetch(SCORE_URL+"?v=1",{signal:AbortSignal.timeout(30000)}).then(r=>r.json()).then(x=>x.v&&x.login?"login":"old").catch(()=>{gate=null;return"offline"}));
-const LOCKED={class:"Class Game",box:"Mystery Boxes"};   // these two are for the board
+const LOCKED={class:"Class Game",box:"Mystery Boxes",lesson:"Lessons"};   // these three are for the board
 const note=t=>{const p=el("p",t);p.className="note";return p};
 const mini=(...k)=>{const d=el("div");d.className="mini";d.append(...k);return d};
 function go(mode){LOCKED[mode]?play(mode):grades(mode)}
