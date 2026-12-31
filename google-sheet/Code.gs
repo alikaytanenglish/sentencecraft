@@ -1,4 +1,4 @@
-// Tikabo: öğrenci girişi ve çalışma kaydı (Google Sheet > Uzantılar > Apps Script).
+// Enbika: öğrenci girişi ve çalışma kaydı (Google Sheet > Uzantılar > Apps Script).
 // Öğrenci adları, şifreler ve öğretmen kodu yalnız bu tabloda durur; bu dosyaya hiçbirini yazmayın.
 // - Öğrenci listesi: başlıklarında "First Name" ve "Access Code" olan sayfa (ZipGrade'in students.csv dosyası, olduğu gibi).
 // - Settings: öğretmen kodu. Log: oyunun gönderdiği kayıtlar. İkisini kurulum() açar.
