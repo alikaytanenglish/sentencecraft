@@ -2,14 +2,14 @@
 İngilizce oyunu (eski adları: Tikabo, SentenceCraft). Adres: https://enbika.com/
 
 ## Tanıtım sayfası
-`tanitim/` klasörü öğrenci, veli ve öğretmen için tanıtım sayfasıdır: https://enbika.com/tanitim/ . Resimler oyunun gerçek ekranlarıdır, içindeki öğrenci adları uydurmadır.
+`tanitim/` klasörü öğrenci, veli ve öğretmen için tanıtım sayfasıdır: https://enbika.com/tanitim/ . Resimler oyunun gerçek ekranlarıdır, içindeki öğrenci adları uydurmadır. İki video vardır: `video-ogretmen.mp4` (öğretmenler) ve `video-veli.mp4` (veliler ve öğrenciler).
 
 ## Öğrenci girişi ve kayıt
 Öğrenciler kendi koduyla girer. Liste, kodlar ve sonuçlar öğretmenin Google tablosunda durur; bu depoya öğrenci bilgisi konmaz.
 Tablonun betiği: `google-sheet/Code.gs`. Betik değişince: Apps Script > Dağıt > Dağıtımları yönet > Düzenle > Yeni sürüm (adres aynı kalır).
 
 ## Deneme bağlantısı
-https://enbika.com/?deneme : başka okullardaki öğretmenler ve öğrencileri için. Kod ve isim istemez, bütün sınıflar ve bölümler açıktır, hiçbir sonuç kaydedilmez, Teacher page görünmez.
+https://enbika.com/?deneme : başka okullardaki öğretmenler ve öğrencileri için. Kod ve isim istemez, bütün sınıflar ve bölümler açıktır, hiçbir sonuç kaydedilmez, Teacher page görünmez. Videolardaki kısa adresi: https://enbika.com/dene (`dene/` klasörü).
 
 ## Ana ekran simgesi
 `manifest.webmanifest` ve `icon-*.png` dosyaları telefondaki simgeyi ve tam ekran açılışı sağlar. İnternetsiz kopya (service worker) bilerek yoktur, böylece eski sürüm takılı kalmaz.
