@@ -8,6 +8,9 @@
 Öğrenciler kendi koduyla girer. Liste, kodlar ve sonuçlar öğretmenin Google tablosunda durur; bu depoya öğrenci bilgisi konmaz.
 Tablonun betiği: `google-sheet/Code.gs`. Betik değişince: Apps Script > Dağıt > Dağıtımları yönet > Düzenle > Yeni sürüm (adres aynı kalır).
 
+## Başka öğretmenler (küçük deneme grubu)
+Tablonun sahibi: Teacher page > "Teachers" ile öğretmen ekler, sistem giriş kodu verir. O öğretmen Teacher page > "My classes and codes" ile sınıfını açar, adları yapıştırır, öğrenci kodlarını kart olarak yazdırır (A4'e 10, 15, 20 ya da 30 kart). Her öğretmen yalnız kendi öğrencilerini görür. Yalnız ad ve soyadın ilk harfi kaydedilir. Bilgiler aynı Google tablosunda `Teachers` ve `Class lists` sayfalarındadır.
+
 ## Deneme bağlantısı
 https://enbika.com/?deneme : başka okullardaki öğretmenler ve öğrencileri için. Kod ve isim istemez, bütün sınıflar ve bölümler açıktır, hiçbir sonuç kaydedilmez, Teacher page görünmez.
 
