@@ -9687,13 +9687,170 @@ pic(document.body);new MutationObserver(l=>new Set(l.map(r=>r.target)).forEach(e
 (()=>{
 // ---- THE BOOKS. Only our own layer is here: where an activity is on the page (in % of the page), the answers and the links. The pages are pictures in the folder book/ (the decision of Ali Kaytan; they belong to the ministry).
 // file: the official page of the ministry where the teacher downloads the PDF. pages: address of page pictures with {n} for the page number; empty, or the pictures do not open = the teacher's own PDF is used.
+// media (of a book): the folder of the sound and video files; media (of a theme): the keys that are there, book/6/t1-story.mp4, t1-1.1.mp3. The other keys are links to EBA.
 // act: n name · r [x,y,width,height] · m answers written on the page, opened one by one: [x,y,"text"], [x,y,"o",width,height] a ring, ["L",x1,y1,x2,y2] a line; a list of these opens together
 //      l answers next to the page · e: they are examples · a sound or video: [name, page of the ministry (EBA), key of the file that the teacher can add]
 const EBA=id=>"https://ders.eba.gov.tr/ders//redirectContent.jsp?resourceId="+id+"&resourceType=1&resourceLocation=2";
 const row=(y,...m)=>m.map(([x,t])=>[x,y,t]);
 const link3=(i,j,k)=>{const y=n=>11+1.93*n;return[["L",40,y(i),42.7,y(j)],["L",64.6,y(j),67.8,y(k)]]};
 const STORY=["▶ Digital story",EBA("017acf5da3c8ce9ad4240166b5449a3a"),"story"];
-const BOOKS={6:{name:"Grade 6 Student's Book",count:167,test:[69,"Family Life"],file:"https://tymm.meb.gov.tr/kitap/298/ingilizce-dersi-6sinif-ders-kitabi",pages:"book/6/p{n}.webp",themes:{T4:{from:69,to:82,
+const STORY1=["▶ Digital story",EBA("12fe6960b013692a9fa6f6e258a10d1f"),"story"],STORY2=["▶ Digital story",EBA("96ad2a518bf885590c6aa5fca06fc6fe"),"story"],track=(k,id)=>["🔊 Track "+k,EBA(id),k];
+const BOOKS={6:{name:"Grade 6 Student's Book",count:167,test:[69,"Family Life"],file:"https://tymm.meb.gov.tr/kitap/298/ingilizce-dersi-6sinif-ders-kitabi",pages:"book/6/p{n}.webp",media:"book/6/",themes:{
+/*new*/T1:{from:27,to:40,media:["story","1.1","1.2","1.3","1.4","1.5","1.6"],
+parts:[[27,"Theme 1"],[28,"Get Ready"],[30,"Ready to Start"],[31,"Ready to Say"],[32,"Ready to Learn"],[34,"Ready to Build"],[36,"Ready to Read"],[37,"Ready to Write"],[38,"Ready to Explore"],[39,"Ready to Review"],[40,"Ready to Present"]],
+acts:{
+27:[
+ {n:"School Life",r:[8,52.9,92,39.4]}],
+28:[
+ {n:"Digital story",r:[4,2,96,95],a:STORY1,l:["1 · He is reading a book in the library.","2 · a conference hall","3 · a national day"]}],
+29:[
+ {n:"Pictures 4–6",r:[0,14,97,80],l:["4 · a science lab","5 · a lunch hall / a canteen","6 · a sports field"]}],
+30:[
+ {n:"Activity 1",r:[9,15.8,82,19.7],a:STORY1,m:[[61.7,25.3,"✓"],[28.2,28.3,"✓"],[58.5,28.3,"✓"],[30.7,31.3,"✓"]]},
+ {n:"Activity 2",r:[9,35.5,82,26.6],m:[[23.4,49.0,"f"],[62.3,49.0,"a"],[81.7,49.0,"b"],[23.4,60.9,"e"],[42.9,60.9,"c"],[62.3,60.9,"g"],[81.7,60.9,"d"]],l:["Picture 2 is the extra one."]},
+ {n:"Activity 3",r:[9,61.8,82,19.4],a:STORY1,m:[[67,68.8,"✓"],[48,70.6,"✓"],[48,72.4,"✓"],[48,74.2,"✓"],[57.6,76.0,"✓"],[[48,77.8,"✓"],[57.6,77.8,"✓"]],[76.6,79.6,"✓"]]},
+ {n:"Activity 4",r:[9,81,82,12.8],e:1,l:["Defne reads a poem, finds Atatürk’s speeches and decorates the classroom.","Sude is the leader. She sings in the choir with Defne.","Mrs Günay guides the programme."]}],
+31:[
+ {n:"Activity 5",r:[9,6.8,82,20.2],m:[[18.5,13.0,"✓"],[18.5,18.4,"✓"],[18.5,20.2,"✓"],[18.5,22.0,"✓"],[18.5,25.6,"✓"]],l:["1 · reading a book","3 · celebrating a national day","4 · joining science club","5 · having lunch","6 · playing sports"]},
+ {n:"Activity 6",r:[9,28.5,80,16],a:STORY1,m:[[21.5,34.2,"4"],[21.5,36.0,"2"],[21.5,37.8,"5"],[21.5,39.5,"3"],[21.5,41.3,"1"]]},
+ {n:"Activity 7",r:[9,45,80,10.8]},
+ {n:"Say · 1",r:[9,64.4,82,13.4],a:track("1.1","183c32ebd3ae89345fb7f3c333993c96")},
+ {n:"Say · 2",r:[9,77.2,60,12.2],e:1,a:track("1.2","fc51244b0982ff7067cf1898bc46fa65"),l:["I really like our new ↗ science ↘ teacher.","Yeah, her lessons are ↗ always ↘ interesting."]},
+ {n:"Say · 3",r:[9,89.3,82,3.4]}],
+32:[
+ {n:"Activity 1",r:[9,12.6,82,14.4],m:[[17.8,18.1,"✓"],[17.8,19.7,"✓"],[17.8,24.3,"✓"],[44.2,19.7,"✓"],[65.8,21.2,"✓"],[65.8,24.3,"✓"]]},
+ {n:"Digital activity",r:[78,5,14,8],a:["▶ Digital activity",EBA("d0115f4c3ccb960e1bf90661d421c7dd")],hide:1},
+ {n:"Activity 2",r:[9,27.6,82,12.6],a:STORY1,m:[[15.6,33.8,"✓"],[15.6,36.9,"✓"],[15.6,38.4,"✓"],[42,32.2,"✓"],[42,35.3,"✓"],[42,38.4,"✓"],[63.5,32.2,"✓"],[63.5,33.8,"✓"],[63.5,35.3,"✓"],[63.5,38.4,"✓"]]},
+ {n:"Activity 3",r:[9,40.2,82,4.4]},
+ {n:"Activity 4",r:[9,44.9,82,18.5],m:[[36.6,49.9,"6"],[36.6,51.6,"3"],[36.6,53.2,"1"],[36.6,54.9,"9"],[36.6,56.6,"8"],[36.6,58.2,"7"],[36.6,59.9,"4"],[36.6,61.6,"2"]],l:["Number 5 is the extra one. (a parade)"]},
+ {n:"Activity 5",r:[9,63.2,82,14.2]},
+ {n:"Activity 6",r:[9,78,82,14.8],e:1,m:[[63,84.3,"reading a book"],[63,86.4,"doing an experiment"],[66,88.4,"having lunch"],[67,90.5,"playing football"]]}],
+33:[
+ {n:"Activity 7",r:[9,5,80,16.4],a:track("1.3","8bfade9d21a985eeb423e56df7c44439"),m:[[40.6,13.1,"o",15.4,2],[17.9,16.6,"o",9.3,2],[69.5,20.2,"o",27.3,2]]},
+ {n:"Activity 8",r:[9,21,83,30],a:track("1.4","03b12cfcf71998de20bd159a1436538a"),m:[[47,28.3,"assembly"],[31.5,33.7,"celebration"],[49.3,35.4,"fail"],[35,39.1,"follow"],[40,40.8,"helpful"],[45.6,42.7,"try"]]},
+ {n:"Activity 9",r:[9,51,82,4.4]},
+ {n:"Play the game",r:[8,66,84,28],s:0.9,m:[[[61,73.7,"leader"],[61,77.1,"teacher"],[61,80.6,"headmaster"]],[[80.3,73.7,"parade"],[80.3,77.1,"festival"],[80.3,80.6,"ceremony"]]]}],
+34:[
+ {n:"Activity 1",r:[9,12.6,40.5,23.2]},
+ {n:"Digital activity",r:[78,5,14,8],a:["▶ Digital activity",EBA("cfa5eca20fa398934278f9a256c31372")],hide:1},
+ {n:"Activity 2",r:[50,12.6,42,23.2],a:STORY1,m:[[52.4,20.0,"✓"],[52.4,22.0,"✓"],[52.4,30.0,"✓"],[52.4,32.1,"✓"]],l:["c is about the future (will). d asks for something (can)."]},
+ {n:"Activity 3",r:[9,36,82,4.3]},
+ {n:"Activity 4",r:[9,40.2,83,16]},
+ {n:"Activity 5",r:[9,56.4,41,21.8]},
+ {n:"Activity 6",r:[50,56.4,43,26],m:[[85.9,61.5,"o",5.3,2],[85.5,63.1,"o",4.7,2],[58.0,67.7,"o",6.0,2],[85.8,69.2,"o",3.4,2],[76.9,72.3,"o",4.2,2]]},
+ {n:"Activity 7",r:[9,79,82,14],m:[[23.2,83.7,"o",2.9,2],[53.3,83.7,"o",8.6,2],[85.1,83.7,"o",7.4,2],[45.5,85.4,"o",4.2,2],[78.1,85.4,"o",5.3,2],[44.4,87.2,"o",10.4,2],[49.8,89.0,"o",4.2,2],[83.9,89.0,"o",5.4,2],[82.0,90.8,"o",3.5,2]]}],
+35:[
+ {n:"Activity 8",r:[9,4.8,82,30.6],s:0.75,a:track("1.5","4d3356854b6471d54319eccd10a68e49"),m:[[28.3,12.0,"work"],[46.7,13.9,"organises"],[30.7,15.7,"gives"],[40.3,17.4,"guides"],[42.5,19.3,"follow"],[30.3,21.0,"try"],[55.4,21.0,"take care"],[43.4,22.8,"prepare"],[38.9,24.6,"decorate"],[36.6,26.4,"starts"],[19.6,28.1,"raises"],[49.4,28.1,"sing"],[47.4,29.9,"gives"],[27.6,31.8,"sings"],[34.4,33.6,"makes"]]},
+ {n:"Activity 9",r:[9,35.4,80,24.6],m:[[50,41.8,"My father always helps me with my homework."],[50,45.9,"I usually see you in the mornings."],[50,50.0,"Our teacher often greets us with a smile."],[50,54.1,"She sometimes reads a book before bed."],[50,58.3,"We never leave them at home."]]},
+ {n:"Play the game",r:[8,68.5,84,26]}],
+36:[
+ {n:"Activities 1–2",r:[9,12.6,82,34.2],m:[[26,29.7,"Our School Day"],[51,29.7,"Science Class Fun"],[76,29.7,"Library Day"]]},
+ {n:"Activity 3",r:[9,46.7,82,4.3]},
+ {n:"Activity 4",r:[9,50.8,82,21],m:[[80,55.1,"T"],[[80,57.9,"F"],[45.7,59.2,"They always listen to their teachers carefully."]],[[80,60.7,"F"],[45.7,62.1,"There are many exciting things in it."]],[80,63.4,"T"],[80,66.3,"T"],[[80,69.0,"F"],[45.7,70.5,"He sometimes finds a comfortable spot there."]]]},
+ {n:"Activity 5",r:[9,71.8,82,14.6],l:["a · They walk quietly in line.","b · in the school library","c · It is near the window.","d · Hale helps with the experiments. Elif supports her, too.","e · on Friday afternoons","f · Because he finds them enjoyable."]},
+ {n:"Activity 6",r:[9,86.2,82,7.2]}],
+37:[
+ {n:"Activity 1",r:[9,12.6,82,29.2],m:[[49.9,19.0,"o",16.6,2]]},
+ {n:"Activity 2",r:[9,42,82,8.6]},
+ {n:"Activity 3",r:[9,50.6,83,9.2],e:1,l:["a · My favourite school routines are club activities.","b · I usually study in the library with my friends.","c · Our PE lesson makes me feel energetic."]},
+ {n:"Activity 4",r:[9,59.6,84,34]}],
+38:[
+ {n:"Activity 1",r:[9,12.6,83,39.6],m:[[58.3,17.3,"o",39.1,2]]},
+ {n:"Activity 2",r:[9,20.4,83,39.3],a:track("1.6","7c40d606099e0ad498df8e92a8b27742"),m:[[26,35.5,"Miray"],[52.3,35.5,"Serdar"],[78,35.5,"Utku"]]},
+ {n:"Activity 3",r:[9,59.4,83,21.3],m:[[[76.7,63.9,"F"],[44,65.3,"They are about schools and school routines."]],[76.7,66.7,"T"],[[76.7,69.5,"F"],[44,70.9,"They start at 8:40 a.m."]],[76.7,72.3,"T"],[[76.7,75.1,"F"],[44,76.5,"They spend a fun day in nature."]],[76.7,77.9,"T"]]},
+ {n:"Activity 4",r:[9,80.4,84,13.8],a:["🎤 Karaoke",EBA("0a5fef46b9ff73b6591e2940144b1313"),"karaoke"]}],
+39:[
+ {n:"Activity 1",r:[9,12.6,86,59.7],e:1,l:["a · three: Susan, Atlas and Defne","b · Friends help each other and work as a team."]},
+ {n:"Activity 2",r:[9,73.4,41,20.6],l:["a · They are excited.","b · Because she is a team player.","c · She usually joins school trips.","d · Because Atlas helps her to feel good."]},
+ {n:"Activities 3–4",r:[50,73.4,46,20.6]}],
+40:[
+ {n:"Project",r:[5,3.5,92,91],a:["▶ EBA",EBA("5d3c5409dd6d2ba35ae53193f4fb3c84")]}]},
+quiz:[
+ {f:27,t:31,n:"Roles at school",p:[[0,11],[161,163]],q:[6,8,13,18,22,35],w:["celebrate","leader","flag","ceremony","speech","assembly","parade","canteen","choir","poem","decorate","responsible","tidy up"]},
+ {f:32,t:33,n:"School words",p:[[12,35],[77,78],[159,160]],q:[7,25,29,35,36,39],w:["follow","helpful","pass","greet","fail","library","volunteer","try","interview","enter","playground","headmaster","festival"]},
+ {f:34,t:34,n:"Always, never, me, him",p:[[52,64],[95,115]],q:[2,9,12,14,15,27,31],w:["before","later","on time"]},
+ {f:35,t:35,n:"The school ceremony",p:[[65,76],[126,136]],q:[30,38],w:["support","national anthem","pack","celebrate","lend","borrow","guide","permission"]},
+ {f:36,t:36,n:"School days",p:[[84,85],[140,144],[152,156]],q:[5,19,20,21,26,28,34],w:["line up","rule","library","bell","carefully","regularly","borrow","manner"]},
+ {f:37,t:38,n:"My school routines",p:[[79,83],[137,139],[145,151]],q:[4,10,16,17,33,37],w:["keen","term","soon","regularly","do your best"]},
+ {f:39,t:40,n:"Review",p:[[36,51],[86,94],[116,125],[157,158]],q:[1,3,11,23,24,32,40],w:["team player","make the grade","in the spotlight","take care of","instruction","willingly","cheerfully"]}]},
+T2:{from:41,to:54,media:["story","2.1","2.2","2.3","2.4"],
+parts:[[41,"Theme 2"],[42,"Get Ready"],[44,"Ready to Start"],[45,"Ready to Say"],[46,"Ready to Learn"],[48,"Ready to Build"],[50,"Ready to Read"],[51,"Ready to Write"],[52,"Ready to Explore"],[53,"Ready to Review"],[54,"Ready to Present"]],
+acts:{
+41:[
+ {n:"Classroom Life",r:[8,52.9,92,39.4]}],
+42:[
+ {n:"Digital story",r:[4,2,96,95],e:1,a:STORY2,l:["1 · They are studying together.","2 · She is brushing her teeth.","3 · They are ready for school."]}],
+43:[
+ {n:"Pictures 4–6",r:[0,14,97,80],e:1,l:["4 · The teacher is at the board.","5 · He is writing on the board.","6 · She is reading in the library."]}],
+44:[
+ {n:"Activity 1",r:[9,15.8,82,19.7],a:STORY2,m:[[33.2,22.3,"✓"],[21.9,25.3,"✓"],[60.4,25.3,"✓"],[28.2,31.3,"✓"],[54.1,31.3,"✓"]]},
+ {n:"Activity 2",r:[9,35.8,82,26.6],m:[[23.4,49.5,"a"],[42.9,49.5,"d"],[62.3,49.5,"e"],[81.7,49.5,"b"],[23.4,61.4,"c"],[42.9,61.4,"f"],[62.3,61.4,"g"]],l:["Picture 8 is the extra one."]},
+ {n:"Activity 3",r:[9,62.2,82,13]},
+ {n:"Activity 4",r:[9,75.3,83,18],s:0.8,a:STORY2,m:[[37,83.3,"half past seven"],[40.5,88.0,"family"],[33.8,90.2,"teeth"],[57.5,83.3,"pairs"],[64.3,88.0,"games"]]}],
+45:[
+ {n:"Activity 5",r:[9,6.8,80,13.2],a:STORY2,m:[[36.7,11.2,"o",10.0,2],[51.1,13.0,"o",16.1,2],[51.8,14.8,"o",5.0,2],[56.0,16.6,"o",8.5,2],[34.2,18.4,"o",7.6,2]]},
+ {n:"Activity 6",r:[9,21.2,80,13.4],a:STORY2,m:[[19.3,25.4,"3"],[19.3,27.3,"5"],[19.3,29.1,"2"],[19.3,30.8,"4"],[19.3,32.7,"1"]]},
+ {n:"Activity 7",r:[9,35.4,80,10.8],e:1,l:["a · She is brushing her teeth.","b · They are smiling. They are ready for school.","c · She is reading a book in the library."]},
+ {n:"Activity 8",r:[9,46.9,82,15.6]},
+ {n:"Say · 1",r:[9,69,84,12.6],e:1,a:track("2.1","d244f3a4cf738e5b972227c74123ed36"),l:["I ↗ don’t have time to ↘ watch it."]},
+ {n:"Say · 2",r:[9,79.6,83,9.6]},
+ {n:"Say · 3",r:[9,89.3,82,4.3]}],
+46:[
+ {n:"Activity 1",r:[9,12.6,82,18.8],e:1,l:["It is about daily and study routines."]},
+ {n:"Digital activity",r:[78,5,14,8],a:["▶ Digital activity",EBA("9fe53845afb18b5cc9da7fead5c439bf")],hide:1},
+ {n:"Activity 2",r:[9,16.8,40.5,14.6],a:track("2.2","88db93b64d919eac17b98075cc31b9b0"),m:[[22.9,24.8,"o",16.5,2],[18.9,28.4,"o",8.6,2],[32.9,30.2,"o",6.9,2]]},
+ {n:"Activity 3",r:[9,31.2,41.5,25.2],a:track("2.3","c12ba348124c71ea2293c089ad707e32"),m:[[46.7,40.5,"✓"],[46.7,42.2,"✓"],[46.7,44.0,"✓"],[46.7,47.6,"✓"],[46.7,49.4,"✓"],[46.7,53.0,"✓"],[46.7,54.8,"✓"]]},
+ {n:"Activity 4",r:[50.3,31.2,42.5,25.6],s:0.9,m:[[65.7,41.0,"revises"],[62,45.6,"How often"],[65.6,47.1,"practises"],[66.6,48.7,"normally"],[62,51.8,"before"],[81.2,53.3,"pairs"]],l:["The extra one is “habit”."]},
+ {n:"Activity 5",r:[9,56.9,82,9],a:STORY2,m:[[45.3,61.3,"o",8.4,2],[55.2,62.8,"o",11.5,2],[26.6,64.4,"o",5.5,2]]},
+ {n:"Activity 6",r:[9,65.7,83,18.2],e:1,l:["They are talking about reading the new words aloud with a peer."]},
+ {n:"Activity 7",r:[9,83.8,84,9.6]}],
+47:[
+ {n:"Activity 8",r:[9,6.8,67,15.4],m:[[27.5,12.3,"5"],[27.5,14.2,"3"],[27.5,16.2,"1"],[27.5,18.1,"2"],[27.5,20.0,"6"]],l:["Number 4 is the extra one."]},
+ {n:"Activity 9",r:[9,23.3,83,20.2],s:0.56,m:[[35,32.5,"one hundred and fifty"],[66,32.5,"two hundred and fifty"],[25.9,41.6,"three hundred and fifty"],[57,41.6,"four hundred and fifty"],[72.4,41.6,"five hundred"]]},
+ {n:"Activity 10",r:[9,44.4,83,14.8],s:0.56,m:[[15,57.3,"first"],[23.7,57.3,"fiftieth"],[32.4,57.3,"thirty-second"],[41.1,57.3,"twelfth"],[49.8,57.3,"forty-seventh"],[58.6,57.3,"eighteenth"],[67.3,57.3,"thirtieth"],[76,57.3,"twenty-third"],[84.7,57.3,"fifteenth"]],l:["The extra one is “fortieth”."]},
+ {n:"Play the game",r:[8,69.5,83,21]}],
+48:[
+ {n:"Activity 1",r:[9,12.6,41.6,22.4]},
+ {n:"Digital activity",r:[78,5,14,8],a:["▶ Digital activity",EBA("d54a949142f5701793cf50543fa4d952")],hide:1},
+ {n:"Activity 2",r:[50.4,12.6,42.5,21.4],a:STORY2,m:[[52.4,19.3,"✓"],[52.4,21.2,"✓"],[52.4,25.0,"✓"],[52.4,28.8,"✓"],[52.4,32.7,"✓"]]},
+ {n:"Activity 3",r:[9,34.8,83,17.6],s:0.8,a:track("2.4","eac56ac315703cc8d4b9c662a600d764"),m:[[18.2,43.9,"brush"],[32.8,45.9,"family"],[23,48.0,"pairs"],[21.4,50.0,"silently"],[51.3,43.9,"before"],[42,45.9,"have"],[46.7,48.0,"groups"],[45,50.0,"aloud"]]},
+ {n:"Activity 4",r:[9,53.2,84,14.8],e:1,l:["Yiğit has breakfast with his family, doesn’t he?","He is having a quick breakfast today, isn’t he?","He often works in pairs, doesn’t he?","He is reading aloud today, isn’t he?"]},
+ {n:"Activity 5",r:[8,68.8,86,24.2]}],
+49:[
+ {n:"Activity 6",r:[9,6.5,82,21.4],s:0.9,m:[[28.5,20.4,"I sometimes rest."],[67.5,20.4,"I often do some research on the Net."],[33,26.7,"I usually use a learning method."],[72,26.7,"I normally revise the new words."]]},
+ {n:"Activity 7",r:[9,28,83,27],l:["My friends’ and my → Our levels are improving.","Mary’s → Her sister, Laura, sometimes helps us.","Serkan’s → His mum, Merve, is an English teacher.","Laura and Merve’s → Their help is important to us.","The extra one is “Your”."]},
+ {n:"Play the game",r:[8,64,78,29.4]}],
+50:[
+ {n:"Activities 1–3",r:[9,12.6,84,34.6],e:1,l:["Paragraph 1 · the group and their tasks for the project","Paragraph 2 · what they are doing now and why group work is good"]},
+ {n:"Activity 4",r:[9,47.4,82,24.4],m:[[51.1,59.4,"✓"],[51.1,70.1,"✓"],[74.9,70.1,"✓"]]},
+ {n:"Activity 5",r:[9,71.7,40.5,18.9],m:[[27.7,78.5,"o",7.8,2],[18.0,82.1,"o",7.0,2],[38.6,85.7,"o",9.2,2],[38.6,89.3,"o",9.1,2]]},
+ {n:"Activity 6",r:[50,71.7,43,17.8],l:["a · They are in their classroom.","b · It is about recycling.","c · Yasemin is counting the materials.","d · They are working on a project as a group.","e · “Two heads are better than one!”"]},
+ {n:"Activity 7",r:[9,89.3,82,4.4]}],
+51:[
+ {n:"Activity 1",r:[9,11.6,80.5,36.6],m:[[42.7,18.2,"o",7.7,2],[34.5,21.8,"o",6.7,2],[30.6,23.6,"o",6.7,2]]},
+ {n:"Activity 2",r:[9,25.4,39.5,17]},
+ {n:"Activity 3",r:[9,43.6,83,13.6],e:1,l:["a · I am feeling happy today, because I am working with my friends.","b · I normally read silently, but today I am reading aloud.","c · I always study alone, but today I am studying in a group.","d · My friend usually rests at break, but today she is revising."]},
+ {n:"Activity 4",r:[9,57.9,84,35.6]}],
+52:[
+ {n:"Activity 1",r:[8,12.6,84.5,66.8],m:[[14.4,17.9,"5"],[68.7,17.9,"1"],[14.4,20.4,"2"],[44.6,20.4,"3"],[68.7,20.4,"4"]],l:["The extra one is b."]},
+ {n:"Activities 2–3",r:[9,79.6,83,14],a:["🎤 Karaoke",EBA("8460f9e271be58ce74a2da236db993fc"),"karaoke"]}],
+53:[
+ {n:"Activity 1",r:[9,12.6,83,58],e:1,l:["It is about learning new words together. Friends help each other."]},
+ {n:"Activity 2",r:[9,73.8,41,20.4],l:["a · She is reviewing her homework.","b · He is writing a story for an English lesson.","c · Atlas needs help.","d · Because he got full marks on the English test."]},
+ {n:"Activities 3–4",r:[50,73.8,46,20.4]}],
+54:[
+ {n:"Project",r:[5,3.5,92,91],a:["▶ EBA",EBA("e3dd406cee6dc37b9aafcfb78492f6c1")]}]},
+quiz:[
+ {f:41,t:45,n:"Daily and study routines",p:[[5,22]],q:[3,12,22,24,28,35],w:["activity","brush","diary","group","share","topic","wake up","vocabulary","task","full marks","take notes"]},
+ {f:46,t:46,n:"Learning methods",p:[[23,30],[39,43],[118,124]],q:[1,4,7,9],w:["effective","peer","practise","method","normally","pair","revise","review","remember","read aloud","read silently","in turns","each other"]},
+ {f:47,t:47,n:"Words and numbers",p:[[0,4],[87,117]],q:[6,17,25,26,27,38],w:["together","count","hundred","effective","peer"]},
+ {f:48,t:48,n:"Now or usually?",p:[[31,38],[44,68]],q:[2,10,13,14,29,31],w:["mark","continue","search","rest","normally","in groups"]},
+ {f:49,t:49,n:"How often? My, her, our",p:[[69,86]],q:[11,15,19,23],w:["focus","level","regular","explain","exercise"]},
+ {f:50,t:50,n:"Working in groups",p:[[125,129]],q:[5,8,16,20,34,36],w:["creative","task","alone","search","mark","firstly","prefer","in groups"]},
+ {f:51,t:51,n:"A strange day",p:[[130,140]],q:[37,39,40],w:["diary","habit","break","rest","focus","topic"]},
+ {f:52,t:52,n:"Learning places",p:[[93,98]],q:[18,21,30],w:["activity","research","discuss","sort"]},
+ {f:53,t:54,n:"Review",p:[[0,4],[31,38],[55,62],[118,124]],q:[9,24,32,33],w:["vocabulary","repeat","practise","easily","act out","highlighter","dialogue","full marks"]}]},
+/*end*/T4:{from:69,to:82,
 parts:[[69,"Theme 4"],[70,"Get Ready"],[72,"Ready to Start"],[73,"Ready to Say"],[74,"Ready to Learn"],[76,"Ready to Build"],[78,"Ready to Read"],[79,"Ready to Write"],[80,"Ready to Explore"],[81,"Ready to Review"],[82,"Ready to Present"]],
 acts:{
 69:[{n:"Family Life",r:[8,54,56,31]}],
@@ -9771,12 +9928,14 @@ const aria=(b,t)=>{b.setAttribute("aria-label",t);b.title=t;return b};
 const readJ=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},keepJ=(k,v)=>save(k,JSON.stringify(v));
 const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const PLACE="sc_book_place",SET="sc_lesson_quiz",OWN="sc_lesson_own",SEEN="sc_lesson_seen";
-const G=Object.keys(BOOKS)[0],BOOK=BOOKS[G];
-let theme=Object.keys(BOOK.themes)[0],TH=BOOK.themes[theme],scr="",live=false,onKey=null;
+const G=Object.keys(BOOKS)[0],BOOK=BOOKS[G],LAST="sc_book_theme";
+let theme=BOOK.themes[localStorage.getItem(LAST)]?localStorage.getItem(LAST):Object.keys(BOOK.themes)[0],TH=BOOK.themes[theme],scr="",live=false,onKey=null;
 const themeName=()=>{const p=THEMES[G].find(x=>x.id===theme);return p?p.name:theme};
 const today=()=>Math.floor((Date.now()+3*36e5)/864e5),dayName=n=>new Date(n*864e5).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
 const span=l=>{const s=[...new Set(l)].sort((a,b)=>a-b),o=[];s.forEach(n=>{const k=o[o.length-1];k&&k[1]===n-1?k[1]=n:o.push([n,n])});return o.map(([a,b])=>a===b?a:a+"–"+b).join(", ")};
-const partOf=n=>[...TH.parts].reverse().find(p=>p[0]<=n)[1];
+const themeOf=n=>Object.keys(BOOK.themes).find(t=>n>=BOOK.themes[t].from&&n<=BOOK.themes[t].to)||theme;
+const partOf=n=>[...BOOK.themes[themeOf(n)].parts].reverse().find(p=>p[0]<=n)[1];
+function setTheme(t){if(t===theme)return;theme=t;TH=BOOK.themes[t];save(LAST,t);for(const k in opened)delete opened[k];for(const k in mediaAt)delete mediaAt[k];stopSound();seenPages=[];media={}}
 
 // ---- voice: a sentence can be in the pack of the words or of the questions. The first one that has it reads it.
 const packNames=()=>["words-"+theme.toLowerCase(),theme.replace(/^T/,"")];
@@ -9841,17 +10000,19 @@ function addBook(message){
     div("ls-row",btn("← Back","",()=>home()))));
 }
 
-// ---- SOUND AND VIDEO: the teacher adds the tracks and the digital story from this computer. They stay here (IndexedDB, like the PDF); nothing is sent. Without a file the button opens the ministry's page.
+// ---- SOUND AND VIDEO: files of the site (TH.media, in the folder book/). The teacher can add the missing ones, or change one, from this computer: those stay here (IndexedDB, like the PDF); nothing is sent. Without a file the button opens the ministry's page.
 let media={},sound=null,keepSound="";const mediaAt={};
 const slots=()=>{const o={};Object.values(TH.acts).flat().forEach(a=>{if(a.a&&a.a[2])o[a.a[2]]=a.a});return o};
 const mediaKey=k=>G+"/"+theme+"/"+k;
-async function loadMedia(){const m={};try{const keys=await store("readonly",s=>s.getAllKeys());for(const k of Object.keys(slots()))if(keys.includes(mediaKey(k)))m[k]=await store("readonly",s=>s.get(mediaKey(k)))}catch(e){}media=m}
+const siteFile=k=>({site:true,name:"",type:k==="story"?"video/mp4":"audio/mpeg",url:new URL(BOOK.media+theme.toLowerCase()+"-"+k+(k==="story"?".mp4":".mp3"),document.baseURI).href});
+const srcOf=f=>f.site?f.url:URL.createObjectURL(f),freeSrc=u=>{if(u.startsWith("blob:"))URL.revokeObjectURL(u)};
+async function loadMedia(){const m={};(TH.media||[]).forEach(k=>m[k]=siteFile(k));try{const keys=await store("readonly",s=>s.getAllKeys());for(const k of Object.keys(slots()))if(keys.includes(mediaKey(k)))m[k]=await store("readonly",s=>s.get(mediaKey(k)))}catch(e){}media=m}
 // "Year 6 Theme 4 Track 4.1.mp3" -> 4.1, "... THEME 4 ... Digital story.mp4" -> story
 const slotOf=name=>{const t=name.match(/the?ma?e?[ _-]*0?(\d)/i),n=name.match(/(?:^|\D)(\d) ?[._-] ?(\d{1,2})(?!\d)/);
   const k=/story|hik[aâ]ye/i.test(name)?"story":/karaoke/i.test(name)?"karaoke":n?n[1]+"."+n[2]:"";return k&&slots()[k]&&(!t||t[1]===theme.slice(1))?k:""};
 const isVideo=f=>/^video/.test(f.type)||!f.type&&/\.(mp4|m4v|webm|mov)$/i.test(f.name);
 const clock=t=>isFinite(t)?Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0"):"0:00";
-function stopSound(){if(!sound)return;sound.el.pause();URL.revokeObjectURL(sound.el.src);sound=null}
+function stopSound(){if(!sound)return;sound.el.pause();freeSrc(sound.el.src);sound=null}
 async function putMedia(k,f){media[k]=f;delete mediaAt[k];if(sound&&sound.key===k)stopSound();try{await store("readwrite",s=>s.put(f,mediaKey(k)));if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();return true}catch(e){return false}}
 function chooser(many,fn){const i=el("input");i.type="file";i.accept="audio/*,video/*,.mp3,.m4a,.wav,.ogg,.mp4,.webm";i.multiple=many;i.hidden=true;i.onchange=()=>{const l=[...i.files];i.value="";if(l.length)fn(l)};return i}
 function mediaPage(back,message){
@@ -9862,14 +10023,14 @@ function mediaPage(back,message){
   screen("home",div("card ls-body",el("h1","🔊 Sound and video"),el("h2",themeName()),el("p",message||"Download the files, then choose them all together. They stay on this computer.","ls-note"),
     btn("📂 Choose the files","go",()=>pickAll.click()),pickAll,pickOne,
     div("ls-list",...Object.entries(all).map(([k,a])=>{const f=media[k],t=a[0].replace(/^\S+ /,"");
-      return div("ls-item",div("",el("b",(f?"✅ ":"")+t),el("small",f?f.name:"No file yet: the button in the book opens EBA.")),out("🌐 EBA",a[1]),aria(btn(f?"Change":"Choose","",()=>{want=k;pickOne.click()}),(f?"Change ":"Choose ")+t),
-        ...(f?[aria(btn("✕","",async()=>{delete media[k];if(sound&&sound.key===k)stopSound();await store("readwrite",s=>s.delete(mediaKey(k))).catch(()=>{});again()}),"Remove "+t)]:[]))})),
+      return div("ls-item",div("",el("b",(f?"✅ ":"")+t),el("small",f?f.site?"Ready":f.name:"No file yet: the button in the book opens EBA.")),out("🌐 EBA",a[1]),aria(btn(f?"Change":"Choose","",()=>{want=k;pickOne.click()}),(f?"Change ":"Choose ")+t),
+        ...(f&&!f.site?[aria(btn("✕","",async()=>{if(sound&&sound.key===k)stopSound();await store("readwrite",s=>s.delete(mediaKey(k))).catch(()=>{});await loadMedia();again()}),"Remove "+t)]:[]))})),
     div("ls-row",btn("← Back","",back))));
 }
-const cannot="This file does not play here. Please add it again as MP3 or MP4.";
+const cannot="This file does not play here.";
 // a track: a long bar under the activity, easy to touch on the board
 function soundBar(k,f){
-  if(!sound||sound.key!==k){stopSound();const s=new Audio(URL.createObjectURL(f));s.preload="metadata";sound={key:k,el:s}}
+  if(!sound||sound.key!==k){stopSound();const s=new Audio(srcOf(f));s.preload="metadata";sound={key:k,el:s}}
   const s=sound.el,play=aria(btn("▶","go bk-pp",()=>{if(s.paused){quiet();s.play().catch(()=>{})}else s.pause()}),"Play or pause");
   const bar=el("input");bar.type="range";bar.min=0;bar.step=.1;bar.setAttribute("aria-label","Place in the track");const time=el("span","","bk-time");let drag=false;
   const show=()=>{const d=isFinite(s.duration)?s.duration:0;bar.max=d||1;if(!drag)bar.value=s.currentTime;time.textContent=clock(drag?+bar.value:s.currentTime)+" / "+clock(d);play.textContent=s.paused?"▶":"⏸"};
@@ -9880,8 +10041,8 @@ function soundBar(k,f){
 }
 // the digital story: over the whole screen; it goes on from the same place when it is opened again
 function film(k,f,name){
-  quiet();stopSound();const old=onKey,v=el("video"),url=URL.createObjectURL(f),note=el("p","","ls-note");v.src=url;v.controls=true;v.playsInline=true;v.setAttribute("controlslist","nodownload");
-  const close=()=>{mediaAt[k]=v.ended?0:v.currentTime;v.pause();v.removeAttribute("src");v.load();URL.revokeObjectURL(url);box.remove();onKey=old;window.tapLock=Date.now()+300};
+  quiet();stopSound();const old=onKey,v=el("video"),url=srcOf(f),note=el("p","","ls-note");v.src=url;v.controls=true;v.playsInline=true;v.setAttribute("controlslist","nodownload");
+  const close=()=>{mediaAt[k]=v.ended?0:v.currentTime;v.pause();v.removeAttribute("src");v.load();freeSrc(url);box.remove();onKey=old;window.tapLock=Date.now()+300};
   const box=div("ls bk-film",div("bk-filmtop",el("b",name),note,btn("✕ Close","go",close)),v);
   v.onloadedmetadata=()=>{if(mediaAt[k])v.currentTime=mediaAt[k]};v.onerror=()=>{if(v.getAttribute("src"))note.textContent=cannot};
   onKey=d=>{if(!d)close();else if(document.activeElement!==v)v.currentTime=Math.max(0,v.currentTime+5*d)};
@@ -9910,15 +10071,15 @@ function home(message){
     const l=lastLesson(c),open=()=>{cls=c;start(c.page,c.act)};
     const del=aria(btn("✕","ls-del",()=>{if(!del.dataset.sure){del.dataset.sure=1;del.textContent="Delete?";return}place.gone[c.id]=Date.now();place.classes=place.classes.filter(x=>x!==c);if(cls===c)cls=null;keepPlace();home()}),"Delete this class");
     return div("ls-class",el("strong",c.name),del,el("small",`Page ${c.page} · ${partOf(c.page)}${l?` · last lesson ${l[0]===today()?"today":dayName(l[0])}`:""}`),
-      div("ls-row",btn("▶ Continue","go",open),...(l&&l[1].length?[btn("📝 Quiz","",()=>{cls=c;maker(l[1])})]:[])))}));
+      div("ls-row",btn("▶ Continue","go",open),...(l&&l[1].length?[btn("📝 Quiz","",()=>{cls=c;quizOf(l[1])})]:[])))}));
   const name=el("input");name.placeholder="New class (6A)";name.maxLength=20;name.setAttribute("aria-label","New class");
   const add=()=>{const n=name.value.trim();if(!n)return name.focus();const old=place.classes.find(c=>c.name.toLowerCase()===n.toLowerCase());if(old){cls=old;return start(old.page,old.act)}
     cls={id:Date.now().toString(36),name:n,t:theme,page:TH.from,act:-1,at:Date.now(),log:[]};place.classes.push(cls);keepPlace();start(TH.from)};
   name.onkeydown=e=>{if(e.key==="Enter")add()};
-  screen("home",div("card ls-body",el("h1","📖 Book"),el("h2",BOOK.name+" · "+themeName()),...(typeof message==="string"?[el("p",message,"ls-note")]:[]),list,
+  screen("home",div("card ls-body",el("h1","📖 Book"),el("h2",BOOK.name),div("ls-row ls-themes",...Object.keys(BOOK.themes).map(t=>btn(THEMES[G].find(x=>x.id===t).name.replace(" – "," · "),t===theme?"on":"",()=>{setTheme(t);home()}))),...(typeof message==="string"?[el("p",message,"ls-note")]:[]),list,
     div("ls-tiles",...spreads().map(l=>aria(btn(span(l),"",()=>start(l[0])),"Pages "+span(l)+", "+partOf(l[l.length-1])))),
     div("ls-row ls-new",name,btn("＋ Add","",add),btn("🔊 Sound and video","",async()=>{await loadMedia();mediaPage(home)})),
-    el("small",cloudState==="ok"?"☁️ Your place is saved for all your computers.":"💾 Your place is saved on this computer.","ls-saved"),...(BOOK.pages?[el("small","Book pages © Ministry of National Education (MEB)","ls-saved")]:[])));
+    el("small",cloudState==="ok"?"☁️ Your place is saved for all your computers.":"💾 Your place is saved on this computer.","ls-saved"),...(BOOK.pages?[el("small","Book pages, sound and video © Ministry of National Education (MEB)","ls-saved")]:[])));
 }
 
 // ---- THE BOOK ON THE BOARD
@@ -9927,6 +10088,7 @@ const acts=()=>Object.entries(TH.acts).flatMap(([p,l])=>l.map((a,i)=>({...a,p:+p
 const ink={},opened={};   // drawings and opened answers of this lesson
 let tool="hand",colour="#e11d2e",timer=0;
 async function start(page,act){
+  setTheme(themeOf(page));loadVoices();
   screen("home",div("card ls-body",el("h1","Opening the book…")));
   await loadMedia();if(!await findPages())return addBook();
   live=true;const l=acts();act>=0&&l[act]&&l[act].p===page?zoom(act):spread(page);
@@ -9966,7 +10128,9 @@ const full=()=>{const d=window.top.document,b=aria(btn("⛶","bk-full",()=>d.ful
 const tools2=()=>{try{return window.top.document.fullscreenEnabled?[full()]:[]}catch(e){return[]}};
 const room=()=>{const tall=innerWidth<innerHeight||innerWidth<700,s=parseFloat(getComputedStyle(document.documentElement).fontSize);return tall?{tall,w:innerWidth-12,h:innerHeight-s*15}:{tall,w:innerWidth-s*17-16,h:innerHeight-12}};
 const remember=(page,act)=>{if(cls){cls.page=page;cls.act=act;cls.at=Date.now();cls.t=theme;keepPlace()}};
-const goQuiz=()=>{const l=lastLesson(cls);maker(l&&l[1].length?l[1]:seenPages.length?seenPages:[...TH.quiz[0]&&[TH.quiz[0].t]])};
+// a quiz belongs to one theme: that of the last page of the lesson
+const quizOf=p=>{const t=themeOf(Math.max(...p));setTheme(t);maker(p.filter(n=>themeOf(n)===t))};
+const goQuiz=()=>{const l=lastLesson(cls);quizOf(l&&l[1].length?l[1]:seenPages.length?seenPages:[...TH.quiz[0]&&[TH.quiz[0].t]])};
 let seenPages=[];
 const saw=(...p)=>{p.forEach(n=>{if(!seenPages.includes(n))seenPages.push(n)});taught(...p)};
 
