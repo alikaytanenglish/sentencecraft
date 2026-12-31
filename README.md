@@ -1,5 +1,5 @@
-# Tikabo
-İngilizce oyunu (eski adı: SentenceCraft). Adres: https://alikaytanenglish.github.io/tikabo/
+# Enbika
+İngilizce oyunu (eski adları: Tikabo, SentenceCraft). Adres: https://alikaytanenglish.github.io/tikabo/
 
 ## Tanıtım sayfası
 `tanitim/` klasörü öğrenci, veli ve öğretmen için tanıtım sayfasıdır: https://alikaytanenglish.github.io/tikabo/tanitim/ . Resimler oyunun gerçek ekranlarıdır, içindeki öğrenci adları uydurmadır.
