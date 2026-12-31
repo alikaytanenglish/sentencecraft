@@ -87,7 +87,7 @@ function doPost(e) {
   if (!r.a) return ContentService.createTextOutput("ok");   // a page from before the student codes: nothing is saved
   const list = students_();
   if (r.a === "login") {
-    if (isTeacher_(r.code)) return json_({ ok: true, role: "teacher", name: "Teacher" });
+    if (isTeacher_(r.code)) return json_({ ok: true, role: "teacher", name: "Teacher", key: placeKey_() });
     if (!list.length) return json_({ error: "setup" });
     const s = find_(list, r.code);
     if (s) return json_({ ok: true, role: "student", name: s.name, cls: s.cls });
@@ -104,6 +104,7 @@ function doPost(e) {
     if (!isTeacher_(r.code)) { Utilities.sleep(1000); return json_({ error: "code" }); }
     return json_(r.a === "report" ? report_(list) : answers_(clean_(r.id)));
   }
+  if (r.a === "place") return json_(place_(r));
   return json_({ error: "action" });
 }
 
@@ -115,6 +116,26 @@ function save_(s, r) {
   log_().appendRow([new Date(when), safe_(s.cls), safe_(s.name), safe_(s.id), safe_(r.mode, 20), safe_(r.unit), safe_(r.part), done ? num_(r.score, 9999) : "",
     num_(r.right, 999), num_(r.wrong, 999), num_(r.blank, 999), num_(r.secs, 36000), safe_(r.work, 40), safe_(r.chunk, 40), text]);
   return json_({ ok: true });
+}
+
+// Where every class is in the book. The key comes from the teacher code (a new code gives a new key) and opens nothing but this one cell.
+function placeKey_() {
+  const code = clean_(SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SETTINGS).getRange(1, 2).getValue()).toLowerCase();
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, "book place/" + code).map(b => ((b + 256) % 256).toString(16).padStart(2, "0")).join("").slice(0, 32);
+}
+function place_(r) {
+  if (!SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SETTINGS) || clean_(r.key).length < 32 || clean_(r.key) !== placeKey_()) { Utilities.sleep(1000); return { error: "code" }; }
+  const book = SpreadsheetApp.getActiveSpreadsheet();
+  let s = book.getSheetByName("Book");
+  if (!s) { s = book.insertSheet("Book", book.getSheets().length); s.appendRow(["Place in the book (please do not change)", ""]); }
+  if (r.data) {
+    const t = JSON.stringify(r.data);
+    if (t.length > 45000 || !Array.isArray(r.data.classes)) return { error: "data" };
+    s.getRange(1, 2).setValue(t);
+    return { ok: true };
+  }
+  let d = null; try { d = JSON.parse(s.getRange(1, 2).getValue()); } catch (e) {}
+  return { ok: true, data: d };
 }
 
 function rows_(cols) {
