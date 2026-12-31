@@ -9683,17 +9683,17 @@ pic(document.body);new MutationObserver(l=>new Set(l.map(r=>r.target)).forEach(e
 <script type="text/plain" id="f_lesson">
 // ===== BOOK (block f_lesson): the real pages of the Student's Book on the smart board, answers one by one, the place of every class, and a quiz about the last lesson (on the board, online or on paper).
 // Runs on top of the Home Practice page (card design, voice, question lists), f_quiz (test questions) and the word lists of f_words (WORDS_ALL).
-// The pages of the book are never in this file or in the repo. With window.QUIZ_LINK the same block is the quiz of a student who opened the teacher's link.
+// The pages of the book are pictures in the folder book/. With window.QUIZ_LINK the same block is the quiz of a student who opened the teacher's link.
 (()=>{
-// ---- THE BOOKS. Only our own layer is here: where an activity is on the page (in % of the page), the answers and the links. The pages themselves are NOT in this file.
-// file: the official page of the ministry where the teacher downloads the PDF. pages: address of page pictures with {n} for the page number; empty = the teacher's own PDF is used.
+// ---- THE BOOKS. Only our own layer is here: where an activity is on the page (in % of the page), the answers and the links. The pages are pictures in the folder book/ (the decision of Ali Kaytan; they belong to the ministry).
+// file: the official page of the ministry where the teacher downloads the PDF. pages: address of page pictures with {n} for the page number; empty, or the pictures do not open = the teacher's own PDF is used.
 // act: n name · r [x,y,width,height] · m answers written on the page, opened one by one: [x,y,"text"], [x,y,"o",width,height] a ring, ["L",x1,y1,x2,y2] a line; a list of these opens together
 //      l answers next to the page · e: they are examples · a sound or video: [name, page of the ministry (EBA), key of the file that the teacher can add]
 const EBA=id=>"https://ders.eba.gov.tr/ders//redirectContent.jsp?resourceId="+id+"&resourceType=1&resourceLocation=2";
 const row=(y,...m)=>m.map(([x,t])=>[x,y,t]);
 const link3=(i,j,k)=>{const y=n=>11+1.93*n;return[["L",40,y(i),42.7,y(j)],["L",64.6,y(j),67.8,y(k)]]};
 const STORY=["▶ Digital story",EBA("017acf5da3c8ce9ad4240166b5449a3a"),"story"];
-const BOOKS={6:{name:"Grade 6 Student's Book",count:167,test:[69,"Family Life"],file:"https://tymm.meb.gov.tr/kitap/298/ingilizce-dersi-6sinif-ders-kitabi",pages:"",themes:{T4:{from:69,to:82,
+const BOOKS={6:{name:"Grade 6 Student's Book",count:167,test:[69,"Family Life"],file:"https://tymm.meb.gov.tr/kitap/298/ingilizce-dersi-6sinif-ders-kitabi",pages:"book/6/p{n}.webp",themes:{T4:{from:69,to:82,
 parts:[[69,"Theme 4"],[70,"Get Ready"],[72,"Ready to Start"],[73,"Ready to Say"],[74,"Ready to Learn"],[76,"Ready to Build"],[78,"Ready to Read"],[79,"Ready to Write"],[80,"Ready to Explore"],[81,"Ready to Review"],[82,"Ready to Present"]],
 acts:{
 69:[{n:"Family Life",r:[8,54,56,31]}],
@@ -9817,10 +9817,10 @@ async function openPdf(blob){
   if(!ok){doc.destroy();throw"other"}
   return{async draw(n,w){const p=await doc.getPage(n),v=p.getViewport({scale:w/p.getViewport({scale:1}).width}),c=el("canvas");c.width=Math.round(v.width);c.height=Math.round(v.height);await p.render({canvas:c,canvasContext:c.getContext("2d"),viewport:v}).promise;return c}};
 }
-const pictures=url=>({draw:n=>new Promise((yes,no)=>{const i=new Image;i.onload=()=>yes(i);i.onerror=no;i.src=typeof url==="function"?url(n):url.replace("{n}",n)})});
+const pictures=url=>({draw:n=>new Promise((yes,no)=>{const i=new Image;i.onload=()=>yes(i);i.onerror=no;i.src=new URL(url.replace("{n}",n),document.baseURI).href})});
 async function findPages(){
   if(source)return source;
-  const own=window.BOOK_PAGES||BOOK.pages;if(own)return source=pictures(own);
+  const own=window.BOOK_PAGES||BOOK.pages;if(own){const p=pictures(own);if(await p.draw(TH.from).then(()=>1,()=>0))return source=p}
   const f=await store("readonly",s=>s.get(G)).catch(()=>null);
   return f?source=await openPdf(f).catch(()=>null):null;
 }
@@ -9918,7 +9918,7 @@ function home(message){
   screen("home",div("card ls-body",el("h1","📖 Book"),el("h2",BOOK.name+" · "+themeName()),...(typeof message==="string"?[el("p",message,"ls-note")]:[]),list,
     div("ls-tiles",...spreads().map(l=>aria(btn(span(l),"",()=>start(l[0])),"Pages "+span(l)+", "+partOf(l[l.length-1])))),
     div("ls-row ls-new",name,btn("＋ Add","",add),btn("🔊 Sound and video","",async()=>{await loadMedia();mediaPage(home)})),
-    el("small",cloudState==="ok"?"☁️ Your place is saved for all your computers.":"💾 Your place is saved on this computer.","ls-saved")));
+    el("small",cloudState==="ok"?"☁️ Your place is saved for all your computers.":"💾 Your place is saved on this computer.","ls-saved"),...(BOOK.pages?[el("small","Book pages © Ministry of National Education (MEB)","ls-saved")]:[])));
 }
 
 // ---- THE BOOK ON THE BOARD
