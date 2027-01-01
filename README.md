@@ -2,7 +2,7 @@
 İngilizce oyunu (eski adları: Tikabo, SentenceCraft). Adres: https://enbika.com/
 
 ## Tanıtım sayfası
-`tanitim/` klasörü öğrenci, veli ve öğretmen için tanıtım sayfasıdır: https://enbika.com/tanitim/ . Resimler oyunun gerçek ekranlarıdır, içindeki öğrenci adları uydurmadır.
+`tanitim/` klasörü öğrenci, veli ve öğretmen için tanıtım sayfasıdır: https://enbika.com/tanitim/ . Resimler oyunun gerçek ekranlarıdır, içindeki öğrenci adları uydurmadır. İki video vardır: `video-ogretmen.mp4` (öğretmenler) ve `video-veli.mp4` (veliler ve öğrenciler).
 
 ## Türkçe açıklama ve veli sayfası
 Sorular İngilizcedir. Öğrenci isterse karttaki "Türkçe" düğmesi yönergeyi Türkçe açıklar (`index.html` içinde `trhelp` bölümü). Yeni bir yönerge eklenince oradaki `TITLES` listesine karşılığını yazın. Öğretmenin tahtada kullandığı bölümlerde bu düğme yoktur.
@@ -17,7 +17,7 @@ Tablonun betiği: `google-sheet/Code.gs`. Betik değişince: Apps Script > Dağ�
 Tablonun sahibi: Teacher page > "Teachers" ile öğretmen ekler, sistem giriş kodu verir. O öğretmen Teacher page > "My classes and codes" ile sınıfını açar, adları yapıştırır, öğrenci kodlarını kart olarak yazdırır (A4'e 10, 15, 20 ya da 30 kart). Her öğretmen yalnız kendi öğrencilerini görür. Yalnız ad ve soyadın ilk harfi kaydedilir. Bilgiler aynı Google tablosunda `Teachers` ve `Class lists` sayfalarındadır.
 
 ## Deneme bağlantısı
-https://enbika.com/?deneme : başka okullardaki öğretmenler ve öğrencileri için. Kod ve isim istemez, bütün sınıflar ve bölümler açıktır, hiçbir sonuç kaydedilmez, Teacher page görünmez.
+https://enbika.com/?deneme : başka okullardaki öğretmenler ve öğrencileri için. Kod ve isim istemez, bütün sınıflar ve bölümler açıktır, hiçbir sonuç kaydedilmez, Teacher page görünmez; çıktı alma ("Print tests and words") ana menüdedir. Videolardaki kısa adresi: https://enbika.com/dene (`dene/` klasörü).
 
 ## Ana ekran simgesi
 `manifest.webmanifest` ve `icon-*.png` dosyaları telefondaki simgeyi ve tam ekran açılışı sağlar. İnternetsiz kopya (service worker) bilerek yoktur, böylece eski sürüm takılı kalmaz.

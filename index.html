@@ -16759,7 +16759,7 @@ const tiles=()=>modes(el("button","🏠 Home Practice",()=>enter("home")),...for
 const onPath=()=>!!myGrade();
 const all=()=>show(el("h2","All themes"),tiles(),backTo(main));
 function main(){asked++;flush();cur=null;forget("sc_cur");show($("logoT").content.cloneNode(true),...(onPath()?pathCard():[...(user||TRIAL?[]:[pathDoor()]),el("h2","Choose a mode"),tiles()]),
-  mini(...(TRIAL?[el("span","Trial version · results are not saved")]:user?[el("span",user.name+(user.cls?" · "+user.cls:"")),el("button","Sign out",signOut)]:[]),el("button","About Enbika",()=>{location.href="tanitim/"+(TRIAL?"?deneme":"")}),...(TRIAL?[]:[el("button","Teacher page",teacherPage)])),COPY())}   // tanitim/ = the introduction page for students, parents and teachers
+  mini(...(TRIAL?[el("span","Trial version · results are not saved")]:user?[el("span",user.name+(user.cls?" · "+user.cls:"")),el("button","Sign out",signOut)]:[]),el("button","About Enbika",()=>{location.href="tanitim/"+(TRIAL?"?deneme":"")}),TRIAL?el("button","Print tests and words",()=>play("print")):el("button","Teacher page",teacherPage)),COPY())}   // tanitim/ = the introduction page for students, parents and teachers
 // the copyright line under the main menu
 const COPY=()=>{const p=el("p","© 2026 Ali Kaytan. All rights reserved. Textbook material belongs to its owners.");p.className="copy";return p};
 function askName(mode){
@@ -16920,7 +16920,7 @@ const api=async(o,keepalive=false)=>{
 };
 // TRIAL LINK for teachers of other schools and their students: …/tikabo/?deneme
 // No code, no names, every grade and every part open. The guest works like a teacher who is trying the game, so nothing is recorded or sent;
-// there is no Teacher page, and a student who is signed in on this device stays signed in at the normal address.
+// there is no Teacher page (printing is in the menu instead), and a student who is signed in on this device stays signed in at the normal address.
 const TRIAL=new URLSearchParams(location.search).has("deneme"),QUIZ=new URLSearchParams(location.search).has("quiz")?location.search:"";
 let user=TRIAL?{role:"teacher",name:"Guest",cls:""}:load1("sc_user");   // {role,name,cls,code}; the teacher code itself is never kept on the device
 if(user)player=user.name;
