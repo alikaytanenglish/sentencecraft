@@ -7666,13 +7666,445 @@ setup();
 })();
 </script>
 <script type="text/plain" id="f_words">
-// ===== WORDCRAFT: Grade 5 and Grade 6 words theme by theme, Grade 8 words unit by unit. Learn → Review on later days → Test. Runs on top of the Home Practice page. =====
+// ===== WORDCRAFT: Grade 5 and Grade 6 words theme by theme, Grade 4 and Grade 8 words unit by unit (Grade 4: 5 sets of 6 words). Learn → Review on later days → Test. Runs on top of the Home Practice page. =====
 // A word: [word, picture, kind, meaning, Turkish, close meaning, example (*word* is marked), gap sentence, second gap sentence, 3 wrong words, group, opposite, extra wrong words for the similar/opposite questions].
 // The first item of a set is its name. Words of one "group" have close meanings and are never two options of one question.
 // (Groups "yesno" and "truth" hold opposites, so those may meet in the gap questions.)
 // The word itself is its key in the saved progress, so do not change its spelling later.
 (()=>{
 const SETS={
+// ==== GRADE 4 UNITS
+// ---- Grade 4, Unit 1: Classroom Rules
+G4U1:[
+["Set 1",
+["eraser","","noun","you clean pencil marks with it","silgi","","This is my *eraser*. It is white.","This word is wrong. Give me your ____, please.","I can't write with my ____, but I can clean with it.",["ruler","crayon","window"],"object","",[]],
+["open","📖","verb","“___ your books” = look inside your books","açmak","","*Open* your books, please.","It's very hot in the classroom. ____ the window, please.","Please ____ your books and read page ten.",["sit","stand","jump"],"do","close",["sing","run","sleep"]],
+["ruler","📏","noun","you draw a straight line with it","cetvel","","My *ruler* is thirty centimetres long.","I want to draw a straight line. Give me your ____, please.","This ____ is twenty centimetres long.",["window","light","door"],"object","",[]],
+["quiet","🤫","adj","no noise, no talking","sessiz","silent","Be *quiet*, please. The baby is sleeping.","Shh! Don't talk. Be ____, please.","Nobody is talking. The classroom is very ____.",["late","open","long"],"how","noisy",["red","tall"]],
+["window","","noun","you can see the street from it","pencere","","Look! There is a bird at the *window*.","It's cold in here. Close the ____, please.","I can see the garden from my ____.",["ruler","eraser","crayon"],"room","",[]],
+["pencil case","","noun","a small bag for your pens","kalem kutusu","","My *pencil case* is on the desk.","I have got ten crayons in my ____.","My eraser and my ruler are in my ____.",["smart board","window","light"],"bag","",[]]
+],
+["Set 2",
+["pencil sharpener","","noun","you use it when your pencil can't write well","kalemtıraş","","Can I use your *pencil sharpener*, please?","My pencil is very short and it can't write well. I need a ____.","Put your pencil in the ____ and turn it.",["school bag","ruler","crayon"],"object","",[]],
+["close","📕","verb","“___ your books” = the lesson is over","kapatmak","shut","*Close* the door, please.","It's cold outside. ____ the window, please.","The lesson is over. ____ your books and go out.",["jump","sit","stand"],"do","open",["sing","sleep"]],
+["board","👩‍🏫","noun","the teacher writes on it","(yazı) tahta(sı)","","The teacher is writing on the *board*.","Look at the ____! The new words are there.","Clean the ____, please. We can't see the new words.",["eraser","crayon","school bag"],"room","",[]],
+["clean","🧹","verb","to take the dirt away","temizlemek","wash","Please *clean* the board.","The board is full of old words. Please ____ it.","My hands are dirty. I must ____ them.",["open","join","read"],"do","make dirty",["sing","listen"]],
+["take","✋","verb","to get something in your hand","almak","","*Take* your eraser. It's on the desk.","Here is your book. ____ it, please.","It's rainy. ____ your umbrella with you!",["stand","sit","jump"],"hand","give",["sing","sleep","swim"]],
+["crayon","🖍️","noun","a coloured pencil for pictures","pastel boya","","I have got a red *crayon* and a blue *crayon*.","I want to colour the sun. Give me the yellow ____, please.","This is a green ____. You can draw trees with it.",["window","ruler","light"],"draw","",[]]
+],
+["Set 3",
+["leave","🚶","verb","to go out of a place","ayrılmak, çıkmak","go out of","May I *leave* the classroom, please?","The lesson is over. You can ____ the classroom now.","The bus is here. We can ____ the school now.",["sing","sit","write"],"go","come into",["look at","write on"]],
+["school bag","🎒","noun","you carry your books in it","okul çantası","","My *school bag* is very heavy today.","I have got fifteen books in my ____.","Put your pencil case and your books in your ____.",["eraser","board","ruler"],"bag","",[]],
+["late","⏰","adj","not at the right time","geç, geç kalmış","","I'm sorry, I'm *late*. May I come in?","School starts at nine o'clock. It's ten past nine now. I'm ____!","Run! The bus is going. We are ____ for school.",["quiet","open","clean"],"how","early",["blue","tall","round"]],
+["join","🤝","verb","to play or work with other people","katılmak","take part in","May I *join* you? I like this game, too.","You are playing a game. May I ____ you?","I like chess. I want to ____ the chess club.",["write","turn","sing"],"do","leave",["clean","draw"]],
+["light","💡","noun","you turn it on in a dark room","ışık, lamba","lamp","Turn on the *light*, please.","It's dark in here. Turn on the ____, please.","We are going out. Turn off the ____, please.",["window","ruler","pencil case"],"room","",["door","desk","chair"]],
+["give","🎁","verb","to put something in a person's hand","vermek","","*Give* me the book, please.","____ me your pencil, please.","Please ____ this ruler to Ada. It's her ruler.",["sit","jump","stand"],"hand","take",["sing","walk","sleep"]]
+],
+["Set 4",
+["stay","🛑","verb","not to go to another place","kalmak","","*Stay* in the classroom, please.","Don't go out! ____ in the classroom.","It's very cold outside. We can ____ at home and play chess.",["open","turn","give"],"go","leave",["draw","write","sing"]],
+["classroom","🏫","noun","students and the teacher have lessons here","sınıf, derslik","","There are twenty desks in our *classroom*.","There are twenty students and a teacher in the ____.","The bell is ringing. Go back to your ____, please.",["pencil case","eraser","school bag"],"place","",[]],
+["twelve","🕛","number","10 + 2","on iki","","There are *twelve* months in a year.","Ten and two is ____.","I have got ten red crayons and two blue crayons. I have got ____ crayons.",["twenty","thirty","eleven"],"number","",[]],
+["thirty","🔢","number","10 + 20","otuz","","There are *thirty* students in our class.","Ten, twenty, ____, forty, fifty.","Twenty-eight, twenty-nine, ____!",["thirteen","fifty","twelve"],"number","",[]],
+["fifty","💯","number","30 + 20","elli","","There are *fifty* books in our classroom library.","Ten, twenty, thirty, forty, ____.","Forty-eight, forty-nine, ____!",["fifteen","twelve","thirty"],"number","",[]],
+["smart board","🖥️","noun","a very big screen for lessons","akıllı tahta","","We watch videos on the *smart board*.","Turn on the ____, please. We want to watch a video.","We play English games on the ____ in our lesson.",["pencil sharpener","school bag","eraser"],"room","",[]]
+],
+["Phrases",
+["stand up","🧍","verb","to get on your feet","ayağa kalkmak","get up","*Stand up*, please. The teacher is here.","You are sitting. Now ____ and jump!","The teacher is at the door. We ____ and say “Good morning”.",["come in","turn on","turn off"],"body","sit down",["go out","look at"]],
+["sit down","🪑","verb","to get on a chair","oturmak","","*Sit down* and open your books.","This is your chair. ____, please.","Good morning, children! Now ____ and open your books.",["turn off","turn on","go out"],"body","stand up",["come in","look at","go out"]],
+["come in","🚪","verb","to walk into a room","içeri girmek","","I'm sorry, I'm late. May I *come in*?","“May I ____?” “Of course. Sit down, please.”","Hello! ____, please. Welcome to our house!",["turn on","stand up","turn off"],"go","go out",["look at","sit down","stand up"]],
+["go out","🏃","verb","to walk to the street or the garden","dışarı çıkmak","leave","Can I *go out* and play football?","The lesson is over. Now we can ____ and play in the garden.","Put on your coat and ____. Your friends are in the garden.",["turn on","turn off","sit down"],"go","come in",["look at","stand up"]],
+["turn on","🔛","verb","to start a light or a TV","(ışığı, cihazı) açmak","","*Turn on* the lights, please.","It's dark. ____ the lights, please.","I want to watch cartoons. Can you ____ the TV, please?",["stand up","come in","sit down"],"switch","turn off",["go out","stand up","come in"]],
+["turn off","📴","verb","to stop a light or a TV","(ışığı, cihazı) kapatmak","","*Turn off* the TV and go to bed.","It's sunny now. ____ the lights, please.","Nobody is watching TV. ____ the TV, please.",["stand up","come in","go out"],"switch","turn on",["go out","stand up","come in"]]
+]
+],
+// ---- Grade 4, Unit 2: Nationality
+G4U2:[
+["Set 1",
+["Türkiye","🌉","noun","Ankara is a city in this country","Türkiye","","I'm from *Türkiye*. I live in İzmir.","Elif is Turkish. She is from ____.","İstanbul, Ankara and Van are cities in ____.",["Japan","France","Britain"],"country","",[]],
+["Turkish","☕","adj","from Türkiye","Türk, Türkçe","","I'm *Turkish*. I'm from Ankara.","Ali is from Türkiye. He is ____.","I'm from İzmir. I speak ____ at home.",["German","Russian","French"],"nation","",[]],
+["Britain","🎡","noun","London is a city in this country","Britanya","","Mary is from *Britain*. She lives in London.","Tim is British. He is from ____.","London is a big city in ____.",["Türkiye","Russia","Iran"],"country","",[]],
+["British","💂","adj","from Britain","Britanyalı, İngiliz","","Mary is *British*. She speaks English.","Jack is from Britain. He is ____.","My friend is from London. She is ____.",["Japanese","Iraqi","Turkish"],"nation","",[]],
+["north","⬆️","noun","N on the map","kuzey","","Samsun is in the *north* of Türkiye.","N is for ____.","Samsun isn't in the south. It's in the ____.",["flag","friend","English"],"way","south",["east","west","city"]],
+["east","➡️","noun","E on the map","doğu","","Van is in the *east* of Türkiye.","Van isn't in the west. It's in the ____.","The sun comes up in the ____.",["flag","friend","English"],"way","west",["north","south","city"]]
+],
+["Set 2",
+["America","🗽","noun","New York is a city in this country","Amerika","","Tony is from *America*. He lives in New York.","Michael is American. He is from ____.","New York is a big city in ____.",["Iran","Japan","Germany"],"country","",[]],
+["American","🍔","adj","from America","Amerikalı","","Tony is *American*. He is from New York.","Jason is from America. He is ____.","My friend lives in New York. He isn't British. He is ____.",["French","Iranian","Turkish"],"nation","",[]],
+["Japan","🗾","noun","Tokyo is a city in this country","Japonya","","Yumiko is from *Japan*. She lives in Tokyo.","Akio is Japanese. He is from ____.","Tokyo is a very big city in ____.",["Russia","Britain","Iraq"],"country","",[]],
+["Japanese","🍣","adj","from Japan","Japon, Japonca","","Yumiko is *Japanese*. She likes fish and rice.","Yoko is from Japan. She is ____.","My friend lives in Tokyo. She speaks ____.",["German","Turkish","Pakistani"],"nation","",[]],
+["south","⬇️","noun","S on the map","güney","","Adana is in the *south* of Türkiye.","S is for ____.","Antalya isn't in the north. It's in the ____.",["flag","friend","English"],"way","north",["east","west","city"]],
+["west","⬅️","noun","W on the map","batı","","İzmir is in the *west* of Türkiye.","İzmir isn't in the east. It's in the ____.","W is for ____.",["flag","friend","English"],"way","east",["north","south","city"]]
+],
+["Set 3",
+["Germany","🏰","noun","Berlin is a city in this country","Almanya","","Hilda is from *Germany*. She lives in Berlin.","Hans is German. He is from ____.","Berlin is a big city in ____.",["Türkiye","America","Pakistan"],"country","",[]],
+["German","🥨","adj","from Germany","Alman, Almanca","","Hilda is *German*. She is from Berlin.","Hilda is from Germany. She is ____.","My uncle lives in Berlin. He speaks ____.",["Japanese","Iraqi","Russian"],"nation","",[]],
+["France","🥐","noun","Paris is a city in this country","Fransa","","Mathilda is from *France*. She lives in Paris.","Pierre is French. He is from ____.","Paris is a beautiful city in ____.",["Japan","Iran","Russia"],"country","",[]],
+["French","🥖","adj","from France","Fransız, Fransızca","","Mathilda is *French*. She is from Paris.","Mathilda is from France. She is ____.","My aunt lives in Paris. She speaks ____.",["Turkish","German","Pakistani"],"nation","",[]],
+["Russia","⛄","noun","Moscow is a city in this country","Rusya","","Boris is from *Russia*. He lives in Moscow.","Igor is Russian. He is from ____.","Moscow is a big city in ____.",["Britain","France","Iraq"],"country","",[]],
+["Russian","⛸️","adj","from Russia","Rus, Rusça","","Igor is *Russian*. He is from Moscow.","Boris is from Russia. He is ____.","My friend lives in Moscow. He speaks ____.",["French","Japanese","British"],"nation","",[]]
+],
+["Set 4",
+["Iran","🕌","noun","Tehran is a city in this country","İran","","Zahra is from *Iran*. She lives in Tehran.","Zahra is Iranian. She is from ____.","My friend lives in Tehran, a big city in ____.",["Japan","America","France"],"country","",[]],
+["Iranian","🐈","adj","from Iran","İranlı","","Zahra is *Iranian*. She has got a beautiful cat.","Zahra is from Iran. She is ____.","My father is from Iran, so he is ____.",["British","Russian","German"],"nation","",[]],
+["Iraq","🏺","noun","Baghdad is a city in this country","Irak","","Omar is from *Iraq*. He lives in Baghdad.","Omar is Iraqi. He is from ____.","Baghdad is a big city in ____.",["Germany","Britain","Japan"],"country","",[]],
+["Iraqi","🌴","adj","from Iraq","Iraklı","","Omar is *Iraqi*. He is from Baghdad.","Omar is from Iraq. He is ____.","My friend lives in Baghdad. He is ____.",["American","French","Japanese"],"nation","",[]],
+["Pakistan","🏏","noun","Malala is from this country","Pakistan","","Malala is from *Pakistan*. She likes books.","Malala is Pakistani. She is from ____.","Is he Pakistani? – Yes, he is from ____.",["Türkiye","Russia","America"],"country","",[]],
+["Pakistani","📚","adj","from Pakistan","Pakistanlı","","Malala is *Pakistani*. She is very friendly.","Malala is from Pakistan. She is ____.","My friends are from Pakistan. They are ____.",["German","American","British"],"nation","",[]]
+],
+["Phrases",
+["best friend","👭","noun","a person you like very much","en iyi arkadaş","","Ada is my *best friend*. We play together.","I like Ece very much. She is my ____.","Mert is my ____. We always play together.",["big city","Turkish flag","school bag"],"people","",[]],
+["Turkish flag","🚩","noun","it is red and white; it has a moon and a star","Türk bayrağı","","The *Turkish flag* is red and white.","There is a white moon and a star on the ____.","Look at the ____! It is red and white.",["big city","best friend","school bag"],"object","",[]],
+["big city","🏙️","noun","a place with a lot of people and houses","büyük şehir","","İstanbul is a *big city*.","İstanbul is a ____. A lot of people live there.","New York isn't a small place. It is a ____.",["best friend","Turkish flag","school bag"],"place","",[]],
+["come from","🧳","verb","to be from a place","-den olmak, -den gelmek","be from","I *come from* Türkiye.","Where do you ____? – Türkiye.","We ____ Russia. We are Russian.",["look at","listen to","sit on"],"be","",["read about","write to","play with"]],
+["I think so","🤔","phrase","maybe yes","Sanırım (öyle).","","“Is she Turkish?” “*I think so*. Her name is Elif.”","“Is Hans German?” “____. He speaks German.”","“Is he from Japan?” “____. His name is Akio.”",["I'm hungry","I like it","I can jump"],"answer","I don't think so",["I'm hungry","I like it","I can jump"]],
+["I don't think so","🙅","phrase","maybe no","Sanmıyorum.","","“Is she French?” “*I don't think so*. She can't speak French.”","“Is Ali British?” “____. He is from Ankara.”","“Is he from Japan?” “____. He can't speak Japanese.”",["I think so","I'm hungry","I can jump"],"answer","I think so",["I'm hungry","I like it","I can jump"]]
+]
+],
+// ---- Grade 4, Unit 3: Cartoon Characters
+G4U3:[
+["Set 1",
+["fly","🐦","verb","to go in the sky","uçmak","","Birds can *fly*.","Look at the sky! Birds can ____.","I'm not a bird. I can't ____.",["cook","read","speak"],"move","",[]],
+["car","🚗","noun","it has four wheels and a driver","araba","","My father has got a red *car*.","My mother can drive a ____.","There are five people in the ____. My father is driving.",["ball","tree","camera"],"drive","",[]],
+["catch","🤾","verb","to get a ball with your hands","yakalamak","","I can *catch* a ball with one hand.","The ball is coming. ____ it!","My dog can ____ a ball with its mouth.",["read","climb","cook"],"hand","throw",["read","sing","sleep"]],
+["heavy","🏋️","adj","you can't carry it easily","ağır","","This box is very *heavy*.","This bag is full of books. It's very ____.","I can't carry this big box. It's too ____.",["funny","clean","happy"],"how","light",["happy","hungry","late"]],
+["swim","🏊","verb","to move in the water","yüzmek","","Fish can *swim*.","I like the sea. I can ____ very well.","A fish can ____, but it can't walk.",["fly","drive","climb"],"water","",[]],
+["camera","📷","noun","you take pictures with it","fotoğraf makinesi","","This is my new *camera*.","Smile! I'm taking a picture with my ____.","Hale can take beautiful pictures with her ____.",["ball","car","tree"],"object","",[]]
+],
+["Set 2",
+["climb","🧗","verb","to go up a tree or a mountain","tırmanmak","go up","Monkeys can *climb* trees.","My cat can ____ trees. Look, it's up there!","Look at that man! He can ____ mountains.",["drive","catch","speak"],"move","go down",["look at","read","sleep"]],
+["ball","⚽","noun","you play football with it","top","","The dog is playing with a *ball*.","Kick the ____ to me, Ali!","Catch the ____ and throw it back to me!",["car","tree","camera"],"play","",[]],
+["drive","🚙","verb","to make a car or a bus go","(araba) sürmek","","My mother can *drive* a car.","I'm ten years old. I can't ____ a car.","My uncle works on a bus. He can ____ it.",["climb","speak","catch"],"drive","",[]],
+["speak","🗣️","verb","to say words","konuşmak","talk","I can *speak* English and Turkish.","Jane is British. She can ____ English.","My baby brother can't ____. He can only say “Mama”.",["climb","carry","drive"],"mouth","",["jump","swim","dance"]],
+["cartoon","📺","noun","a film with drawings, for children","çizgi film","","My favourite *cartoon* is about a funny cat.","I'm watching a ____ on TV. It's about a funny mouse.","Who is your favourite ____ character? – Tom the cat!",["camera","car","ball"],"watch","",[]],
+["run","🏃‍♀️","verb","to move very fast on your feet","koşmak","","I can *run* very fast.","The bus is going! ____!","Horses can ____ very fast.",["read","cook","speak"],"move","",[]]
+],
+["Set 3",
+["jump","🦘","verb","to push your feet and go up in the air","zıplamak","","Frogs can *jump* very well.","A kangaroo can ____ very well.","The cat can ____ from the floor to the table.",["speak","drive","read"],"move","",[]],
+["tree","🌳","noun","a very big plant; birds live in it","ağaç","","There is an apple *tree* in the garden.","There are ten apples on the ____.","The bird is in the ____. I can't see it.",["camera","car","ball"],"nature","",[]],
+["dive","🤿","verb","to go down under the water","(suya) dalmak","","Shelly can *dive* in the sea.","I want to see the fish under the sea, so I want to ____.","Dolphins can ____ under the water.",["drive","cook","read"],"water","",[]],
+["read","📖","verb","to look at the words in a book","okumak","","I can *read* books in English.","I like books. I ____ a book every night.","I can ____ this story. It's in English, but it's easy.",["climb","drive","catch"],"book","",[]],
+["walk","🚶‍♂️","verb","to go on your feet, not fast","yürümek","go on foot","I *walk* to school every day.","The baby is one year old. Now he can ____.","A snake can't ____. It hasn't got any feet.",["speak","cook","read"],"move","",["swim","sing","cook"]],
+["puzzle","🧩","noun","a game with a lot of small pieces","yapboz, bulmaca","","This *puzzle* has got one hundred pieces.","This ____ has got fifty pieces. Put them together and see the picture!","I can't find the last piece of my ____.",["ball","camera","tree"],"play","",[]]
+],
+["Set 4",
+["carry","📦","verb","to take a thing in your hands to another place","taşımak","","Can you *carry* this heavy box?","This bag is heavy. Can you ____ it for me?","I ____ my books in my school bag.",["climb","speak","drive"],"hand","",[]],
+["dance","💃","verb","to move with music","dans etmek","","They *dance* to the music.","Turn on the music! Let's ____!","I like this song. I can ____ to it.",["drive","carry","cook"],"music","",[]],
+["sing","🎤","verb","to make music with your mouth","şarkı söylemek","","She can *sing* very well.","I know this song. Let's ____ it together!","She can ____ beautiful songs.",["climb","drive","catch"],"music","",[]],
+["cook","🍳","verb","to make hot food","(yemek) pişirmek","","My father can *cook* very well.","I'm hungry. Can you ____ some pasta for me?","My grandmother can ____ very good soup.",["read","drive","catch"],"food","",[]],
+["bike","🚲","noun","it has two wheels; you ride it","bisiklet","bicycle","This is Mert's *bike*. It's blue.","I go to school on my ____. It has got two wheels.","Can you ride a ____? – Yes, I can.",["tree","puzzle","camera"],"drive","",["ball","book","window"]],
+["funny","🤡","adj","it makes you laugh","komik","","This cartoon is very *funny*.","Look at that monkey! Ha ha ha! It's so ____!","I like this clown. He is very ____.",["heavy","open","late"],"how","sad",["cold","green","short"]]
+],
+["Phrases",
+["climb a tree","🐒","verb","to go up to the apples in the garden","ağaca tırmanmak","","My cat can *climb a tree*.","Look at the monkey up there! It can ____.","I can't ____, so I can't get the apples.",["take pictures","do puzzles","play the piano"],"move","",[]],
+["do puzzles","🧩","verb","to put small pieces together","yapboz yapmak, bulmaca çözmek","","I *do puzzles* with my sister.","We can ____ with one hundred pieces.","I like small pieces and big pictures. I can ____ very well.",["ride a horse","play the guitar","climb a tree"],"play","",[]],
+["take pictures","📸","verb","to use a camera","fotoğraf çekmek","take photos","I *take pictures* with my new camera.","This is my camera. I can ____ with it.","Smile, please! I want to ____ of you.",["do puzzles","play the piano","ride a horse"],"camera","",["climb a tree","play football","read a book"]],
+["play the piano","🎹","verb","to make music on black and white keys","piyano çalmak","","Mike can *play the piano*.","My piano has got black and white keys. I can ____.","There is a big piano in our house. My sister can ____.",["climb a tree","do puzzles","ride a horse"],"music","",[]],
+["play the guitar","🎸","verb","to make music with six strings","gitar çalmak","","My brother can *play the guitar*.","This is my guitar. I can ____ and sing.","My guitar has got six strings. I ____ every day.",["ride a horse","take pictures","do puzzles"],"music","",[]],
+["ride a horse","🐎","verb","to sit on an animal and go","ata binmek","","The Prince can *ride a horse*.","There are horses on my uncle's farm, so I can ____.","The Prince hasn't got a car, but he can ____.",["do puzzles","play the piano","take pictures"],"animal","",[]]
+]
+],
+// ---- Grade 4, Unit 4: Free Time
+G4U4:[
+["Set 1",
+["kite","🪁","noun","a toy; it flies in the sky on a windy day","uçurtma","","My *kite* is red and yellow.","It's windy today. Let's fly a ____!","Look at the sky! There is a red ____ up there.",["guitar","rope","poster"],"toy","",[]],
+["like","👍","verb","“I ___ it” = it is good for me","sevmek, hoşlanmak","love","I *like* playing in the park.","This game is very good. I ____ it!","I ____ chocolate. It's very good.",["run","open","jump"],"feel","dislike",["sleep","wash"]],
+["marbles","🔮","noun","small glass balls; children play with them","misket, bilye","","I can play with *marbles*.","I have got ten small glass ____. Let's play with them!","My ____ are small, round and blue.",["books","guitars","kites"],"toy","",[]],
+["swimming","🏊","noun","a sport in the water","yüzme","","I like *swimming* in the sea.","I like water. My favourite sport is ____.","It's hot and sunny. Let's go ____ in the sea!",["drawing","singing","reading"],"sport","",[]],
+["park","🏞️","noun","a place with trees and grass; children play there","park","","Let's go to the *park*!","I like playing in the ____ with my friends.","There are trees, a path and a playground in the ____.",["poster","rope","kite"],"place","",[]],
+["guitar","🎸","noun","you make music with it","gitar","","I like playing the *guitar*.","This is my new ____. I can play music with it.","He is singing and playing the ____.",["kite","rope","poster"],"music","",[]]
+],
+["Set 2",
+["chess","♟️","noun","a game with a king and a queen on a board","satranç","","I like playing *chess* with my father.","We are playing ____. This is my king, and that is your queen.","There are black and white pieces on the ____ board.",["guitar","kite","rope"],"game","",[]],
+["dislike","👎","verb","“I ___ it” = it isn't good for me","sevmemek, hoşlanmamak","hate","I *dislike* fishing. It isn't fun for me.","This game isn't good. I ____ it.","I ____ cold weather. I want sunny days!",["jump","open","run"],"feel","like",["sleep","wash"]],
+["comics","💬","noun","stories with pictures","çizgi roman","","I like reading *comics*.","I like reading ____. There are a lot of pictures in them.","These ____ are about a strong man. He can fly!",["marbles","kites","ropes"],"read","",[]],
+["drawing","🖍️","noun","making pictures with a pencil","çizim yapma","","I like *drawing* animals.","I have got a pencil and some paper. I like ____ pictures.","I'm good at ____. Look! This is my cat on the paper.",["swimming","running","singing"],"art","",[]],
+["singing","🎤","noun","making music with your mouth","şarkı söyleme","","I like *singing* in the shower.","I know a lot of songs. I like ____.","She is ____ a beautiful song.",["fishing","drawing","riding"],"music","",[]],
+["painting","🎨","noun","making pictures with brushes and colours","boya ile resim yapma","","I like *painting* flowers.","I have got a brush and ten colours. I like ____.","She is ____ a tree with her brush. It's green and brown.",["singing","riding","fishing"],"art","",[]]
+],
+["Set 3",
+["fishing","🎣","noun","catching animals from the sea","balık tutma","","My grandfather likes *fishing*.","We are at the sea. There are three fish in the box. I like ____!","My father goes ____ on Sundays. Then we eat fish.",["reading","painting","singing"],"sport","",[]],
+["slowly","🐢","adverb","not fast","yavaşça, yavaş yavaş","","Speak *slowly*, please.","You speak so fast. ____, please.","The turtle is walking very ____.",["early","funny","heavy"],"how","fast",["happy","green","big"]],
+["rope","","noun","you can jump over it again and again","ip","","She is jumping over the *rope*.","I like skipping. This is my ____.","Jump over the ____! One, two, three!",["guitar","poster","kite"],"toy","",[]],
+["dancing","🕺","noun","moving with music","dans etme","","I like *dancing* with my friends.","Turn on the music! I like ____.","They are ____ to the music. They can move very well.",["reading","fishing","drawing"],"music","",[]],
+["music","🎵","noun","you listen to it; songs are an example of it","müzik","","I like listening to *music*.","I like listening to ____. This song is my favourite.","Turn on the ____! I want to dance.",["poster","park","rope"],"music","",[]],
+["poster","🖼️","noun","a big picture on the wall","afiş, poster","","There is a *poster* of a cat on my wall.","There is a big ____ on the wall. It's about our project.","Draw your favourite activities on the ____ and put it on the wall.",["park","path","rope"],"art","",[]]
+],
+["Set 4",
+["running","🏃","noun","moving very fast on your feet","koşma","","I like *running* in the park.","I like ____. I'm very fast!","He isn't walking. He is ____, because he is late.",["reading","singing","drawing"],"sport","",[]],
+["again","🔁","adverb","for the second or the third time","tekrar, yeniden","one more time","Can you say that *again*, please?","Pardon me? Say that ____, please.","This is a good song. Let's listen to it ____!",["slowly","fast","late"],"how","",["never","now","here"]],
+["free time","🛋️","noun","no lessons, no homework: you can play","boş zaman","","I read comics in my *free time*.","I haven't got any homework today. I have got a lot of ____.","What do you do in your ____? – I play chess.",["table tennis","colouring book","music"],"time","",[]],
+["table tennis","🏓","noun","a game with a small white ball and a green table","masa tenisi","ping-pong","I like playing *table tennis*.","The ball is very small and white. We are playing ____.","We have got a green table at school, so we can play ____.",["free time","colouring book","football"],"game","",["football","basketball","chess"]],
+["colouring book","📘🖍️","noun","a book of pictures without colours","boyama kitabı","","My sister has got a new *colouring book*.","The pictures in my ____ are black and white. Give me the crayons!","I have got a ____ and ten crayons. Now this cat is orange!",["table tennis","free time","guitar"],"book","",[]],
+["path","🛤️","noun","a small road; you walk on it in a park","patika, yol","","There is a *path* in the park.","Look! A ____! Let's walk on it.","This ____ goes to the trees in the park.",["guitar","poster","marble"],"place","",[]]
+],
+["Phrases",
+["flying a kite","🪁","verb","you do this outside on a windy day","uçurtma uçurma","","I like *flying a kite* in the park.","It's windy and I'm in the park. I like ____.","Look at the sky! That boy is ____.",["playing chess","reading comics","watching cartoons"],"outside","",[]],
+["watching cartoons","📺","verb","you do this in front of the TV","çizgi film izleme","","I like *watching cartoons* on Sundays.","Turn on the TV, please. I like ____.","We are in front of the TV. We are ____.",["riding a bike","flying a kite","playing football"],"tv","",[]],
+["reading comics","🦸","verb","looking at a book with pictures and words","çizgi roman okuma","","I like *reading comics* in bed.","I like books with a lot of pictures. I like ____.","Shh! She is ____. That book is very funny.",["flying a kite","playing football","riding a bike"],"read","",[]],
+["riding a bike","🚴","verb","going on two wheels","bisiklet sürme","","Do you like *riding a bike*?","I have got a new bike. I like ____ in the park.","Put on your helmet! You are ____.",["reading comics","watching cartoons","playing chess"],"outside","",[]],
+["learning English","🔤","verb","you do this with your English teacher","İngilizce öğrenme","","I like *learning English* at school.","Hello! Goodbye! Thank you! I like ____.","We are ____ with songs and games. We know a lot of new words!",["flying a kite","riding a bike","playing football"],"school","",[]],
+["playing football","⚽","verb","a sport with one ball and two teams","futbol oynama","","They like *playing football* after school.","I have got a new ball. I like ____ with my friends.","Eleven boys and a ball! They are ____.",["reading comics","playing chess","learning English"],"sport","",[]]
+]
+],
+// ---- Grade 4, Unit 5: My Day
+G4U5:[
+["Set 1",
+["morning","🌅","noun","the first part of the day","sabah","","I get up at seven o'clock in the *morning*.","I have breakfast in the ____.","It's seven o'clock in the ____. Wake up!",["clock","friend","face"],"time","evening",["door","friend","book"]],
+["breakfast","🥣","noun","you eat it in the morning","kahvaltı","","I have *breakfast* at eight o'clock.","I have ____ in the morning. I eat cheese and eggs.","Good morning! Your ____ is ready. Drink your milk!",["dinner","homework","lunch"],"meal","",[]],
+["wash","🧼","verb","to clean with water","yıkamak","clean","I *wash* my face in the morning.","I ____ my hands before lunch.","My hands are dirty. I must ____ them.",["meet","wake","read"],"clean","",["eat","read","sleep"]],
+["night","🌙","noun","it is dark and you are in bed","gece","","I sleep at *night*.","It's ten o'clock at ____. Go to bed!","It's dark. I can see the moon. It's ____.",["noon","breakfast","lunch"],"time","day",["door","friend","clock"]],
+["friend","🧑‍🤝‍🧑","noun","a person you like and play with","arkadaş","","This is my *friend*, Ada.","Ege is my ____. We play together after school.","I go to the park and I meet my ____ Zeynep there.",["clock","face","lunch"],"people","",[]],
+["clock","🕒","noun","it shows the time","saat","","There is a *clock* on the wall.","What time is it? – Look at the ____ on the wall.","Tick-tock, tick-tock! That is the ____.",["shower","friend","lunch"],"object","",[]]
+],
+["Set 2",
+["afternoon","🌤️","noun","the time after lunch","öğleden sonra","","I do my homework in the *afternoon*.","School is over at three o'clock in the ____.","After lunch I say “Good ____!”",["clock","friend","shower"],"time","morning",["door","friend","book"]],
+["lunch","🥪","noun","you eat it at twelve o'clock","öğle yemeği","","I have *lunch* at school.","It's twelve o'clock. I'm hungry. Let's have ____!","We have ____ at noon. I eat a sandwich.",["breakfast","homework","dinner"],"meal","",[]],
+["meet","🤝","verb","to see a friend and be together","buluşmak, görüşmek","","I *meet* my friends in the park.","I ____ my friends at four o'clock. We play football.","Let's ____ in the park at five o'clock!",["wash","brush","wake"],"do","",[]],
+["teeth","🦷","noun","they are white and they are in your mouth","dişler","","I brush my *teeth* after breakfast.","I brush my ____ in the morning and at night.","Open your mouth! Your ____ are very white.",["clocks","hands","friends"],"body","",[]],
+["homework","📚","noun","schoolwork for the evening","ev ödevi","","I do my *homework* after school.","I do my ____ after school. It's about animals.","The teacher gives us ____. We do it at home.",["breakfast","shopping","dinner"],"school","",[]],
+["Monday","📅","noun","the day after Sunday","pazartesi","","We go to school on *Monday*.","Today is Sunday. Tomorrow is ____.","Sunday, ____, Tuesday, Wednesday.",["Friday","Saturday","Thursday"],"day","",[]]
+],
+["Set 3",
+["evening","🌆","noun","the time before you go to bed","akşam","","I watch TV in the *evening*.","I have dinner in the ____.","It's seven o'clock in the ____. Dinner is ready!",["clock","friend","shower"],"time","morning",["door","friend","book"]],
+["dinner","🍲","noun","you eat it in the evening","akşam yemeği","","We have *dinner* at seven o'clock.","It's evening. Let's have ____!","We have soup and fish for ____ in the evening.",["lunch","homework","breakfast"],"meal","",[]],
+["brush","","verb","to clean your teeth","fırçalamak","","I *brush* my teeth at night.","I ____ my teeth after breakfast.","Don't go to bed! First, ____ your teeth.",["meet","read","eat"],"clean","",[]],
+["shower","🚿","noun","you wash your body in it","duş","","I have a *shower* in the evening.","I'm dirty. I want to have a ____.","The water in the ____ is hot.",["clock","breakfast","friend"],"clean","",[]],
+["Sunday","🗓️","noun","the day after Saturday","pazar","","We don't go to school on *Sunday*.","Today is Saturday. Tomorrow is ____.","Friday, Saturday, ____, Monday.",["Tuesday","Thursday","Wednesday"],"day","",[]],
+["noon","🕛","noun","twelve o'clock in the day","öğle vakti","","We have lunch at *noon*.","It's twelve o'clock and the sun is shining. It's ____.","The sun is high in the sky at ____.",["Monday","night","afternoon"],"time","",[]]
+],
+["Set 4",
+["playground","","noun","children run and play here","oyun alanı","","I go to the *playground* on Sundays.","Let's go to the ____ and play with our friends!","There are a lot of children in the ____. They are playing.",["clock","shower","homework"],"place","",[]],
+["Wednesday","📅","noun","the day after Tuesday","çarşamba","","We have an English lesson on *Wednesday*.","Today is Tuesday. Tomorrow is ____.","Monday, Tuesday, ____, Thursday.",["Sunday","Friday","Saturday"],"day","",[]],
+["Friday","🎉","noun","the day after Thursday","cuma","","*Friday* is the last day of the school week.","Today is Thursday. Tomorrow is ____.","Wednesday, Thursday, ____, Saturday.",["Monday","Sunday","Tuesday"],"day","",[]],
+["shopping","🛒","noun","you go to the shops and buy things","alışveriş","","I go *shopping* with my mother.","We need bread and milk. Let's go ____.","We go ____ on Saturdays. We buy food and clothes.",["homework","breakfast","dinner"],"do","",[]],
+["face","🙂","noun","your eyes, nose and mouth are on it","yüz","","Wash your *face* in the morning.","I wake up and wash my ____.","You have got big eyes and a small nose on your ____.",["clock","homework","lunch"],"body","",[]],
+["home","🏡","noun","the place where you live","ev","house","I come back *home* at three o'clock.","School is over. I go back ____ in the afternoon.","I live here with my family. This is my ____.",["lunch","noon","breakfast"],"place","",["school","street","park"]]
+],
+["Phrases",
+["wake up","⏰","verb","to open your eyes in the morning","uyanmak","","I *wake up* at seven o'clock.","I ____ at seven o'clock in the morning. Then I wash my face.","Tick-tock! It's seven o'clock. ____! Good morning!",["have dinner","go to bed","do homework"],"sleep","",[]],
+["get dressed","👕","verb","to put on your clothes","giyinmek","","I *get dressed* and go to school.","I take my trousers and my T-shirt. I ____.","First I ____. Then I put on my shoes and go to school.",["wake up","have lunch","go to bed"],"clothes","",[]],
+["have breakfast","🍳","verb","to eat in the morning","kahvaltı yapmak","","I *have breakfast* with my family.","I wake up. Then I ____: cheese, eggs and milk.","We ____ in the morning, before school.",["have dinner","go to bed","do homework"],"meal","",[]],
+["do homework","📝","verb","to work for school at home","ödev yapmak","","I *do homework* in the afternoon.","After school, I open my books and ____.","I ____ in my room. Then I show it to my teacher.",["have a shower","get dressed","have lunch"],"school","",[]],
+["have a shower","🚿","verb","to wash your body","duş almak","","I *have a shower* at nine o'clock.","I play football and I get dirty. Then I ____.","The water is hot. I can ____ now.",["do homework","go shopping","have lunch"],"clean","",[]],
+["go to bed","🛏️","verb","to end your day and sleep","yatmak","","I *go to bed* at ten o'clock.","It's ten o'clock at night. I ____. Good night!","I'm tired. I want to ____ and sleep.",["have breakfast","go shopping","do homework"],"sleep","get up",["go shopping","have lunch","play football"]]
+]
+],
+// ---- Grade 4, Unit 6: Fun with Science
+G4U6:[
+["Set 1",
+["box","📦","noun","you put things in it and close it","kutu","","There is a ball in the *box*.","Open the ____! What is in it? – A new toy!","Put your toys in the ____ and close it.",["brush","seed","paper"],"object","",[]],
+["cut","✂️","verb","to make two pieces with scissors","kesmek","","*Cut* the paper with your scissors.","Take your scissors and ____ the paper.","____ the apple in half. One piece for you, one piece for me.",["freeze","shake","plant"],"hands","",[]],
+["seed","🌻","noun","put it in the soil; it grows into a plant","tohum","","Put a *seed* in the soil and water it.","This small ____ grows into a big flower.","Plant the ____ and give it some water every day.",["brush","box","stone"],"nature","",[]],
+["under","⬇️📦","preposition","at a lower place than something","altında","below","The cat is *under* the table.","The ball isn't on the table. It is ____ the table.","My shoes are on the floor, ____ my bed.",["into","from","out"],"where","on",["with","and","from"]],
+["scientist","👩‍🔬","noun","this person does experiments","bilim insanı","","The *scientist* is in the lab.","My aunt is a ____. She does experiments in a lab.","Aziz Sancar is a famous ____.",["seed","pilot","singer"],"people","",[]],
+["freeze","🧊","verb","to make ice from water","donmak, dondurmak","","Put the water in the freezer and *freeze* it.","Put the water in a very cold place. It can ____.","Water can ____ on a very cold day. Then it is ice.",["melt","mix","plant"],"cold","melt",["open","read","sing"]]
+],
+["Set 2",
+["jar","","noun","a glass pot with a lid; you put honey in it","kavanoz","","There is some honey in the *jar*.","Put some stones in the glass ____ and close the lid.","There is honey in the glass ____. Open the lid, please.",["seed","brush","paper"],"object","",[]],
+["mix","🥣","verb","to put two things together","karıştırmak","","*Mix* yellow and blue, and you get green.","____ red and white, and you get pink.","____ black and white, and you get grey.",["cut","freeze","fold"],"hands","",[]],
+["soil","","noun","plants grow in it; it is brown","toprak","","The seeds are in the *soil*.","Put the seeds in the ____ and water them.","The ____ in our garden is brown. Flowers grow in it.",["paper","jar","box"],"nature","",[]],
+["near","🏘️","preposition","not far from","yakınında","next to","The cat is *near* the door.","The park isn't far from my house. It is ____ my house.","I can walk to school. It's ____ my house.",["under","into","from"],"where","far from",["under","behind"]],
+["experiment","🧪","noun","a scientist does this in a lab","deney","","We are doing an *experiment* with water.","The scientist is doing a(n) ____ in the lab.","This is a science ____ with ice and salt. Look! The ice is melting.",["seed","bottle","box"],"science","",[]],
+["water","🚿","verb","to give a plant its drink","sulamak","","*Water* the flowers every day.","Plant the seeds and ____ them every day.","The flowers are very dry. ____ them, please!",["cut","fold","mix"],"nature","",[]]
+],
+["Set 3",
+["brush","🖌️","noun","you paint with it","fırça","","There is a *brush* in the glass.","I want to paint a picture. Give me the ____, please.","Put your ____ in the blue paint and paint the sky.",["box","stone","seed"],"object","",[]],
+["fold","📄","verb","to close a paper on itself","katlamak","","*Fold* the paper two times.","Don't cut the paper. ____ it in half, please.","____ the paper and make a paper plane.",["freeze","shake","water"],"hands","",[]],
+["bottle","🍾","noun","you put water or milk in it","şişe","","There is a *bottle* of water on the table.","I'm thirsty. Is there any water in the ____?","This is a ____ of milk. Drink some!",["brush","seed","paper"],"object","",[]],
+["behind","🙈","preposition","at the back, where I can't see you","arkasında","at the back of","The dog is *behind* the tree.","I can't see the cat. It is ____ the box.","I'm in front of you. You are ____ me.",["into","from","at"],"where","in front of",["with","on"]],
+["shake","🧃","verb","to move something up and down very fast","sallamak, çalkalamak","","*Shake* the bottle and open it.","Close the jar and ____ it up and down.","Put water and yoghurt in the bottle. Close it and ____ it. Now you have ayran!",["cut","fold","plant"],"hands","",[]],
+["science","🔬","noun","a lesson about plants, animals and experiments","fen, bilim","","I like *science* very much.","We do experiments in our ____ lesson.","My favourite lesson is ____. I like experiments.",["music","English","art"],"science","",[]]
+],
+["Set 4",
+["cup","☕","noun","you drink tea or coffee from it","fincan","","There is some tea in the *cup*.","My mother drinks coffee from a small ____.","The tea is in your ____. It's hot!",["brush","seed","box"],"object","",[]],
+["melt","","verb","to become water on a hot day","erimek, eritmek","","Ice can *melt* in the sun.","It's hot and sunny. My ice cream can ____!","Look at the snowman! It's sunny, so it can ____.",["freeze","fold","plant"],"hot","freeze",["open","read","sing"]],
+["stone","","noun","it is hard and grey; you can find it on the ground","taş","","There is a big *stone* near the tree.","This ____ is very hard and heavy.","There is a small ____ in my shoe. I can't walk!",["paper","jar","brush"],"nature","",[]],
+["cover","🍲","verb","to put a lid on something","üstünü örtmek, kapatmak","","*Cover* the jar with this paper.","Put the soup in the pot and ____ it with the lid.","It's cold at night. ____ the baby with this blanket.",["cut","mix","plant"],"hands","",[]],
+["plant","🌱","verb","to put a seed in the soil","dikmek, ekmek","","We *plant* trees in the school garden.","Let's ____ some flowers in the garden!","Put some soil in the jar and ____ the seeds.",["freeze","cut","fold"],"garden","",[]],
+["paper","📃","noun","you write and draw on it","kâğıt","","Write your name on the *paper*.","Give me a pencil and some ____. I want to draw a cat.","Cut the ____ with your scissors.",["water","soil","stone"],"school","",[]]
+],
+["Phrases",
+["in front of","🚪","preposition","before something, not at the back of it","önünde","","The car is *in front of* the house.","The dog isn't behind the tree. It is ____ the tree.","The teacher is ____ the board. She is looking at us.",["far from","out of","up to"],"where","behind",["next to","near to","far from"]],
+["do an experiment","⚗️","verb","to work like a scientist","deney yapmak","","Let's *do an experiment* with ice!","We are in the science lab. Let's ____!","Scientists ____ in a lab to learn something new.",["cut the paper","grow vegetables","play football"],"science","",[]],
+["cut the paper","✂️","verb","to use scissors in the art lesson","kâğıdı kesmek","","*Cut the paper* in half.","Here are your scissors. ____, please.","Take your scissors and ____ in half.",["shake the bottle","cover the jar","mix the colours"],"hands","",[]],
+["cover the jar","🍯","verb","to put the lid on the honey","kavanozun üstünü kapatmak","","*Cover the jar* with the lid.","Put the seeds in the jar. Then ____ with a lid.","This is the lid. ____ with it, please.",["cut the paper","mix the colours","do an experiment"],"lid","",[]],
+["shake the bottle","🧴","verb","to move the milk or the juice up and down","şişeyi çalkalamak","","*Shake the bottle* before you drink it.","Put yoghurt and water in the bottle. Close it and ____.","The juice is ready. First ____, then open it and drink.",["cut the paper","fold the paper","mix the colours"],"drink","",[]],
+["mix the colours","🎨","verb","to make green from yellow and blue","renkleri karıştırmak","","*Mix the colours* with your brush.","You have got yellow and blue. ____ and you get green!","I need some pink paint. Here is red and here is white. Let's ____!",["cut the paper","cover the jar","shake the bottle"],"art","",[]]
+]
+],
+// ---- Grade 4, Unit 7: Jobs
+G4U7:[
+["Set 1",
+["doctor","👨‍⚕️","noun","this person helps sick people","doktor","","My aunt is a *doctor*. She works at a hospital.","I'm sick. I must see a ____.","Tony works at a hospital. He is a ____.",["pilot","farmer","writer"],"health","",[]],
+["farm","🚜","noun","a place with cows, horses and vegetables","çiftlik","","There are ten cows on the *farm*.","My uncle has got cows and horses on his ____.","There are a lot of vegetables and animals on this ____.",["plane","school","restaurant"],"place","",[]],
+["pilot","👩‍✈️","noun","this person flies planes","pilot","","Meltem is a *pilot*. She likes flying planes.","My father flies planes. He is a ____.","The ____ is in the plane. We are ready to fly!",["vet","chef","nurse"],"sky","",[]],
+["chef","👨‍🍳","noun","this person makes the food at a restaurant","şef, aşçı","cook","Bob is a *chef*. He likes cooking.","The ____ at this restaurant makes very good pasta.","I like cooking. I want to be a ____.",["pilot","vet","singer"],"food","",["farmer","teacher","dancer"]],
+["singer","👩‍🎤","noun","this person sings songs","şarkıcı","","She is a *singer*. I like her songs.","I like this song. The ____ is very good.","My favourite ____ has got ten songs. I listen to them every day.",["doctor","pilot","farmer"],"stage","",[]],
+["sick","🤒","adj","not well","hasta","ill","I'm *sick* today. I can't go to school.","He can't come to school today. He is ____ in bed.","Doctors help ____ people.",["funny","late","quiet"],"how","well",["tall","rainy"]]
+],
+["Set 2",
+["teacher","👩‍🏫","noun","this person helps students in a classroom","öğretmen","","Mr Kaya is a music *teacher*.","Our English ____ works at our school. We like our lessons.","She works at a school. She is a ____.",["waiter","pilot","vet"],"school","",[]],
+["airport","🛫","noun","a place for planes","havaalanı","","The pilot works at the *airport*.","There are a lot of planes at the ____.","We want to fly to Ankara. Let's go to the ____!",["farm","clinic","school"],"place","",[]],
+["nurse","👩‍⚕️","noun","this person works with doctors and looks after sick people","hemşire","","My mother is a *nurse*. She helps the doctors.","The doctor and the ____ work at the same hospital.","My sister isn't a doctor. She is a ____. She helps the doctors.",["pilot","writer","farmer"],"health","",[]],
+["waiter","🤵","noun","this man brings your food at a restaurant","garson","","The *waiter* is bringing our soup.","The ____ is bringing our food and drinks to the table.","My brother works at a restaurant. He isn't a chef. He is a ____.",["vet","pilot","fireman"],"food","",[]],
+["writer","✍️","noun","this person writes books","yazar","author","He is a *writer*. He writes books for children.","I like this book. Who is the ____?","My aunt writes stories for children. She is a ____.",["singer","nurse","farmer"],"book","",["dancer","pilot","doctor"]],
+["office","🏢","noun","a room with desks and computers; people work there","ofis, büro","","My father works in an *office*.","The businessman works in a(n) ____. He has got a big desk.","My mother has got a desk and a computer in her ____.",["farm","airport","police car"],"place","",[]]
+],
+["Set 3",
+["vet","🐶","noun","this person helps sick animals","veteriner","animal doctor","Tracy is a *vet*. She likes animals.","My cat is sick. We must go to the ____.","Our ____ examines cats and dogs at her clinic.",["waiter","singer","writer"],"animals","",["policeman","farmer","teacher"]],
+["hospital","🏥","noun","a big place; doctors and nurses work here","hastane","","The doctor works at the *hospital*.","He is very sick. Take him to the ____!","There are a lot of doctors and nurses at the ____.",["airport","farm","restaurant"],"place","",[]],
+["actor","🎬","noun","a man in films","aktör, erkek oyuncu","","My favourite *actor* is in this film.","He is a(n) ____. I like his films.","He isn't a singer. He is in films. He is a famous ____.",["doctor","farmer","pilot"],"stage","",[]],
+["farmer","👨‍🌾","noun","this person grows vegetables","çiftçi","","Frank is a *farmer*. He grows vegetables.","The ____ gives water to his tomatoes every day.","My grandfather has got a big farm. He is a ____.",["pilot","singer","waiter"],"garden","",[]],
+["policeman","👮‍♂️","noun","this man works at a police station","(erkek) polis","","Ahmet is a *policeman*. He likes helping people.","My uncle works at a police station. He is a ____.","The ____ in the police car is helping people.",["waiter","chef","farmer"],"help","",[]],
+["job","💼","noun","your work","iş, meslek","work","What is your *job*? – I'm a teacher.","What is your ____? – I'm a doctor.","She is a pilot. She likes her ____.",["farm","hospital","plane"],"work","",["song","game","food"]]
+],
+["Set 4",
+["fireman","👨‍🚒","noun","this man puts out fires","itfaiyeci","","My father is a *fireman*. He puts out fires.","There is a fire! The ____ is here with a lot of water.","He works at a fire station. He is a ____.",["waiter","vet","chef"],"help","",[]],
+["restaurant","🍽️","noun","you eat there, but it isn't your home","restoran, lokanta","","The chef works at a *restaurant*.","Let's eat at the new ____ today!","The waiter and the chef work at a ____.",["hospital","farm","police station"],"place","",[]],
+["actress","👸","noun","a woman in films","aktris, kadın oyuncu","","She is an *actress*. I like her films.","She is a famous ____. Her new film is very good.","My aunt is a(n) ____. You can see her in films.",["nurse","farmer","pilot"],"stage","",[]],
+["dancer","💃","noun","this person moves to music on a stage","dansçı","","She is a very good *dancer*.","I like dancing. I want to be a ____.","The ____ is moving to the music.",["doctor","writer","farmer"],"music","",[]],
+["businessman","👨‍💼","noun","this man works in an office","iş adamı","","My uncle is a *businessman*. He works in an office.","He works in a big office in İstanbul. He is a ____.","The ____ is in his office. He is talking on the phone about work.",["farmer","chef","fireman"],"work","",[]],
+["policewoman","👮‍♀️","noun","this woman works at a police station","kadın polis","","My aunt is a *policewoman*.","My mother works at a police station. She is a ____.","The ____ in the street helps the children. Her police car is blue.",["nurse","singer","pilot"],"help","",[]]
+],
+["Phrases",
+["fire station","🚒","noun","firemen work here","itfaiye istasyonu","","The big red car is at the *fire station*.","The firemen are at the ____.","There is a fire! Call the ____!",["summer clothes","shopping bag","school bag"],"place","",[]],
+["police station","🚓","noun","policemen and policewomen work here","polis karakolu","","My uncle works at the *police station*.","The policewoman works at the ____.","There are three police cars at the ____.",["fire station","school bag","football team"],"place","",[]],
+["fly planes","✈️","verb","to work as a pilot","uçak uçurmak","","Pilots *fly planes*.","I want to be a pilot. I want to ____.","Pilots work at an airport. They ____.",["grow vegetables","write books","put out fires"],"sky","",[]],
+["grow vegetables","🥕","verb","to work on a farm with tomatoes and carrots","sebze yetiştirmek","","Farmers *grow vegetables*.","My grandfather is a farmer. He can ____.","Farmers ____ on a farm. We eat them for dinner.",["fly planes","put out fires","write books"],"garden","",[]],
+["help people","🦸","verb","to do good things for others","insanlara yardım etmek","","Doctors and nurses *help people*.","Doctors, nurses and firemen ____ every day.","I want to be a nurse, because I want to ____.",["fly planes","ride a bike","have a shower"],"help","",[]],
+["put out fires","🧯","verb","to work with water in a hot and dangerous place","yangın söndürmek","","Firemen *put out fires*.","Firemen ____ with water.","My father is a fireman. He can ____.",["fly planes","grow vegetables","write books"],"fire","",[]]
+]
+],
+// ---- Grade 4, Unit 8: My Clothes
+G4U8:[
+["Set 1",
+["hat","👒","noun","you wear it on your head","şapka","","It's sunny. Put on your *hat*.","It's hot and sunny. Put a ____ on your head.","She is wearing a big ____ on her head.",["sock","skirt","shoe"],"head","",[]],
+["sunny","☀️","adj","you can see the sun in the sky","güneşli","","It's *sunny* today. Let's go to the park!","It's ____. Put on your sunglasses.","Look at the sky! The sun is shining. It's ____.",["dark","rainy","hungry"],"sky","rainy",["funny","hungry","late"]],
+["boots","🥾","noun","big shoes for snowy days","bot, çizme","","I wear my *boots* in winter.","It's snowy. My shoes are wet. I need my ____ for my feet.","My feet are warm in the snow. I'm wearing my ____.",["gloves","sunglasses","hats"],"feet","",[]],
+["summer","🏖️","noun","a hot season; there is no school","yaz","","It's hot in *summer*.","I swim in the sea in ____.","June, July and August are in ____. It's very hot.",["winter","snow","school"],"season","winter",["cartoon","garden","lunch"]],
+["skirt","","noun","girls wear it; it isn't trousers","etek","","She is wearing a blue *skirt*.","Sue isn't wearing trousers. She is wearing a T-shirt and a ____.","My sister has got a short red ____. She wears it with a white T-shirt.",["glove","hat","sock"],"legs","",[]],
+["cold","🥶","adj","for example, a winter day with snow","soğuk","","It's very *cold* in winter.","It's snowy and ____. Wear your coat.","I need my gloves. My hands are very ____.",["hot","sunny","heavy"],"feel","hot",["funny","late","tall"]]
+],
+["Set 2",
+["umbrella","☂️","noun","you open it on a rainy day","şemsiye","","It's rainy. Take your *umbrella*.","It's rainy. I need a(n) ____.","Can I borrow your ____? It's rainy outside.",["hat","skirt","coat"],"rain","",[]],
+["hot","🥵","adj","for example, a summer day at the beach","sıcak","","It's *hot* in summer.","It's 38 degrees today. It's very ____!","It's ____ and sunny. Put on your T-shirt and shorts.",["cold","snowy","rainy"],"feel","cold",["funny","late","tall"]],
+["jeans","👖","noun","blue trousers","kot pantolon","","I'm wearing blue *jeans* and a white T-shirt.","My trousers are blue. They are ____.","These blue trousers are my favourite ____.",["gloves","sunglasses","boots"],"legs","",[]],
+["winter","❄️","noun","a cold and snowy season","kış","","It's cold and snowy in *winter*.","We play snowball in ____.","December, January and February are in ____. It's very cold.",["summer","school","bed"],"season","summer",["cartoon","garden","lunch"]],
+["socks","🧦","noun","you wear them in your shoes","çorap","","My *socks* are green.","First I put on my ____. Then I put on my shoes.","I'm wearing ____ in my shoes. My feet are warm.",["gloves","hats","skirts"],"feet","",[]],
+["windy","🌬️","adj","a good day for flying a kite","rüzgârlı","","It's *windy* today. Let's fly a kite!","It's very ____. My hat is flying!","It's ____ and cool in autumn. The trees are moving.",["hungry","quiet","hot"],"sky","",[]]
+],
+["Set 3",
+["gloves","🧤","noun","you wear them on your hands","eldiven","","It's snowy. Wear your *gloves*.","My hands are cold. I need my ____.","Put these ____ on your hands and make a snowball!",["socks","boots","jeans"],"hands","",[]],
+["rainy","🌧️","adj","a wet day; take your umbrella","yağmurlu","","It's *rainy* today. Take your umbrella.","It's ____. Put on your raincoat.","It's very ____ today. I need my umbrella.",["hot","sunny","funny"],"sky","sunny",["hungry","late","tall"]],
+["dress","👗","noun","girls and women wear it; it is long or short","elbise","","She is wearing a long yellow *dress*.","My sister isn't wearing a skirt and a T-shirt. She is wearing a red ____.","The princess is dancing in her long blue ____.",["sock","glove","shoe"],"body","",[]],
+["spring","🌷","noun","a warm and rainy season with flowers","ilkbahar","","It's warm and rainy in *spring*.","There are a lot of flowers on the trees in ____.","After winter, it's ____. It's warm and rainy.",["autumn","winter","rain"],"season","",[]],
+["borrow","🙏","verb","to take something and give it back later","ödünç almak","","Can I *borrow* your umbrella?","I haven't got a pencil. Can I ____ your pencil, please?","Can I ____ your coat? – Here you are.",["swim","jump","cook"],"do","",[]],
+["shoes","👟","noun","you wear them on your feet and walk","ayakkabı","","These are my new *shoes*.","My socks are on. Now I put my feet in my ____.","My ____ are small now. I need new ones for my feet.",["gloves","hats","umbrellas"],"feet","",[]]
+],
+["Set 4",
+["sunglasses","🕶️","noun","you wear them on your eyes on a sunny day","güneş gözlüğü","","It's sunny. Put on your *sunglasses*.","The sun is in my eyes! I need my ____.","I wear my ____ on my eyes in summer.",["boots","gloves","socks"],"eyes","",[]],
+["snowy","☃️","adj","a white and cold day; children make a snowman","karlı","","It's *snowy*. Put on your boots.","It's cold and ____. Let's make a snowman!","Look! Everything is white outside. It's ____.",["hot","sunny","windy"],"sky","",[]],
+["trousers","","noun","they have got two long legs","pantolon","","He is wearing brown *trousers*.","It's cold. Don't wear shorts. Wear long ____.","My father is wearing a white shirt and long black ____ on his legs.",["hats","gloves","boots"],"legs","",[]],
+["autumn","🍂","noun","a cool and windy season; the leaves are yellow","sonbahar","fall","It's cool and windy in *autumn*.","The leaves are yellow and brown in ____.","After summer, it's ____. It's cool and windy.",["winter","spring","night"],"season","",["morning","July","Sunday"]],
+["wear","👚","verb","to have clothes on your body","giymek","","I *wear* a coat in winter.","It's cold. ____ your coat and gloves.","We ____ shorts and T-shirts in summer.",["open","eat","read"],"clothes","",[]],
+["coat","🧥","noun","you wear it outside on a cold day","palto, mont","","It's snowy. Put on your *coat*.","It's very cold outside. I need a warm ____.","Daniel is wearing a long winter ____. He isn't cold.",["T-shirt","sock","umbrella"],"body","",[]]
+],
+["Phrases",
+["put on","🧢","verb","to get your hat and have it on your head","giymek, takmak","wear","*Put on* your raincoat.","It's cold outside. ____ your coat and your gloves.","It's sunny. ____ your sunglasses.",["sit down","look at","take off"],"clothes","take off",["wash up","sit down"]],
+["take off","🧥","verb","you come home and do this with your coat","(giysiyi) çıkarmak","","*Take off* your coat. It's hot in here.","I'm home! I ____ my shoes at the door.","It's hot in the classroom. You can ____ your jacket.",["come from","sit down","look like"],"clothes","put on",["sit down","wake up","go out"]],
+["winter clothes","🧣","noun","a coat, a scarf, gloves and boots","kışlık giysiler","","My *winter clothes* are in this big bag.","Coats, scarves and gloves are ____.","It's snowy now. Where are my ____? I need my coat and boots.",["summer clothes","school bags","big cities"],"wardrobe","",[]],
+["summer clothes","🩳","noun","shorts, T-shirts and flip-flops","yazlık giysiler","","I like my *summer clothes*.","Shorts and T-shirts are ____.","It's hot now. Where are my ____? I need my shorts.",["winter clothes","big cities","school bags"],"wardrobe","",[]],
+["play snowball","⛄","verb","a winter game with friends, cold and white","kar topu oynamak","","We *play snowball* in winter.","It's snowy! Put on your gloves and let's ____!","I like winter, because I can ____ with my friends.",["fly planes","swim in the sea","have lunch"],"play","",[]],
+["weather forecast","📡","noun","it says: “It's rainy in London tomorrow.”","hava durumu (tahmini)","","The *weather forecast* says it's rainy tomorrow.","Is it rainy tomorrow? Let's watch the ____.","The ____ on TV says: “It's sunny in Ankara.”",["birthday party","police station","school bag"],"news","",[]]
+]
+],
+// ---- Grade 4, Unit 9: My Friends
+G4U9:[
+["Set 1",
+["tall","🦒","adj","for example, a basketball player","uzun boylu","","My father is *tall*.","He is very ____. He can play basketball well.","The boy isn't short. He is very ____.",["short","bald","curly"],"size","short",["happy","green","late"]],
+["hair","💇","noun","it is on your head; it is long or short","saç","","She has got long *hair*.","She has long blonde ____.","My ____ is short and curly.",["eyes","moustache","ears"],"face","",[]],
+["beard","🧔","noun","a man has it under his mouth","sakal","","My grandfather has a white *beard*.","He has a long white ____ under his mouth.","My uncle has a moustache, but he hasn't got a(n) ____.",["hair","eyes","hand"],"man","",[]],
+["young","👶","adj","a child is this; a grandfather isn't","genç","","My sister is very *young*. She is two years old.","My teacher is ____. She is twenty-five years old.","My grandmother isn't ____. She is eighty years old.",["old","bald","late"],"age","old",["happy","green","quiet"]],
+["curly","➿","adj","hair like little rings","kıvırcık","","Katie has *curly* hair.","Her hair isn't straight. It's ____.","My hair is like little rings. I have ____ hair.",["straight","tall","young"],"hair","straight",["happy","young","late"]],
+["beautiful","🌹","adj","very nice to look at","güzel","pretty","My mother is very *beautiful*.","She has green eyes and long hair. She is ____.","What a ____ flower! I like looking at it.",["bald","late","thirsty"],"look","ugly",["late","hungry"]]
+],
+["Set 2",
+["short","🐧","adj","for example, a little child; not long","kısa (boylu)","","My little brother is *short*.","She isn't tall. She is ____.","A penguin isn't tall like a giraffe. It's ____.",["tall","long","wavy"],"size","tall",["happy","green","late"]],
+["eyes","👀","noun","you see with them","gözler","","She has got big brown *eyes*.","He has blue ____. He can see very well.","Open your ____ and look at me!",["hair","beard","mouth"],"face","",[]],
+["moustache","","noun","a man has it under his nose","bıyık","","My father has a black *moustache*.","My uncle has a(n) ____ under his nose.","He hasn't got a beard, but he has a(n) ____ under his nose.",["hair","eyes","ear"],"man","",[]],
+["old","👴","adj","for example, seventy or eighty years of age","yaşlı","","My grandfather is *old*. He is seventy.","My grandmother is ____. She is eighty.","He isn't young. His hair is white. He is ____.",["young","tall","curly"],"age","young",["happy","green","quiet"]],
+["straight","📏","adj","hair like a ruler, not wavy","düz","","She has long *straight* hair.","Her hair isn't curly or wavy. It's ____.","My hair is like a ruler. I have long ____ hair.",["curly","wavy","tall"],"hair","curly",["happy","young","late"]],
+["family","👨‍👩‍👧‍👦","noun","your mother, father, brothers and sisters","aile","","There are four people in my *family*.","I live with my ____: my mother, my father and my sister.","Today is my birthday. I'm with my friends and my ____.",["moustache","hair","beard"],"people","",[]]
+],
+["Set 3",
+["slim","🧍‍♀️","adj","not fat; it looks good","ince, zayıf","thin","My aunt is tall and *slim*.","She does a lot of sport. She is tall and ____.","The dancer isn't fat. She is ____.",["fat","bald","wavy"],"body","fat",["late","hungry"]],
+["long","🐍","adj","for example, a snake or a very big river","uzun","","She has *long* blonde hair.","Her hair isn't short. It's very ____.","A snake is ____.",["short","bald","young"],"hair2","short",["happy","green","late"]],
+["headscarf","🧕","noun","some women wear it on their hair","başörtüsü","","My mother has a blue *headscarf*.","Selen wears a ____ on her head.","I can't see her hair. She has a pink ____.",["beard","moustache","shoe"],"clothes","",[]],
+["handsome","🤴","adj","nice to look at, for a man","yakışıklı","good-looking","My brother is very *handsome*.","The prince in this film is very ____.","My father is tall and ____ in this picture.",["curly","wavy","rainy"],"look","ugly",["late","hungry"]],
+["dark","🖤","adj","black or brown, not blonde","koyu (renk)","","She has short *dark* hair.","His hair isn't blonde. It's ____.","My brother has black hair and brown eyes. He has ____ hair.",["blonde","tall","bald"],"colour","",[]],
+["grandfather","👴🏻","noun","your mother's father","dede, büyükbaba","grandpa","My *grandfather* is seventy years old.","My ____ is my father's father.","My grandmother and my ____ are old.",["sister","mother","baby"],"people","",["teacher","friend","uncle"]]
+],
+["Set 4",
+["thin","🌾","adj","not fat","zayıf, ince","slim","Toprak is short and *thin*.","He isn't fat. He is very ____.","My cat doesn't eat much. It's very ____.",["fat","bald","curly"],"body","fat",["late","hungry"]],
+["bald","👨‍🦲","adj","no hair on his head","kel","","My uncle is *bald*.","He has no hair. He is ____.","My father is ____, but he has a beard and a moustache.",["curly","wavy","blonde"],"head","",[]],
+["wavy","🌊","adj","hair like the sea, not straight","dalgalı","","She has long *wavy* hair.","Her hair isn't straight. It's ____, like the sea.","My mother has ____ brown hair. It's like the sea.",["bald","thin","old"],"hair","",[]],
+["blonde","👱‍♀️","adj","hair like the sun, yellow","sarı(şın)","fair","She has long *blonde* hair.","Her hair isn't dark. It's ____, like the sun.","She has yellow hair. Her hair is ____.",["dark","bald","tall"],"colour","dark",["late","hungry"]],
+["grandmother","👵","noun","your father's mother","nine, büyükanne","grandma","My *grandmother* has wavy grey hair.","My ____ is my mother's mother.","My ____ is old. I am her grandchild.",["brother","baby","father"],"people","",["teacher","friend","aunt"]],
+["grey","🐘","adj","the colour of an elephant; some old people's hair","gri, kır","","My grandfather has *grey* hair.","Mix black and white, and you get ____.","My grandmother is old. She has ____ hair.",["green","bald","pink"],"colour","",[]]
+],
+["Phrases",
+["middle aged","👨","adj","not young and not old","orta yaşlı","","My mother and father are *middle aged*.","My uncle isn't young or old. He is forty-eight. He is ____.","My parents are ____. My father is forty-five.",["very young","seven years old","a little baby"],"age","",[]],
+["long hair","👩","noun","hair down to your back","uzun saç","","Eda has got *long hair*.","Her hair isn't short. She has ____.","The princess in the story has very ____. It comes down to her feet.",["short hair","blue eyes","brown eyes"],"hair","",[]],
+["short hair","👦","noun","many boys have got it on their heads","kısa saç","","My brother has got *short hair*.","My hair isn't long. I have ____.","He doesn't like long hair. He has ____.",["long hair","blue eyes","green eyes"],"hair","",[]],
+["blue eyes","👁️","noun","they are on your face; they are like the sea or the sky","mavi gözler","","My baby brother has got *blue eyes*.","Akif has ____. They are like the sky.","Her eyes aren't brown or green. She has ____.",["brown eyes","long hair","green eyes"],"face","",[]],
+["look like","👥","verb","“What does she ___?” “She is tall and slim.”","(gibi) görünmek, benzemek","","I *look like* my mother. We have the same eyes.","What does Ada ____? – She is short and she has blonde hair.","What does he ____? – He is tall and he has brown eyes.",["sit down","come in","wake up"],"look","",[]],
+["birthday party","🎂","noun","a day with a cake, friends and presents for you","doğum günü partisi","","We are having a *birthday party* for Demir.","I'm ten today! Come to my ____!","There are a lot of presents and a big cake at the ____.",["weather forecast","police station","fire station"],"day","",[]]
+]
+],
+// ---- Grade 4, Unit 10: Food and Drinks
+G4U10:[
+["Set 1",
+["bread","🍞","noun","you make a sandwich with it","ekmek","","I want some *bread* and butter.","Put some butter and honey on your ____.","I need some ____ and cheese for my sandwich.",["tea","milk","soup"],"baker","",[]],
+["hungry","🍽️","adj","you want to eat","aç","","I'm *hungry*. I want a sandwich.","I want to eat some soup and pasta. I'm very ____.","Are you ____? – Yes. I want some fish and salad.",["full","thirsty","late"],"feel","full",["green","tall","old"]],
+["milk","🥛","noun","a white drink; it comes from cows","süt","","I drink *milk* in the morning.","The baby is drinking some white ____.","We drink ____. It comes from cows.",["bread","cheese","pasta"],"drink","",[]],
+["cheese","🧀","noun","it is yellow or white food; people make it from milk","peynir","","I like *cheese* and olives for breakfast.","Mice in cartoons like yellow ____ very much.","I have bread and ____ in my sandwich.",["tea","lemonade","milk"],"milk","",[]],
+["tea","🍵","noun","a hot drink; many people in Türkiye like it","çay","","Would you like some *tea*?","Would you like some hot ____? – Yes, please. I want to drink it with sugar.","My father drinks ____ with his breakfast. It comes from the north of Türkiye.",["bread","cheese","pasta"],"drink","",[]],
+["want","🙋","verb","“I'm hungry. I ___ a cupcake.”","istemek","would like","I *want* some water, please.","I'm thirsty. I ____ some lemonade.","Do you ____ some soup? – Yes, please.",["sing","wear","run"],"do","",["read","jump","open"]]
+],
+["Set 2",
+["butter","🧈","noun","a soft yellow food; you put it on bread","tereyağı","","I want some *butter* on my bread.","Put some ____ on your hot bread. Look, it's melting!","I have bread, ____ and honey for breakfast.",["soup","tea","coffee"],"milk","",[]],
+["thirsty","🥤","adj","you want to drink","susamış","","I'm *thirsty*. I want some water.","I want to drink some water. I'm very ____.","Are you ____? – Yes. I want some lemonade, please.",["hungry","full","tall"],"feel","",[]],
+["soup","🍲","noun","hot food; you eat it with a spoon","çorba","","I want some *soup*, please.","This ____ is very hot. Eat it with a spoon.","I'm hungry and cold. I want a hot bowl of ____.",["bread","salad","cheese"],"meal","",[]],
+["honey","🍯","noun","sweet food from bees","bal","","I like *honey* on my bread.","Bees make ____. It's very sweet.","Bears like ____ very much. It comes from bees.",["cheese","soup","pasta"],"sweet","",[]],
+["water","💧","noun","fish live in it; you drink it every day","su","","I want some *water*, please.","I'm thirsty. I want a glass of ____.","Fish live in the ____.",["bread","honey","cheese"],"drink","",[]],
+["now","⏱️","adverb","at this time","şimdi","at the moment","I want to eat *now*.","I'm very hungry. I want to eat my lunch ____!","It's eight o'clock ____. Breakfast is ready!",["maybe","never","slowly"],"time","later",["never","slowly"]]
+],
+["Set 3",
+["olives","","noun","small, green or black food for breakfast","zeytin","","I like black *olives*.","I eat cheese and ten green ____ for breakfast.","These small black ____ are from a tree in our garden.",["cupcakes","sandwiches","eggs"],"fruit","",[]],
+["full","😌","adj","you don't want to eat","tok","","No, thanks. I'm *full*.","No, thanks. I can't eat a cupcake now. I'm ____.","I can't eat any more food. I'm ____.",["hungry","short","late"],"feel","hungry",["green","tall","old"]],
+["lemonade","🍋","noun","a cold, yellow drink","limonata","","I want some cold *lemonade*.","I'm thirsty. I want to drink some cold ____ with ice.","We make ____ from lemons, water and sugar.",["cheese","bread","soup"],"drink","",[]],
+["salad","🥗","noun","cold food with tomatoes and cucumbers","salata","","Olivia wants fish and *salad*.","I'm making a ____ with tomatoes, cucumbers and olives.","This green ____ is cold. It is good with fish.",["tea","coffee","honey"],"meal","",[]],
+["cupcake","🧁","noun","a very small cake","küçük kek, kap kek","","I want a *cupcake*, please.","This small ____ is sweet. It has got a red cherry on it.","I like sweet food. Can I have a chocolate ____?",["soup","salad","sandwich"],"sweet","",[]],
+["later","⏳","adverb","not at this time, but after it","sonra","","I'm full now. I can eat it *later*.","No, thanks. Not now. Maybe ____.","I'm busy now. I can play with you ____.",["now","late","slowly"],"time","now",["slowly","never","again"]]
+],
+["Set 4",
+["marmalade","🍊","noun","sweet and orange; you put it on bread","marmelat","","I have bread and *marmalade* for breakfast.","This orange ____ is in a jar. Put some on your bread.","My grandmother makes sweet ____ from oranges.",["pasta","soup","cheese"],"sweet","",[]],
+["pasta","🍝","noun","food from Italy, for example spaghetti","makarna","","My favourite food is *pasta*.","Spaghetti is a kind of ____.","I want some ____ with tomato sauce. I like Italian food.",["honey","lemonade","tea"],"meal","",[]],
+["coffee","☕","noun","a hot, brown drink for adults","kahve","","My mother drinks *coffee* in the morning.","My father drinks a small cup of Turkish ____ after lunch.","This hot, brown drink isn't for children. It's ____.",["milk","lemonade","bread"],"drink","",[]],
+["yoghurt","🥣","noun","you make ayran with this and water","yoğurt","","I eat *yoghurt* with honey.","Mix some ____ and water, and you get ayran.","Ayran is a drink. We make it from ____ and water.",["bread","honey","tea"],"milk","",[]],
+["sandwich","🥪","noun","two pieces of bread with cheese in the middle","sandviç","","I have a cheese *sandwich* for lunch.","I have some bread and cheese. I can make a ____.","My ____ has got cheese and tomato in it. I eat it at school.",["soup","cupcake","coffee"],"baker","",[]],
+["menu","📋","noun","it shows the food and drinks at a restaurant","menü","","Look at the *menu*. What do you want?","We are at a restaurant. Can we see the ____, please?","There are ten drinks on the ____ of this restaurant.",["bread","salad","soup"],"restaurant","",[]]
+],
+["Phrases",
+["fish and chips","🐟🍟","noun","food from the sea with hot potatoes","balık ve patates kızartması","","I'm hungry. I want *fish and chips*.","British people like ____. It is food from the sea with potatoes.","I want ____, please. I like fish and I like potatoes.",["a cupcake","bread and butter","a cheese sandwich"],"food","",[]],
+["would like","🙏","verb","to want, but very polite","istemek (kibarca)","want","I *would like* some tea, please.","I ____ some water, please.","Hello! I ____ fish and a salad, please.",["sit down","look like","come from"],"ask","",["can't","listen to","go to"]],
+["maybe later","🤷","phrase","not now, but one or two hours after now","belki daha sonra","","No, thanks. *Maybe later*.","“Do you want some pasta?” “No, not now. ____.”","I'm full now, but I like your cupcakes. ____!",["good morning","I'm sorry","good night"],"answer","",[]],
+["a cup of tea","🍵","noun","a hot drink in a cup","bir fincan çay","","Would you like *a cup of tea*?","I want ____, please. I want it hot, with sugar.","I'm thirsty, but I don't want a cold drink. I want ____.",["a glass of water","fish and chips","a cupcake"],"drink","",[]],
+["a glass of water","🥛","noun","a drink in a glass, not hot and not sweet","bir bardak su","","Can I have *a glass of water*, please?","I'm very thirsty. Can I drink ____, please?","I don't want tea or lemonade. I want ____.",["a cup of tea","fish and chips","a cupcake"],"cold","",[]],
+["feel hungry","😋","verb","to want some food","acıkmak, aç hissetmek","","I *feel hungry*. Is there any soup?","I want a big sandwich. I ____!","It's twelve o'clock. I ____. Let's have lunch!",["look like","go to bed","wake up"],"feel","feel full",["look up","go out","sit down"]]
+]
+],
+// ==== END OF GRADE 4
 // ==== GRADE 5 THEMES
 // ---- Grade 5, Theme 1: School Life
 G5T1:[
@@ -9524,6 +9956,9 @@ const tell=(d,t,n,ok,given)=>window.onAnswer&&window.onAnswer(d.w+":"+t,{mean:"M
 // voice: one sound pack per unit
 const V=UNIT_ID.toLowerCase();THEME="Theme "+V;
 packs[V]=fetch("voice-words-"+V+".dat").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(readPack).catch(()=>null);
+// things without a good emoji: the picture field holds a sign from U+E000, and its drawing stands in PICS (block "icons")
+const draw=root=>{if(!UNIT_ID.startsWith("G4"))return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),l=[];while(w.nextNode())if(/[\uE000-\uE0FF]/.test(w.currentNode.data))l.push(w.currentNode);
+  l.forEach(t=>t.replaceWith(...t.data.split(/([\uE000-\uE0FF])/).filter(Boolean).map(x=>/[\uE000-\uE0FF]/.test(x)?picture(x):x)))};
 const bare=t=>t.replace(/\*/g,"");
 // at the start of a sentence the word gets a capital letter
 const inGap=(d,n)=>/(^|[.!?“”:] ?“?)____/.test(d.g[n])&&!/[,:] ?____/.test(d.g[n])?d.w[0].toUpperCase()+d.w.slice(1):d.w;
@@ -9539,7 +9974,7 @@ const turkBtn=again=>btn(turk?"Türkçe gizle":"Türkçe göster","wc-tr",()=>{t
 let scr="",live=false;
 function screen(name,...kids){
   hush();setTimeout(()=>{window.tapLock=Date.now()+300});
-  const again=scr===name;scr=name;A.className="wc wc-"+name;A.replaceChildren(...kids);pic(A);fit();scrollTo(0,0);
+  const again=scr===name;scr=name;A.className="wc wc-"+name;A.replaceChildren(...kids);pic(A);draw(A);fit();scrollTo(0,0);
   FX.in(A.querySelector(".card"),again?{x:0,y:0,ms:200}:{y:20,ms:320});
 }
 // everything gets a little smaller until the question fits on the screen
@@ -9556,12 +9991,12 @@ function start(){
   live=false;
   const n=due().length,mine=known().length,next=SETN.findIndex((_,i)=>setOf(i).some(d=>!box(d)));
   const big=n?btn(`🔁 Review ${n} ${n===1?"word":"words"} today`,"go",()=>review(due().slice(0,20),true)):next>=0?btn(`▶ Learn ${SETN[next]}`,"go",()=>learn(setOf(next),SETN[next])):btn("📝 Word Test","go",test);
-  const sets=div("wc-sets",...SETN.map((t,i)=>{
+  const sets=div("wc-sets"+(SETN.length===5?" five":""),...SETN.map((t,i)=>{
     const ws=setOf(i),k=ws.filter(box).length,b=btn("",k===ws.length?"full":"",()=>k===ws.length?review(ws,false):learn(ws,t));
     b.append(el("b",t),el("span",k===ws.length?ws.map(d=>PLANT[box(d)]).sort().slice(0,1)+" done":`${k} / ${ws.length}`));return b}));
   const bar=div("wc-bar",el("i"));bar.firstChild.style.width=mine/LIST.length*100+"%";
   const nextDay=mine&&!n?Math.min(...known().map(d=>P[d.w][1]))-today():0;
-  const tip=n?"Old words first, then new words!":nextDay?`Next review: ${nextDay===1?"tomorrow":"in "+nextDay+" days"}. Come back then!`:"Learn 8 words now. Review them tomorrow.";
+  const tip=n?"Old words first, then new words!":nextDay?`Next review: ${nextDay===1?"tomorrow":"in "+nextDay+" days"}. Come back then!`:`Learn ${setOf(Math.max(0,next)).length} words now. Review them tomorrow.`;
   screen("start",div("card",el("h1","🔤 WordCraft"),el("p",THEME_NAME+" · "+PLAYER),bar,el("p",`${mine} of ${LIST.length} words learned · ${PLANT[TOP]} ${LIST.filter(d=>box(d)===TOP).length}`,"wc-count"),big,el("p",tip,"wc-tip"),sets,
     div("wc-row",btn("⚡ Match","",match),btn("↔ Similar & Opposite","",family3),btn("📝 Word Test","",test),btn("📖 Word List","",list))));
 }
@@ -9624,10 +10059,10 @@ function feedback(card,d,n,ok,chosen,next,again,t){
   card.querySelectorAll(".wc-bank,.wc-hint,.go,.wc-m").forEach(e=>e.remove());card.querySelectorAll(".wc-line button").forEach(b=>b.disabled=true);
   card.querySelectorAll(".wc-q").forEach(e=>e.remove());
   const o=chosen&&!ok&&chosen!==d.w&&byWord(chosen),mixed=!ok&&(t==="near"&&terms(d.opp).includes(chosen)?["OPPOSITE","SIMILAR"]:t==="opp"&&terms(d.also).includes(chosen)?["SIMILAR","OPPOSITE"]:null),why=div("wc-why "+(ok?"ok":"no"));
-  const draw=()=>{why.replaceChildren(el("b",ok?"✅ Great!":"❌ Not yet"+(again?" – this word comes again soon":"")),mixed?el("p",`Careful! “${chosen}” is the ${mixed[0]} word. The question asks for the ${mixed[1]} word.`,"wc-mixed"):"",gap(d,n,true),
+  const fillIn=()=>{why.replaceChildren(el("b",ok?"✅ Great!":"❌ Not yet"+(again?" – this word comes again soon":"")),mixed?el("p",`Careful! “${chosen}” is the ${mixed[0]} word. The question asks for the ${mixed[1]} word.`,"wc-mixed"):"",gap(d,n,true),
     el("p",`${d.e} ${d.w} = ${d.m}`+(turk?` (${d.tr})`:"")),family(d),...(o?[el("p",`${o.e} ${o.w} = ${o.m}`+(turk?` (${o.tr})`:""),"wc-o")]:[]));
-    foot.replaceChildren(ear(fill(d,n)),turkBtn(()=>{draw();fit()}),btn("Next ▶","go",next));pic(card)};
-  const foot=div("wc-foot");card.append(why,foot);draw();fit();
+    foot.replaceChildren(ear(fill(d,n)),turkBtn(()=>{fillIn();fit()}),btn("Next ▶","go",next));pic(card);draw(card)};
+  const foot=div("wc-foot");card.append(why,foot);fillIn();fit();
   ok?tone([523,659,784,1047],"triangle",.18):tone([220,160],"sawtooth",.28);
   if(!muted)speak(fill(d,n),650);
 }
@@ -9721,7 +10156,7 @@ function test(){
       draw()};
     ask();
   };
-  screen("intro",div("card",el("h1","📝 Word Test"),el("p",THEME_NAME),el("p",`${TESTN} questions · no help · answers at the end`),el("p","You will see every word of the "+(/^(G5)?T/.test(UNIT_ID)?"theme":"unit")+" in 3 tests."),
+  screen("intro",div("card",el("h1","📝 Word Test"),el("p",THEME_NAME),el("p",`${TESTN} questions · no help · answers at the end`),el("p","You will see every word of the "+(/^(G5)?T/.test(UNIT_ID)?"theme":"unit")+` in ${Math.ceil(LIST.length/TESTN)} tests.`),
     div("wc-foot mid",btn("▶ Start","go",go))));
 }
 
@@ -9775,7 +10210,7 @@ main.wc{max-width:76rem;min-height:100dvh;margin:auto;padding:.9rem 1.2rem 4.6re
 .wc-top{display:flex;align-items:center;gap:1rem;font-size:1.6rem}.wc-top>b{white-space:nowrap;background:#fffdf5;border:3px solid var(--ink);border-radius:12px;padding:0 .8rem}
 .wc .wc-count{font-weight:800}.wc .wc-tip{font-size:1.4rem}
 .wc-sets{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem .9rem;width:100%;padding-bottom:7px}
-.wc-sets button{display:flex;flex-direction:column;align-items:center;font-size:1.4rem;line-height:1.25;padding:.4rem .3rem}.wc-sets span{font-size:1.25rem;font-weight:600}.wc-sets .full{background:#d9f5c2}.wc-sets button:last-child{grid-column:span 2}
+.wc-sets button{display:flex;flex-direction:column;align-items:center;font-size:1.4rem;line-height:1.25;padding:.4rem .3rem}.wc-sets span{font-size:1.25rem;font-weight:600}.wc-sets .full{background:#d9f5c2}.wc-sets button:last-child{grid-column:span 2}.wc-sets.five{grid-template-columns:repeat(5,1fr)}.wc-sets.five button:last-child{grid-column:auto}
 .wc-row,.wc-foot{display:flex;flex-wrap:wrap;gap:1.1rem;justify-content:center;width:100%;padding-bottom:7px}.wc-foot{justify-content:space-between;align-items:center}.wc-foot.mid{justify-content:center}
 .wc-word{display:flex;align-items:center;justify-content:center;gap:1.2rem;font-size:3rem;font-weight:800;line-height:1.15}.wc-word.big{font-size:3.8rem}.wc-word>span{font-size:1.3em}
 .wc button .pic{width:1.2em;height:1.2em;vertical-align:-.27em}.wc .wc-row{gap:1.1rem .8rem}.wc .wc-row button{padding:.4rem .95rem}
@@ -9807,7 +10242,7 @@ main.wc{max-width:76rem;min-height:100dvh;margin:auto;padding:.9rem 1.2rem 4.6re
 .wc-item{display:flex;align-items:center;gap:.9rem;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:.6rem .9rem}.wc-item>span{font-size:1.7rem}.wc-item>div{flex:1;min-width:0}
 .wc-item b{font-size:1.7rem}.wc-item i{font-size:1.4rem;font-weight:600;color:#7c3aed}.wc .wc-item p{font-size:1.35rem;background:none;border:0;padding:0}
 @media(max-width:899px){html{font-size:clamp(9.6px,min(2.75vw,1.4vh),16px)}main.wc{padding-bottom:max(4.6rem,56px)}}
-@media(max-width:599px){.wc-list{grid-template-columns:1fr}.wc-sets{grid-template-columns:repeat(3,1fr)}.wc-sets button:last-child{grid-column:span 3}.wc-sets button{font-size:1.5rem}.wc-opts.long{grid-template-columns:1fr}.wc-word{gap:.8rem}.wc-word.big{font-size:3.2rem}.wc .wc-q{font-size:2.1rem}}
+@media(max-width:599px){.wc-list{grid-template-columns:1fr}.wc-sets{grid-template-columns:repeat(3,1fr)}.wc-sets button:last-child{grid-column:span 3}.wc-sets.five{grid-template-columns:repeat(3,1fr)}.wc-sets.five button:last-child{grid-column:span 2}.wc-sets button{font-size:1.5rem}.wc-opts.long{grid-template-columns:1fr}.wc-word{gap:.8rem}.wc-word.big{font-size:3.2rem}.wc .wc-q{font-size:2.1rem}}
 `));
 start();
 // the round sound button of the page changes its sign by itself
@@ -15537,12 +15972,12 @@ function newWords(){
   W={a,am:mix(a),b:b.map(x=>({x,s:x.g[Math.random()*2|0]||x.g[0],o:mix([x.w,...mix(x.d).slice(0,2)])})),c};
 }
 function wordPages(){
-  const sets=words(S.units[0]),line=x=>`<p>${S.pics?`<span class="e">${x.e}</span> `:"▸ "}<b>${esc(x.w)}</b> – ${esc(x.tr)}: <i>${esc(x.x).replace(/\*([^*]+)\*/g,"<b>$1</b>")}</i></p>`;
+  const sets=words(S.units[0]),line=x=>`<p>${S.pics?`<span class="e">${/[\uE000-\uE0FF]/.test(x.e)?"▸":x.e}</span> `:"▸ "}<b>${esc(x.w)}</b> – ${esc(x.tr)}: <i>${esc(x.x).replace(/\*([^*]+)\*/g,"<b>$1</b>")}</i></p>`;
   const sheet=(l,p,all,pt)=>{const pg=mk("div","page"),h=mk("h1","",title()+" · Word List"),wl=mk("div","wl");h.style.cssText="font-size:13pt;margin:0 0 3mm;text-align:center";
     wl.style.fontSize=pt+"pt";wl.innerHTML=l.map(s=>`<h3>${s.name}</h3>`+s.l.map(line).join("")).join("");pg.dataset.part="W";pg.append(h,wl,foot("",all>1?`Page ${p+1} / ${all}`:""));return pg};
   const fits=pg=>{$("lab").replaceChildren(pg);const w=pg.querySelector(".wl");return w.scrollWidth<=w.clientWidth+1};
   let out=null;
-  for(const n of[1,2,3]){for(const pt of n===1?[10,9.6,9.2,8.8,8.5]:[11,10.5,10,9.5]){const k=Math.ceil(sets.length/n),l=Array.from({length:n},(_,i)=>sheet(sets.slice(i*k,i*k+k),i,n,pt));if(l.every(fits)){out=l;break}}if(out)break}
+  for(const n of[1,2,3]){for(const pt of n===1?[...S.g==="4"?[15,14,13,12,11]:[],10,9.6,9.2,8.8,8.5]:[11,10.5,10,9.5]){const k=Math.ceil(sets.length/n),l=Array.from({length:n},(_,i)=>sheet(sets.slice(i*k,i*k+k),i,n,pt));if(l.every(fits)){out=l;break}}if(out)break}
   const ex=mk("div","page"),L=i=>String.fromCharCode(97+i),box=mk("div","ex");ex.dataset.part="W";
   const hint=w=>w.split(" ").map(x=>x[0]+" _".repeat(Math.max(1,x.length-1))).join("   ");
   box.innerHTML=`<section><h3>A. Match the words with their meanings.</h3><div class="mt">${W.a.map((x,i)=>`<span>${i+1}. ${esc(x.w)}</span><span>${L(i)}) ${esc(W.am[i].m)}</span>`).join("")}</div></section>
@@ -16454,7 +16889,7 @@ const CARD=[
  [/^Practice Test/,"Practice Test","Deneme testi","10 soru, 20 dakika.","3 yanlış 1 doğruyu götürür. Boş bıraktığın soru puan götürmez.","Geri dönüp cevabını değiştirebilirsin. Süre hiç durmaz.","*▶ Start the test*: testi başlat. *▶ Continue your test*: yarım kalan teste devam et."],
  [/^Finish the test\?/,"Finish the test?","Testi bitirmek istiyor musun?","*Blank answer*: boş bıraktığın soru.","*← Go back*: teste dön. *🏁 Finish*: bitir ve sonucu gör."],
  [/^(Time is up|Well done!|Good try!|Keep practising!)/,"Result","Test sonucun","*correct*: doğru. *wrong*: yanlış. *blank*: boş.","*net*: doğru sayından yanlışların üçte biri çıkınca kalan sayı.","Bir soru numarasına dokun: doğru cevabı ve nedenini gör.","*↻ New test*: yeni test."],
- [/^WordCraft/,"WordCraft","Kelime öğrenme","Önce büyük düğmeye bas. Sıradaki işin odur. *Learn*: yeni kelime öğren. *Review … today*: bugünkü tekrar.","Alttaki kutular kelime gruplarıdır. 0 / 8, sekiz kelimeden kaçını öğrendiğini gösterir.","*⚡ Match*: eşleştirme oyunu. *↔ Similar & Opposite*: yakın ve zıt anlamlılar.","*📝 Word Test*: 20 soruluk kelime testi. *📖 Word List*: bütün kelimeler.","Ertesi gün yine gel. Kelimeler tekrar edilince akılda kalır."],
+ [/^WordCraft/,"WordCraft","Kelime öğrenme","Önce büyük düğmeye bas. Sıradaki işin odur. *Learn*: yeni kelime öğren. *Review … today*: bugünkü tekrar.","Alttaki kutular kelime gruplarıdır. Kutudaki ilk sayı, öğrendiğin kelimelerin sayısıdır.","*⚡ Match*: eşleştirme oyunu. *↔ Similar & Opposite*: yakın ve zıt anlamlılar.","*📝 Word Test*: 20 soruluk kelime testi. *📖 Word List*: bütün kelimeler.","Ertesi gün yine gel. Kelimeler tekrar edilince akılda kalır."],
  [/^Word Test/,"Word Test","Kelime testi","20 soru. Yardım yok, cevaplar testin sonunda.","*▶ Start*: başla. *← Back*: geri dön."],
  [/new words!$/,"New words","Bu kelimeleri öğrendin","Turuncu kelimeler bugün seni zorladı. Yine karşına çıkacaklar.","Yarın tekrar için gel.",CARRY],
  [/^Score:/,"Score","Kelime testi sonucun","Yanlış yaptığın kelimeler listede. *Türkçe göster*: Türkçelerini aç.","*🔁 Practise these words*: bu kelimeleri çalış.",CARRY],
@@ -16627,7 +17062,23 @@ return{
 "⚖":l("M24 7v33M9 13h30",'style="stroke-width:4"')+c(24,8,4,Y)+p("M14 40h20v4H14z",O)+l("M10 13L4.500 27M10 13l5.500 14M38 13l-5.500 14M38 13l5.500 14",'style="stroke-width:2.200"')+p("M3 26h14q-1 8-7 8t-7-8z",G)+p("M31 26h14q-1 8-7 8t-7-8z",R),
 "🔊":p("M5 18h8l12-10v32L13 30H5z",D)+l("M31 17q5 7 0 14M36.500 11q9 13 0 26"),
 "🔇":p("M5 18h8l12-10v32L13 30H5z","#c3cde6")+l("M32 19l10 10M42 19L32 29",`style="stroke:${R};stroke-width:4"`),
-"6️⃣":tile(D,"#1f55c9")+text(6,31,29),"5️⃣":tile(G,"#1f8038")+text(5,31,29),"8️⃣":tile(R,"#b3263c")+text(8,31,29)
+// WordCraft Grade 4: things that have no good emoji (the picture field of these words holds the sign on the left)
+"\uE001":`<g transform="rotate(-28 24 24)">`+r(4,15,40,18,4,W)+p("M19 15h21q4 0 4 4v10q0 4-4 4H19z",D)+n("M22 18h17q2 0 2 2v2H22z","#fff",'opacity=".4"')+`</g>`+l("M6 43h17",'style="stroke-width:2.6"'),
+"\uE002":p("M10 30l9-22h10l9 22z",R)+r(6,29,36,13,3,R)+p("M14 21l20-5 2 6-21 5z","#c3cde6")+c(25,21,2.200,K,'class="n"')+p("M20 29h8l-2.500 9h-3z",W)+n("M22.500 35h3l-1.500 4z",K),
+"\uE003":l("M15 15L11 4M24 14V3M33 15l5-10",`style="stroke:${K};stroke-width:8"`)+l("M15 15L11 4",`style="stroke:${G};stroke-width:3.500"`)+l("M24 14V3",`style="stroke:${R};stroke-width:3.500"`)+l("M33 15l5-10",`style="stroke:${Y};stroke-width:3.500"`)+r(3,14,42,26,8,P)+l("M5 23h38",'style="stroke-dasharray:3 4"')+r(30,21,5,9,2,Y),
+"\uE004":r(7,4,34,38,3,"#c9703a")+r(12,9,24,28,1,B)+n("M13 37V26q10-7 22 2v9z",G)+c(30,15,3,Y,'class="n"')+l("M24 9v28M12 23h24",'style="stroke:#16255c;stroke-width:3.500"')+r(4,40,40,5,2,O),
+"\uE005":p("M12 14h24q5 3 5 9v17q0 5-5 5H12q-5 0-5-5V23q0-6 5-9z","#e6f5ff")+p("M7.500 26q8-3 16.500 0t16.500 0v14q0 4.500-4.500 4.500H12q-4.500 0-4.500-4.500z",O)+r(10,4,28,10,3,R)+l("M13 20v9",'style="stroke:#fff;stroke-width:3.500"'),
+"\uE006":p("M5 37q-2-12 8-17 5-11 17-7 13 3 14 16 1 8-4 10-17 4-32 1-2-.5-3-3z","#a9b3c9")+n("M13 24q5-9 14-7-3 5-14 7z","#dfe5f2")+l("M27 28l5 3M17 32l4-1M35 23l-2-3",'style="stroke-width:2.400"'),
+"\uE007":p("M3 30q10-16 21-15t21 15v11q-21 5-42 0z","#8a5a3c")+n("M9 28q8-10 15-10-2 6-15 10z","#b57c56")+dot(15,33,2)+dot(25,27,2)+dot(33,35,2)+dot(24,37,1.600)+dot(35,27,1.600),
+"\uE008":n("M4 38q3-5 10-4 10-3 19 0 9-1 11 4-2 6-20 6T4 38z",B)+p("M14 12l12-5 10 6v16q2 6-2 8H15q-4-3-2-8z","#d9f1ff")+l("M14 12l11 5 11-4M25 17v12",'style="stroke-width:2.400"')+p("M39 20q4 6 0 8-4-2 0-8z",D,'style="stroke-width:2"')+p("M7 22q4 6 0 8-4-2 0-8z",D,'style="stroke-width:2"'),
+"\uE009":l("M9 18C3 44 45 44 39 18",`style="stroke:${K};stroke-width:8.500"`)+l("M9 18C3 44 45 44 39 18",`style="stroke:${Y};stroke-width:3.500;stroke-dasharray:5 4.500"`)+`<g transform="rotate(12 10 12)">`+r(6,3,8,17,3.500,R)+`</g><g transform="rotate(-12 38 12)">`+r(34,3,8,17,3.500,R)+`</g>`,
+"\uE00A":`<g transform="rotate(-35 24 24)">`+r(1,23,46,8,4,D)+r(3,12,17,11,2,W)+l("M7.500 12v10M11.500 12v10M15.500 12v10",'style="stroke-width:2"')+p("M2 12q4-6 9-3t10-2q1 5-2 5z",B,'style="stroke-width:2.200"')+`</g>`,
+"\uE00B":l("M10 12v32M18 12v32M10 22h8M10 30h8M10 38h8",'style="stroke-width:3.200"')+p("M18 12q5 0 8 9 4 15 18 15v7q-20 1-25-18z",R)+p("M6 12l8-9 8 9z",Y)+l("M4 44.500h40",`style="stroke:${G};stroke-width:3.500"`),
+"\uE00C":p("M14 9h20l9 30q-19 7-38 0z",R)+r(13,5,22,7,2.500,Y)+l("M19 14l-4 26M29 14l4 26M24 14v28",'style="stroke-width:2.400"'),
+"\uE00D":p("M12 7h24l4 37H28L24 20l-4 24H8z","#a8714a")+r(11.500,4,25,7,2,"#8a5a3c")+r(21,4,6,7,1,Y,'style="stroke-width:2.200"')+l("M24 11v9M15 15l-2 6M33 15l2 6",'style="stroke-width:2.200"'),
+"\uE00E":p("M24 22q5-8 12-4 4 3 9-2 0 14-11 15-7 0-10-5-3 5-10 5Q3 30 3 16q5 5 9 2 7-4 12 4z","#5b3a29")+l("M19 11q0 5 5 5t5-5",'style="stroke-width:2.6"'),
+"\uE00F":l("M30 20Q28 8 38 4",'style="stroke-width:3"')+p("M38 4q-10-3-15 5 10 4 15-5z",G)+`<ellipse cx="16" cy="29" rx="11" ry="13.500" fill="#7fae3c" transform="rotate(20 16 29)"/><ellipse cx="33" cy="32" rx="10.500" ry="13" fill="#4a3566" transform="rotate(-12 33 32)"/>`+c(20,20,3,R)+c(31,22.500,3,R)+l("M10 30q0-5 3-7",'style="stroke:#fff"'),
+"4️⃣":tile(O,"#c96a00")+text(4,31,29),"6️⃣":tile(D,"#1f55c9")+text(6,31,29),"5️⃣":tile(G,"#1f8038")+text(5,31,29),"8️⃣":tile(R,"#b3263c")+text(8,31,29)
 }})();
 const PIC_RE=new RegExp("("+Object.keys(PICS).sort((a,b)=>b.length-a.length).join("|")+")\uFE0F?","u");
 function picture(name){
@@ -16705,6 +17156,23 @@ POOLS.grammar5=POOLS.home5.map(p=>({...p,soon:!GRAMMAR[p.id]}));POOLS.grammar=[]
 const GRADES=[["5","5️⃣ Grade 5"],["6","6️⃣ Grade 6"],["8","8️⃣ Grade 8"]];
 const poolKey=(mode,g)=>mode==="words"?"words"+g:g==="6"?mode:mode+g;   // Grade 6 of Home Practice and Practice Test: "home" and "test"
 const openGrades=mode=>GRADES.filter(([g])=>(POOLS[poolKey(mode,g)]||[]).length);
+// Grade 4 has only WordCraft (MEB book of 2025-2026, 10 units). The empty lists say that the other parts are not there.
+GRADES.unshift(["4","4️⃣ Grade 4"]);POOLS.home4=[];POOLS.test4=[];POOLS.grammar4=[];
+POOLS.words4=["Classroom Rules","Nationality","Cartoon Characters","Free Time","My Day","Fun with Science","Jobs","My Clothes","My Friends","Food and Drinks"].map((n,i)=>({id:"G4U"+(i+1),name:`Unit ${i+1} – ${n}`,sheet:`Grade 4 – Unit ${i+1} – ${n}`}));
+const unitsOf=g=>POOLS[poolKey("home",g)].length?POOLS[poolKey("home",g)]:POOLS["words"+g];   // the themes or units of a grade
+// the path of a grade that has only WordCraft: learn the words of a unit, then the Word Test (70 of 100 finishes the unit)
+function wordPath(data,g){
+  const list_=unitsOf(g),{list}=works(data),at=list_.findIndex(p=>p.id===user.now),last=[...list].reverse().map(x=>unitOf(x.unit)).find(x=>x&&x.g===g),from=at>=0?at:last?list_.indexOf(last.p):0;
+  const order=at>=0?[list_[at],...list_.slice(0,at)]:[...list_.slice(from),...list_.slice(0,from)];
+  const units=order.map(p=>{
+    const mine=list.filter(w=>w.unit===p.sheet&&w.done&&w.mode==="words"),open=keys=>up=>{deskHide();play("words",p,keys,up)};
+    const sets=setsOf(p.id).map(x=>x[0]),todo=sets.filter(n=>!mine.some(w=>w.part===n)),tests=mine.filter(w=>w.part==="Test"),best=Math.max(0,...tests.map(w=>w.result)),passed=best>=70;
+    const steps=[{en:"Learn the words",tr:"Kelimeleri öğren",ok:!todo.length||passed,n:`${sets.length-todo.length} / ${sets.length}`,act:open({learn:todo[0]}),words:open({test:true})},
+      {en:"Take the Word Test",tr:"Kelime testini çöz: en az 70 puan",ok:passed,n:tests.length?best+" / 100":"",act:open({test:true})}],i=passed?-1:steps.findIndex(x=>!x.ok);
+    return{u:{g,p},steps,passed,low:null,now:i,next:i<0?null:steps[i]}});
+  const open_=units.find(t=>!t.passed);
+  return{...(open_||units[0]),finished:units.filter(t=>t.passed).length,total:order.length,end:!open_,next:open_?open_.next:{en:"Review your words",tr:"Kelimelerini tekrar et",act:up=>{deskHide();play("words",order[0],null,up)}}};
+}
 let player="";
 const el=(tag,text,fn)=>{const e=document.createElement(tag);e.textContent=text||"";if(fn)e.onclick=fn;return e};
 const row=(...k)=>{const d=el("div");d.className="row";d.append(...k);return d};
@@ -16772,7 +17240,10 @@ const forBoard=(...k)=>user&&user.role==="student"?[]:k;   // these parts need t
 const tiles=()=>modes(el("button","🏠 Home Practice",()=>enter("home")),...forBoard(el("button","🏫 Class Game",()=>enter("class")),el("button","🎁 Mystery Boxes",()=>enter("box"))),el("button","🌍 Rule the World",()=>enter("world")),el("button","📝 Practice Test",()=>enter("test")),el("button","🔤 WordCraft",()=>enter("words")),...(!myGrade()||POOLS[poolKey("grammar",myGrade())].length?[el("button","🧩 Grammar",()=>enter("grammar"))]:[]),...(user&&user.role==="student"?[el("button","📊 My progress",()=>progress())]:[]),...forBoard(el("button","📖 Book",()=>enter("lesson"))));
 // A student who signed in sees the own path first; all the parts stand behind "All themes". Everybody else sees the parts at once.
 const onPath=()=>!!myGrade();
-const all=()=>show(el("h2","All themes"),tiles(),backTo(main));
+const all=()=>{
+  const t=tiles(),g=myGrade(),part={"Home Practice":"home","Rule the World":"home","Practice Test":"test"};   // a grade without these parts does not see their cards
+  [...t.children].forEach(b=>{const m=part[b.querySelector("b").textContent];if(m&&g&&!POOLS[poolKey(m,g)].length)b.remove()});
+  show(el("h2","All themes"),t,backTo(main))};
 function main(){asked++;flush();cur=null;forget("sc_cur");show($("logoT").content.cloneNode(true),...(onPath()?pathCard():[...(user||TRIAL?[]:[pathDoor()]),el("h2","Choose a mode"),tiles()]),
   mini(...(TRIAL?[el("span","Trial version · results are not saved")]:user?[el("span",user.name+(user.cls?" · "+user.cls:"")),el("button","Sign out",signOut)]:[]),el("button","About Enbika",()=>{location.href="tanitim/"+(TRIAL?"?deneme":"")}),TRIAL?el("button","Print tests and words",()=>play("print")):el("button","Teacher page",teacherPage)),COPY())}   // tanitim/ = the introduction page for students, parents and teachers
 // the copyright line under the main menu
@@ -16866,7 +17337,7 @@ function play(mode,pool,keys,up=QUIZ?quizStart:main){   // keys: Home Practice w
     test:()=>`const PLAYER=${JSON.stringify(player).replace(/</g,"\\u003c")},TEST_ID=${JSON.stringify(pool.id)},THEME_NAME=${JSON.stringify(pool.name)};`+$("f_sol").textContent+(pool.id[0]==="G"?$(pool.id.startsWith("G5")?"f_test5":"f_lgs").textContent:"")+$("f_test").textContent}[mode==="quiz"?"lesson":mode];
   const add=code=>"<script>"+code+"<\/script>";
   const teams=()=>add($("icons").textContent+"watchTeams();"),step=add($("f_back").textContent);
-  f.srcdoc=mode==="print"?printDoc():mode==="world"?worldDoc(myGrade()?[myGrade()]:GRADES.map(x=>x[0])):mode==="class"?decode("f_class")+teams()+step:decode("f_home")+add($("f_quiz").textContent)+(extra?add(extra()):"")
+  f.srcdoc=mode==="print"?printDoc():mode==="world"?worldDoc(myGrade()?[myGrade()]:openGrades("home").map(x=>x[0])):mode==="class"?decode("f_class")+teams()+step:decode("f_home")+add($("f_quiz").textContent)+(extra?add(extra()):"")
     +(mode==="home"&&pool.id[0]==="G"?add(`const UNIT_NAME=${JSON.stringify(pool.name)};`+(pool.id.startsWith("G5")?$("f_test5").textContent+$("f_g5").textContent:$("f_sol").textContent+$("f_lgs").textContent+$("f_home8").textContent)):"")+(mode==="home"?teams():"")+(mode==="box"||mode==="lesson"?"":add($("trhelp").textContent))+step;
 }
 // Small screens: on a long page the Menu button stands at the end of the page, like the sound button, so it never covers an answer.
@@ -17174,12 +17645,12 @@ function deskList(y=0){
 function classNow(){
   const{data}=desk;if(!data.path)return[];   // the Google script is from before My path
   const say=sayLine(""),list=[...new Set(data.students.map(s=>s[2]))].filter(c=>gradeOf(c)).sort((a,b)=>a.localeCompare(b,"tr",{numeric:true}));if(!list.length)return[];
-  const one=c=>{const box=pickBox(c,[["","Not chosen"],...POOLS[poolKey("home",gradeOf(c))].map(p=>[p.id,p.name])],data.path[c]||"",async unit=>{
+  const one=c=>{const box=pickBox(c,[["","Not chosen"],...unitsOf(gradeOf(c)).map(p=>[p.id,p.name])],data.path[c]||"",async unit=>{
     const p=desk,s=box.lastChild;s.disabled=true;say.classList.remove("no");say.textContent="Saving…";
     const r=await api({a:"path",code:p.code,cls:c,unit}).catch(()=>({}));if(!s.isConnected&&desk!==p)return;
     s.disabled=false;
     if(r.ok){p.data.path=r.path;say.textContent=unit?`Saved. ${c} works on ${s.selectedOptions[0].text} now.`:`Saved. ${c} has no theme. Every student goes on from the own last theme.`}
-    else{s.value=p.data.path[c]||"";say.textContent=DESK_ERROR[r.error]||"No connection. Try again.";say.classList.add("no")}});return box};
+    else{s.value=p.data.path[c]||"";say.textContent=(r.error==="data"&&gradeOf(c)==="4"?"The Google script does not know Grade 4 yet. Paste the new script (google-sheet/Code.gs).":DESK_ERROR[r.error])||"No connection. Try again.";say.classList.add("no")}});return box};
   return[el("h3","Where are your classes now?"),mini(...list.map(one)),say,note("My path of the students begins with this theme, and then goes back to the earlier themes that are not finished. It never goes further than your class. In “All themes” the later themes are locked. If no theme is chosen, all themes are open.")];
 }
 const top3=(title,...b)=>{const d=el("div");d.className="top3";d.append(el("h2",title),...b);b.forEach(x=>{if(x.textContent[0]==="←")x.className="bk"});return d};
@@ -17251,7 +17722,7 @@ function deskClasses(r,text=""){
   const by={};r.students.forEach(s=>(by[s[2]]=by[s[2]]||[]).push(s));
   const names=Object.keys(by).sort((a,b)=>a.localeCompare(b,"tr",{numeric:true}));names.forEach(c=>by[c].sort((a,b)=>a[1].localeCompare(b[1],"tr")));
   const grade=el("select"),section=el("input"),box=el("textarea"),see=el("p"),save=el("button","Save and make codes");see.className="see";
-  GRADES.forEach(([g])=>{const o=el("option",g);o.value=g;grade.append(o)});if(desk.grade)grade.value=desk.grade;
+  GRADES.forEach(([g])=>{const o=el("option",g);o.value=g;grade.append(o)});grade.value=desk.grade||"5";
   section.maxLength=8;section.size=4;section.placeholder="A";box.rows=8;box.placeholder="Ada Yılmaz\nDeniz Kaya\n…";box.setAttribute("aria-label","Names of the students, one name in a line");
   const look=()=>{const l=shortNames(box.value);see.textContent=l.length?`${l.length} student(s) will be saved like this: ${l.join(", ")}`:"";return l};
   box.oninput=look;
@@ -17422,6 +17893,7 @@ function pathTheme(data,u,list,by){
 }
 function pathState(data){
   const g=myGrade();if(!g||!data)return null;
+  if(!POOLS[poolKey("home",g)].length)return wordPath(data,g);
   const all_=POOLS[poolKey("home",g)],{list}=works(data),{by}=missed(data),at=all_.findIndex(p=>p.id===user.now);
   // with the theme of the class: that one first, then the earlier ones. Without it: from the theme of the last work to the end.
   const last=[...list].reverse().map(x=>unitOf(x.unit)).find(x=>x&&x.g===g),from=at>=0?at:last?all_.indexOf(last.p):0;
@@ -17468,8 +17940,8 @@ const pathDoor=()=>{const b=two(el("button","",()=>{
   })}),"▶ My path","Adım adım çalış");b.className="hero";return b};
 $("next").textContent="My path ▶";$("next").onclick=()=>main();
 // "Grade 5 – Theme 1 – School Life" -> the theme and its grade
-const unitOf=name=>{for(const[g]of GRADES){const p=POOLS[poolKey("home",g)].find(x=>(x.sheet||x.name)===name);if(p)return{g,p}}return null};
-const unitById=id=>{const g=/^G(\d)/.exec(id),n=g?g[1]:"6",p=POOLS[poolKey("home",n)].find(x=>x.id===id);return p?{g:n,p}:null};
+const unitOf=name=>{for(const[g]of GRADES){const p=unitsOf(g).find(x=>(x.sheet||x.name)===name);if(p)return{g,p}}return null};
+const unitById=id=>{const g=/^G(\d)/.exec(id),n=g?g[1]:"6",p=unitsOf(n).find(x=>x.id===id);return p?{g:n,p}:null};
 function mineShow(data,T,head){
   const{parts,list}=works(data),today=trDay(Date.now()),mins=l=>{const s=sum(l,"secs");return s?Math.max(1,Math.round(s/60)):0},short=u=>u.replace(/^Grade \d – /,""),per=x=>{x=show100(x);return mineTr?x.replace(/(\d+)%/,"%$1"):x};
   const where=x=>(MODE[x.mode]||x.mode)+" · "+short(x.unit),week=parts.filter(x=>trDay(x.t)>today-7),right=sum(week,"right"),n=right+sum(week,"wrong");
