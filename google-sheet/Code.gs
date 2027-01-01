@@ -2,8 +2,9 @@
 // Öğrenci adları, şifreler ve öğretmen kodu yalnız bu tabloda durur; bu dosyaya hiçbirini yazmayın.
 // - Öğrenci listesi: başlıklarında "First Name" ve "Access Code" olan sayfa (ZipGrade'in students.csv dosyası, olduğu gibi).
 // - Settings: öğretmen kodu. Log: oyunun gönderdiği kayıtlar. İkisini kurulum() açar.
+// - Class themes: her sınıfın okulda işlediği tema. Teacher page'den seçilir.
 // - Teachers ve Class lists: oyundaki Teacher page'den eklenen öğretmenler ve onların öğrencileri. Kodları betik verir, elle değiştirmeyin.
-const LOG = "Log", SETTINGS = "Settings", TEACHERS = "Teachers", LISTS = "Class lists", MIN = 8;   // MIN: öğretmen kodunun en az uzunluğu
+const LOG = "Log", SETTINGS = "Settings", TEACHERS = "Teachers", LISTS = "Class lists", PATH = "Class themes", MIN = 8;   // MIN: öğretmen kodunun en az uzunluğu
 const HEAD = ["Date", "Class", "Student", "ID", "Mode", "Unit", "Part", "Score", "Right", "Wrong", "Blank", "Seconds", "Work", "Chunk", "Answers"];
 
 // Bir kez elle çalıştırılır; öğrenci listesi değişince denetim için yeniden çalıştırılabilir.
@@ -214,10 +215,10 @@ function doPost(e) {
   const r = JSON.parse(e.postData.contents);
   if (!r.a) return ContentService.createTextOutput("ok");   // a page from before the student codes: nothing is saved
   if (r.a === "place") return json_(place_(r));
-  if (r.a === "report" || r.a === "answers" || r.a === "classes" || r.a === "teachers") {
+  if (r.a === "report" || r.a === "answers" || r.a === "classes" || r.a === "teachers" || r.a === "path") {
     const t = teacher_(r.code);
     if (!t) { Utilities.sleep(1000); return json_({ error: "code" }); }
-    return json_(r.a === "report" ? report_(t) : r.a === "answers" ? answers_(t, clean_(r.id)) : r.a === "classes" ? classes_(t, r) : staff_(t, r));
+    return json_(r.a === "report" ? report_(t) : r.a === "answers" ? answers_(t, clean_(r.id)) : r.a === "path" ? setPath_(t, r) : r.a === "classes" ? classes_(t, r) : staff_(t, r));
   }
   if (r.a === "login") {
     const t = teacher_(r.code);
@@ -227,14 +228,15 @@ function doPost(e) {
   if (r.a === "login") {
     if (!list.length) return json_({ error: "setup" });
     const s = find_(list, r.code);
-    if (s) return json_({ ok: true, role: "student", name: s.name, cls: s.cls });
+    if (s) return json_({ ok: true, role: "student", name: s.name, cls: s.cls, now: path_(s.tid)[s.cls] || "" });
     Utilities.sleep(1000);   // makes guessing slow
     return json_({ error: "code" });
   }
-  if (r.a === "log" || r.a === "top") {
+  if (r.a === "log" || r.a === "top" || r.a === "mine") {
     if (!list.length) return json_({ error: "setup" });
     const s = find_(list, r.code);
     if (!s) return json_({ error: "code" });
+    if (r.a === "mine") { const all = rows_(14); return json_({ ok: true, name: s.name, cls: s.cls, now: path_(s.tid)[s.cls] || "", rows: work_([s], all), answers: given_(s.id, all) }); }   // a student sees only the own results
     return r.a === "log" ? save_(s, r) : json_(top_(list.filter(x => x.tid === s.tid), s, clean_(r.unit)));
   }
   return json_({ error: "action" });
@@ -274,6 +276,27 @@ function place_(r) {
   return { ok: true, data: d };
 }
 
+// The theme that every class has at school now ({"6A": "T4"}): the students' path in the game begins there. One row per class; the teacher chooses on the Teacher page.
+function path_(tid) {
+  const s = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(PATH), n = s ? s.getLastRow() - 1 : 0, out = {};
+  if (n > 0) s.getRange(2, 1, n, 3).getValues().forEach(r => { if (clean_(r[0]) === (tid || "-") && clean_(r[2])) out[clean_(r[1])] = clean_(r[2]); });
+  return out;
+}
+function setPath_(t, r) {
+  const cls = clean_(r.cls), unit = clean_(r.unit), tid = t.id || "-";
+  if (!/^((G5)?T[1-8]|G8U[1-9])?$/.test(unit) || !cls || !mine_(t).some(s => s.cls === cls)) return { error: "data" };
+  locked_(() => {
+    const book = SpreadsheetApp.getActiveSpreadsheet();
+    let s = book.getSheetByName(PATH);
+    if (!s) { s = book.insertSheet(PATH, book.getSheets().length); s.appendRow(["Teacher ID", "Class", "Theme"]); s.setFrozenRows(1); }
+    const last = s.getLastRow(), at = last > 1 ? s.getRange(2, 1, last - 1, 2).getValues().findIndex(x => clean_(x[0]) === tid && clean_(x[1]) === cls) : -1;
+    const row = at < 0 ? last + 1 : at + 2;
+    if (row > s.getMaxRows()) s.insertRowsAfter(s.getMaxRows(), 50);
+    s.getRange(row, 1, 1, 3).setNumberFormat("@").setValues([[tid, safe_(cls), unit]]);
+  });
+  return { ok: true, path: path_(t.id) };
+}
+
 function rows_(cols) {
   const s = log_(), n = s.getLastRow() - 1;
   return n > 0 ? s.getRange(2, 1, n, cols).getValues() : [];
@@ -283,33 +306,45 @@ function rows_(cols) {
 function top_(list, me, unit) {
   const best = {}, short = {};
   list.forEach(s => { const p = s.name.split(" "); short[s.id] = p.length > 1 ? p.slice(0, -1).join(" ") + " " + p[p.length - 1][0] + "." : s.name; });
-  rows_(8).forEach(r => { if (r[4] === "home" && r[5] === unit && r[7] !== "" && short[r[3]]) best[r[3]] = Math.max(best[r[3]] || 0, Number(r[7])); });
+  rows_(8).forEach(r => { if (r[4] === "home" && !r[6] && r[5] === unit && r[7] !== "" && short[r[3]]) best[r[3]] = Math.max(best[r[3]] || 0, Number(r[7])); });
   return { ok: true, top: Object.keys(best).sort((a, b) => best[b] - best[a]).slice(0, 10).map(id => ({ name: short[id], score: best[id], me: id === me.id })) };
 }
 
 // Teacher page: the teacher's own students and their records, without the answers. classes: this teacher adds the students in the game.
 function report_(t) {
-  const list = mine_(t), ids = {}; list.forEach(s => { ids[s.id] = 1; });
-  return { ok: true, classes: !!t.id, staff: !t.id, name: t.name, students: list.map(s => [s.id, s.name, s.cls]), problems: t.id ? 0 : problems_(list).length,
-    rows: rows_(14).filter(r => ids[r[3]]).map(r => [new Date(r[0]).getTime(), r[3], r[4], r[5], r[6], r[7], r[8], r[9], r[10], r[11], r[12], r[13]]) };
+  const list = mine_(t);
+  return { ok: true, classes: !!t.id, staff: !t.id, name: t.name, students: list.map(s => [s.id, s.name, s.cls]), problems: t.id ? 0 : problems_(list).length, path: path_(t.id),
+    rows: work_(list) };
+}
+// the records of these students, without the answers
+function work_(list, all) {
+  const ids = {}; list.forEach(s => { ids[s.id] = 1; });
+  return (all || rows_(14)).filter(r => ids[r[3]]).map(r => [new Date(r[0]).getTime(), r[3], r[4], r[5], r[6], r[7], r[8], r[9], r[10], r[11], r[12], r[13]]);
 }
 
 function answers_(t, id) {
-  if (!mine_(t).some(s => s.id === id)) return { error: "student" };
+  return mine_(t).some(s => s.id === id) ? { ok: true, answers: given_(id) } : { error: "student" };
+}
+// every answer of one student
+function given_(id, all) {
   const s = log_(), out = [];
-  rows_(4).forEach((r, i) => { if (r[3] === id) out.push(i + 2); });
-  // rows that follow each other are read together
+  (all || rows_(4)).forEach((r, i) => { if (r[3] === id) out.push(i + 2); });
+  // Every reading takes time: near rows are read together, and there are never more than 10 readings (the smallest gaps are closed first)
   const blocks = [];
   out.forEach(n => { const b = blocks[blocks.length - 1]; if (b && n - b[1] <= 20) b[1] = n; else blocks.push([n, n]); });
+  while (blocks.length > 10) {
+    let k = 1; for (let i = 2; i < blocks.length; i++) if (blocks[i][0] - blocks[i - 1][1] < blocks[k][0] - blocks[k - 1][1]) k = i;
+    blocks[k - 1][1] = blocks[k][1]; blocks.splice(k, 1);
+  }
   const list = [];
   blocks.forEach(b => s.getRange(b[0], 1, b[1] - b[0] + 1, 15).getValues().forEach(r => {
     if (r[3] === id) { let a = []; try { a = JSON.parse(r[14]); } catch (e) {} list.push([new Date(r[0]).getTime(), r[4], r[5], r[13], a]); }
   }));
-  return { ok: true, answers: list };
+  return list;
 }
 
 // Opening the address shows no names and no results. The game only asks if student codes are ready: {"v":2,"login":true}
 function doGet(e) {
-  if (e.parameter.v) return json_({ v: 2, login: everybody_().some(s => s.code) });
+  if (e.parameter.v) return json_({ v: 4, login: everybody_().some(s => s.code) });
   return json_([]);   // the ranking of the old pages, without a code, is closed
 }
