@@ -6,6 +6,7 @@
 
 ## Türkçe açıklama ve veli sayfası
 Sorular İngilizcedir. Öğrenci isterse karttaki "Türkçe" düğmesi yönergeyi Türkçe açıklar (`index.html` içinde `trhelp` bölümü). Yeni bir yönerge eklenince oradaki `TITLES` listesine karşılığını yazın. Öğretmenin tahtada kullandığı bölümlerde bu düğme yoktur.
+Ana menüdeki kutuların İngilizce ve Türkçe açıklamaları `index.html` içindeki `WHAT` listesindedir. Menüye yeni bir bölüm eklenince oraya da bir satır yazın.
 `veli/` klasörü veliler için tamamen Türkçe bilgi sayfasıdır: https://enbika.com/veli/
 
 ## Öğrenci girişi ve kayıt
@@ -23,6 +24,9 @@ https://enbika.com/?deneme : başka okullardaki öğretmenler ve öğrencileri i
 
 ## Yazdırma (test ve kelime kâğıdı)
 Teacher page > "Print tests and words". Program `index.html` içinde `f_print` bölümündedir; soruları ve kelimeleri oyunun kendi listelerinden alır, yeni soru ya da kelime eklenince kâğıtlara kendiliğinden girer.
+
+## My path
+Koduyla giren öğrenci önce kendi yolunu görür: kelimeler, cümle kurma, yanlışlar, test. Testte 10 soruda 7 doğru o temayı bitirir; altında kalırsa önce yanlışlar ve zor kelimeler gelir. Bütün bölümler "All themes" altında durur. Her sınıfın teması Teacher page'de "Where are your classes now?" altından seçilir ve Google tablosunda "Class themes" sayfasında saklanır (yeni `google-sheet/Code.gs` gerekir).
 
 ## Telif
 © 2026 Ali Kaytan. Tüm hakları saklıdır.
