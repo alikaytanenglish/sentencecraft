@@ -15832,6 +15832,538 @@ setup();
 })();
 
 </script>
+<script id="trhelp">
+// ===== TURKISH HELP: a small button "Türkçe" on the card. It opens what the instruction means and what to do; the questions stay in English. =====
+// The same block runs in the main menu and, added by play() and worldDoc(), in Home Practice, Practice Test, WordCraft, Rule the World and the quiz link.
+// Not in Class Game, Mystery Boxes and Book: the teacher is there. A new instruction (a new "how" or the title of a choice question) needs a line in TITLES;
+// without one the button still opens and says what to do, only the translation of the title is missing.
+(()=>{
+const TITLES=`
+Check the calendar=Takvimi kontrol et
+Check the capitals=Başkentleri kontrol et
+Check the chart=Çizelgeyi kontrol et
+Check the groups=Grupları kontrol et
+Check the homework=Ödevi kontrol et
+Check the kitchen=Mutfağı kontrol et
+Check the list=Listeyi kontrol et
+Check the notebook=Defteri kontrol et
+Check the order=Sırayı kontrol et
+Check the pairs=Eşleşmeleri kontrol et
+Check the table=Tabloyu kontrol et
+Choose a present=Bir hediye seç
+Choose the bag=Çantayı seç
+Choose the best answer=En uygun cevabı seç
+Choose the best helper=En uygun yardımcıyı seç
+Choose the book=Kitabı seç
+Choose the clothes=Kıyafeti seç
+Choose the concert=Konseri seç
+Choose the correct memo=Doğru notu seç
+Choose the course=Kursu seç
+Choose the dish=Yemeği seç
+Choose the equipment=Malzemeyi seç
+Choose the event=Etkinliği seç
+Choose the holiday=Tatili seç
+Choose the menu=Menüyü seç
+Choose the message=Mesajı seç
+Choose the number=Numarayı seç
+Choose the present=Hediyeyi seç
+Choose the student=Öğrenciyi seç
+Choose the ticket=Bileti seç
+Choose the website=İnternet sitesini seç
+Compare the cities=Şehirleri karşılaştır
+Compare the hotels=Otelleri karşılaştır
+Compare the phones=Telefonları karşılaştır
+Compare the profiles=Profilleri karşılaştır
+Compare the recipes=Tarifleri karşılaştır
+Compare the sports=Sporları karşılaştır
+Compare the to-do lists=Yapılacaklar listelerini karşılaştır
+Complete the chat=Yazışmayı tamamla
+Complete the dialogue=Diyaloğu tamamla
+Complete the diary=Günlüğü tamamla
+Complete the message=Mesajı tamamla
+Complete the mind map=Zihin haritasını tamamla
+Complete the note=Notu tamamla
+Complete the phone call=Telefon konuşmasını tamamla
+Complete the recipe=Tarifi tamamla
+Complete the sentence=Cümleyi tamamla
+Complete the sentences=Cümleleri tamamla
+Complete the speech bubble=Konuşma balonunu tamamla
+Complete the table=Tabloyu tamamla
+Complete the text=Metni tamamla
+Find the adjective=Sıfatı bul
+Find the best match=En uygun eşleşmeyi bul
+Find the best roommate=En uygun oda arkadaşını bul
+Find the best time=En uygun zamanı bul
+Find the best way=En uygun yolu bul
+Find the chore=Ev işini bul
+Find the friend=Arkadaşı bul
+Find the lost thing=Kaybolan eşyayı bul
+Find the missing step=Eksik adımı bul
+Find the mistake=Yanlışı bul
+Find the odd one out=Farklı olanı bul
+Find the person=Kişiyi bul
+Find the problem=Sorunu bul
+Find the right person=Doğru kişiyi bul
+Find the right time=Doğru zamanı bul
+Find the scientist=Bilim insanını bul
+Find the solution=Çözümü bul
+Find the time=Saati bul
+Find the title=Başlığı bul
+Finish the last sentence=Son cümleyi tamamla
+Help the camper=Kampçıya yardım et
+Look at the classroom=Sınıfa bak
+Look at the mind map=Zihin haritasına bak
+Look at the pictures=Resimlere bak
+Look at the planets=Gezegenlere bak
+Look at the puzzle=Bulmacaya bak
+Look at the sign=Tabelaya bak
+Look at the signs=Tabelalara bak
+Look at the street=Sokağa bak
+Match the answer=Cevabı eşleştir
+Match the callers and the numbers=Arayanları ve numaraları eşleştir
+Match the chore and the place=Ev işini ve yerini eşleştir
+Match the clock and the sentence=Saati ve cümleyi eşleştir
+Match the family and the house=Aileyi ve evi eşleştir
+Match the friends and the reasons=Arkadaşları ve nedenleri eşleştir
+Match the headings=Başlıkları eşleştir
+Match the inventions=Buluşları eşleştir
+Match the message=Mesajı eşleştir
+Match the person and the app=Kişiyi ve uygulamayı eşleştir
+Match the person and the place=Kişiyi ve yeri eşleştir
+Match the problem and the solution=Sorunu ve çözümü eşleştir
+Match the questions and answers=Soruları ve cevapları eşleştir
+Match the reason=Nedeni eşleştir
+Match the steps=Adımları eşleştir
+Match the student and the activity=Öğrenciyi ve etkinliği eşleştir
+Match the student and the class=Öğrenciyi ve sınıfı eşleştir
+Match the student and the club=Öğrenciyi ve kulübü eşleştir
+Match the student and the country=Öğrenciyi ve ülkeyi eşleştir
+Match the student and the event=Öğrenciyi ve etkinliği eşleştir
+Match the student and the place=Öğrenciyi ve yeri eşleştir
+Match the tourist and the tour=Turisti ve turu eşleştir
+Put the dialogue in order=Diyaloğu sıraya koy
+Put the phone call in order=Telefon konuşmasını sıraya koy
+Put the recipe in order=Tarifi sıraya koy
+Put the sentences in order=Cümleleri sıraya koy
+Put the steps in order=Adımları sıraya koy
+Read about our planet=Gezegenimizle ilgili yazıyı oku
+Read about the family=Aileyle ilgili yazıyı oku
+Read and find=Oku ve bul
+Read and find the amount=Oku ve miktarı bul
+Read and find the animal=Oku ve hayvanı bul
+Read and find the bag=Oku ve çantayı bul
+Read and find the clothes=Oku ve kıyafeti bul
+Read and find the country=Oku ve ülkeyi bul
+Read and find the day=Oku ve günü bul
+Read and find the habitat=Oku ve yaşam alanını bul
+Read and find the job=Oku ve mesleği bul
+Read and find the material=Oku ve malzemeyi bul
+Read and find the person=Oku ve kişiyi bul
+Read and find the photo=Oku ve fotoğrafı bul
+Read and find the place=Oku ve yeri bul
+Read and find the room=Oku ve odayı bul
+Read and find the season=Oku ve mevsimi bul
+Read the advert=İlanı oku
+Read the agenda=Ajandayı oku
+Read the answers=Cevapları oku
+Read the blog=Blog yazısını oku
+Read the calendar=Takvimi oku
+Read the chart=Çizelgeyi oku
+Read the chat=Yazışmayı oku
+Read the city guide=Şehir rehberini oku
+Read the class survey=Sınıf anketini oku
+Read the clues=İpuçlarını oku
+Read the comments=Yorumları oku
+Read the dialogue=Diyaloğu oku
+Read the diary=Günlüğü oku
+Read the e-mail=E-postayı oku
+Read the email=E-postayı oku
+Read the excuses=Mazeretleri oku
+Read the family plan=Aile planını oku
+Read the family rules=Aile kurallarını oku
+Read the forecast=Hava tahminini oku
+Read the form=Formu oku
+Read the guessing game=Tahmin oyununu oku
+Read the house plan=Evin planını oku
+Read the instructions=Yönergeleri oku
+Read the interview=Röportajı oku
+Read the invitation=Davetiyeyi oku
+Read the job advert=İş ilanını oku
+Read the lab rules=Laboratuvar kurallarını oku
+Read the letter=Mektubu oku
+Read the list=Listeyi oku
+Read the memo=Telefon notunu oku
+Read the menu=Menüyü oku
+Read the message=Mesajı oku
+Read the messages=Mesajları oku
+Read the news=Haberi oku
+Read the note=Notu oku
+Read the notes=Notları oku
+Read the notes on the board=Tahtadaki notları oku
+Read the notice=Duyuruyu oku
+Read the numbers=Sayıları oku
+Read the opinions=Görüşleri oku
+Read the order=Siparişi oku
+Read the packing list=Yanına alınacaklar listesini oku
+Read the phone call=Telefon konuşmasını oku
+Read the phone calls=Telefon konuşmalarını oku
+Read the picture text=Resimli metni oku
+Read the plan=Planı oku
+Read the postcard=Kartpostalı oku
+Read the poster=Afişi oku
+Read the price list=Fiyat listesini oku
+Read the programme=Programı oku
+Read the recipe=Tarifi oku
+Read the results=Sonuçları oku
+Read the reviews=Değerlendirmeleri oku
+Read the rules=Kuralları oku
+Read the school plan=Okul planını oku
+Read the scores=Puanları oku
+Read the shopping list=Alışveriş listesini oku
+Read the signs=Tabelaları oku
+Read the situation=Durumu oku
+Read the situations=Durumları oku
+Read the speech bubble=Konuşma balonunu oku
+Read the speech bubbles=Konuşma balonlarını oku
+Read the survey=Anketi oku
+Read the table=Tabloyu oku
+Read the text=Metni oku
+Read the text and find the picture=Metni oku ve resmi bul
+Read the texts=Metinleri oku
+Read the ticket=Bileti oku
+Read the timeline=Zaman çizelgesini oku
+Read the timetable=Programı oku
+Read the tour list=Tur listesini oku
+Read the travel plan=Gezi planını oku
+Read the voice message=Sesli mesajın yazısını oku
+Read the weather=Hava durumunu oku
+Read the weather forecast=Hava tahminini oku
+Read the weekly plan=Haftalık planı oku
+Read the word list=Kelime listesini oku
+Read the zoo timetable=Hayvanat bahçesinin programını oku
+Start at the top and follow the right words=En üstten başla ve doğru kelimeleri izle
+Understand the saying=Sözün anlamını bul
+What does it mean?=Bu ne anlama geliyor?
+What is it?=Bu nedir?
+What is the activity?=Bu hangi etkinlik?
+What should you say?=Ne söylemelisin?
+What type of pollution is it?=Bu hangi tür kirlilik?
+Where is Ece?=Ece nerede?
+Which place is it?=Burası neresi?
+Which sport is it?=Bu hangi spor?
+Who are they?=Onlar kim?
+Who is it?=Bu kim?
+Who is speaking?=Kim konuşuyor?
+Accept or refuse?=Kabul mü ediyor, ret mi?
+At school and in class=Okulda ve sınıfta
+Choose the verb=Fiili seç
+Choose the word=Kelimeyi seç
+Compare=Karşılaştır
+Compare the places=Yerleri karşılaştır
+Complete the invitation=Daveti tamamla
+Complete the sentence with will=Cümleyi “will” kalıbıyla tamamla
+Do you like it?=Bunu seviyor musun?
+Do, does, am, is or are?=Do, does, am, is, are: hangisi?
+Give a reason=Bir neden söyle
+Good or bad opinion?=Olumlu görüş mü, olumsuz görüş mü?
+Good or bad?=İyi mi, kötü mü?
+Have you ever …?=Hiç … yaptın mı?
+Healthy or not?=Sağlıklı mı, değil mi?
+How do we communicate?=Nasıl iletişim kurarız?
+How much or how many?=How much mı, how many mi?
+How often?=Ne sıklıkla?
+Ingredients=Yemek malzemeleri
+Likes and dislikes=Sevilen ve sevilmeyen şeyler
+Make an excuse=Mazeret bildir
+Now or finished?=Şimdi mi oluyor, bitti mi?
+Odd one out=Farklı olanı bul
+Opinions=Görüşler
+Past simple=Geçmiş zaman
+Polite or rude?=Kibar mı, kaba mı?
+Question words=Soru kelimeleri
+Read and answer=Oku ve cevapla
+Safe or dangerous?=Güvenli mi, tehlikeli mi?
+Safety in the lab=Laboratuvarda güvenlik
+What are they like?=Nasıl insanlar?
+What do they like?=Neyi seviyorlar?
+What do you do with it?=Bununla ne yaparsın?
+What do you need?=Neye ihtiyacın var?
+What does it taste like?=Tadı nasıl?
+Where do you do it?=Bunu nerede yaparsın?
+Where should they go?=Nereye gitmeliler?
+Which chore is it?=Bu hangi ev işi?
+Which comes first?=Hangisi önce gelir?
+Which invention is it?=Bu hangi buluş?
+Which kitchen tool do you need?=Hangi mutfak aletine ihtiyacın var?
+Which scientist is it?=Bu hangi bilim insanı?
+Which word is it?=Bu hangi kelime?
+Which word is the opposite?=Zıt anlamlısı hangi kelime?
+Which word means the same?=Hangi kelime aynı anlama gelir?
+Who says it: the caller or the secretary?=Kim söylüyor: arayan mı, sekreter mi?
+Why do you use it?=Bunu ne için kullanırsın?
+but, because or so?=but, because, so: hangisi?
+have to or has to?=have to mu, has to mu?
+must, mustn't or don't have to?=must, mustn't, don't have to: hangisi?
+on, with, up, in or over?=on, with, up, in, over: hangisi?
+prefer=“prefer” kalıbı
+responsible for, in charge of=“responsible for” ve “in charge of” kalıpları
+should or shouldn't?=should mu, shouldn't mı?
+would rather or prefer?=would rather mı, prefer mı?
+Choose the correct word=Doğru kelimeyi seç
+Choose the correct words=Doğru kelimeleri seç
+Choose the question word=Soru kelimesini seç
+Choose the short answer=Kısa cevabı seç
+Complete the question tag=Cümle sonundaki “değil mi?” kısmını tamamla
+How often is it?=Ne sıklıkla oluyor?
+Is it a food or a drink?=Yiyecek mi, içecek mi?
+Now or usually?=Şimdi mi, genellikle mi?
+What are they doing?=Ne yapıyorlar?
+What do they need?=Neye ihtiyaçları var?
+What do you say?=Ne dersin?
+What is she going to do?=Ne yapacak?
+What is the rule?=Kural nedir?
+What must they do?=Ne yapmak zorundalar?
+What must you pack?=Yanına ne almalısın?
+What time is it?=Saat kaç?
+Where are they going?=Nereye gidiyorlar?
+Where are they?=Neredeler?
+Where can you see it?=Bunu nerede görebilirsin?
+Which animal is it?=Bu hangi hayvan?
+Which club is it?=Bu hangi kulüp?
+Which country is it?=Bu hangi ülke?
+Which day is it?=Bu hangi gün?
+Which number is it?=Bu hangi sayı?
+Which school subject is it?=Bu hangi ders?
+Which step is first?=Hangi adım önce gelir?
+Which type is it?=Bu hangi tür?
+Which word comes first in a recipe?=Tarifte hangi kelime önce gelir?
+-ing or to …?=-ing mi, to mu?
+Adjective forms=Sıfatların halleri
+Capital cities and flags=Başkentler ve bayraklar
+Check yourself=Kendini dene
+Choose the category=Hangi gruba giriyor?
+Choose the pronoun=Zamiri seç
+Choose: a or an=a mı, an mı?
+Choose: a, an or the=a, an, the: hangisi?
+Compare the numbers=Sayıları karşılaştır
+Compare three or more=Üç ya da daha fazla şeyi karşılaştır
+Compare two=İki şeyi karşılaştır
+Countries of the world=Dünya ülkeleri
+Country or nationality?=Ülke mi, milliyet mi?
+Did you…?=… yaptın mı?
+Extreme weather=Aşırı hava olayları
+Finish the sentence=Cümleyi tamamla
+Food words=Yiyecek kelimeleri
+Good or bad for nature?=Doğa için iyi mi, kötü mü?
+Have got or has got?=have got mı, has got mı?
+How do you travel?=Nasıl yolculuk edersin?
+Make the expression=Kalıbı tamamla
+Myself, himself…=myself, himself…: hangisi?
+Nature and recycling=Doğa ve geri dönüşüm
+Now or routine?=Şimdi mi oluyor, her zamanki iş mi?
+Numbers: 100 to 500=100'den 500'e sayılar
+Ordinal numbers=Sıra sayıları (birinci, ikinci…)
+Our future world=Gelecekteki dünyamız
+Our world and space=Dünyamız ve uzay
+Planets=Gezegenler
+Plans and predictions=Planlar ve tahminler
+Plans: am / is / are + -ing=Planlar: am / is / are + -ing
+Question tags=Cümle sonundaki “değil mi?” kısmı
+Question tags (future)=Cümle sonundaki “değil mi?” kısmı (gelecek zaman)
+Right word=Doğru kelimeyi seç
+Save our planet=Gezegenimizi koruyalım
+Short answers=Kısa cevaplar
+Social language=Günlük konuşma kalıpları
+Space=Uzay
+Timetables: takes off, starts, leaves=Tarifeler: takes off, starts, leaves
+Traffic and safety=Trafik ve güvenlik
+Types of pollution=Kirlilik türleri
+What is he or she like?=Nasıl biri?
+What will happen?=Ne olacak?
+Where do they work?=Nerede çalışıyorlar?
+Where is it?=Nerede?
+Which activity?=Hangi etkinlik?
+Which language?=Hangi dil?
+Which plan?=Hangi plan uygun?
+Which sentence is right?=Hangi cümle doğru?
+Which thing is it?=Bu hangi eşya?
+Which word means …?=Hangi kelime bu anlama gelir?
+Which word shows “now”?=Hangi kelime “şimdi” olduğunu gösterir?
+Who does it belong to?=Bu kime ait?
+Who or what is it?=Kim ya da ne?
+Whose is it?=Bu kimin?
+Will you…?=… yapacak mısın?
+am / is / are going to=am / is / are going to kalıbı
+didn't + verb=didn't + fiil
+have to, has to, don't have to=have to, has to, don't have to: hangisi?
+must or mustn't?=must mı, mustn't mı?
+was or were?=was mı, were mü?
+wasn't or weren't?=wasn't mı, weren't mü?
+when or while?=when mi, while mı?
+will + verb=will + fiil
+will or going to?=will mi, going to mu?
+won't=“won't” kalıbı
+Choose the answer=Cevabı seç
+Find the word=Kelimeyi bul
+Look at the table=Tabloya bak
+Read the text and complete it=Metni oku ve tamamla
+Put the words in the correct order=Kelimeleri doğru sıraya koy
+Choose the meaning=Anlamını seç
+Choose the SIMILAR word=Yakın anlamlı kelimeyi seç
+Choose the OPPOSITE word=Zıt anlamlı kelimeyi seç
+Put the words together=Kelimeleri birleştir
+Build the word=Harflerden kelimeyi kur
+Write the missing word=Eksik kelimeyi yaz
+Match the words and the meanings=Kelimeleri anlamlarıyla eşleştir
+New word=Yeni kelime
+Complete with the right word=Doğru kelimeyle tamamla
+Fill in the blank=Boşluğu doldur
+Make a question=Soru cümlesi kur
+Put in order=Kelimeleri sıraya koy
+Tap the mistake=Yanlış kelimeye dokun
+True or False?=Doğru mu, yanlış mı?
+`;
+const key=t=>t.replace(/^[^A-Za-z]+/,"").replace(/[^A-Za-z?….)”"’']+$/,"").replace(/\s+/g," ").trim().toLowerCase();
+const TR={};TITLES.trim().split("\n").forEach(l=>{const i=l.indexOf("=");TR[key(l.slice(0,i))]=l.slice(i+1)});
+const menu=document.getElementById("menu"),main=document.getElementById("app");
+const own=e=>{const c=e.cloneNode(true);c.querySelectorAll(".tr-b").forEach(b=>b.remove());return c.textContent.replace(/\s+/g," ").trim()};
+const NEXT="*Next ▶*: sonraki soruya geç.",CHECK="*✓ Check*: cevabını kontrol et.",LISTEN="*🔊 Listen*: cümleyi dinle.",CARRY="*🏠 WordCraft*: kelime bölümünün başına dön.";
+
+// ---- the instruction of a question
+function task(how,card){
+  const steal=/Steal!/.test(own(how)),en=own(how).replace(/^.*Steal!\s*/,"").replace(/^(\d+\.\s*)?[^A-Za-z“-]*/,""),k=key(en),tr=TR[k],mode=main?main.className:"";
+  const has=s=>card.querySelector(s),line=(...l)=>({en,tr,l:l.filter(Boolean)});
+  if(!main){   // Rule the World
+    const what=has(".bank")?"Kelimelere sırayla dokun ve cümleyi kur.":has(".words")?"Cümlede bir kelime yanlış. O kelimeye dokun.":"Doğru cevaba dokun.";
+    return line(steal&&"*Steal*: önceki takım bilemedi. Doğru cevap verirsen ülke senin olur.",what,CHECK,"*I don't know* / *We don't know*: bilmiyorum, geç.");
+  }
+  if(/ex-review/.test(mode))return line("Yeşil şık doğru cevaptır, kırmızı şık senin yanlış cevabındır.","Sarı yerler cevabı bulduran kelimelerdir.","Yanlış bir şıkka dokunursan neden yanlış olduğunu görürsün. *Türkçe göster* açıklamayı Türkçe yapar.","*📊 Result*: sonuç sayfasına dön.");
+  if(/ex-ask/.test(mode))return line("Önce yazıyı ya da resmi incele. Sonra soruyu oku ve bir şıkka dokun.","Fikrin değişirse başka bir şıkka dokun. *⬜ Leave blank*: soruyu boş bırak.","*Next ▶*: sonraki soru. *◀ Back*: önceki soru.","*🏁 Finish*: testi bitir. Süre durmaz.");
+  if(has(".wc-why"))return answer(has(".wc-why"));
+  if(k==="new word")return line("Kelimeyi, anlamını ve örnek cümleyi oku. 🔊 düğmesiyle dinle.","*≈ Similar*: yakın anlamlısı. *↔ Opposite*: zıt anlamlısı.","*Türkçe göster*: kelimenin Türkçesini aç.","*Next ▶*: sonraki kelimeye geç.");
+  if(k===key("Match the words and the meanings"))return line("Bir kelimeye, sonra onun anlamına dokun. Doğruysa ikisi de yeşil olur.","Hepsini en kısa sürede bitirmeye çalış.",CARRY);
+  if(k===key("Write the missing word"))return line("Cümledeki boşluğa gelecek kelimeyi yaz. Anlamı üstte, ilk harfi altta yazıyor.",CHECK);
+  if(has(".wc-bank"))return line(has(".join")?"Harflere sırayla dokun ve kelimeyi kur.":"Kelimelere sırayla dokun ve kalıbı kur. Fazladan kelime olabilir.","Yanlış koyduğuna dokunursan geri gider.",CHECK);
+  if(/SIMILAR/.test(en))return line("Üstteki kelimeyle yakın anlamlı olan kelimeye dokun. Dikkat: şıklarda zıt anlamlısı da olabilir.");
+  if(/OPPOSITE/.test(en))return line("Üstteki kelimenin zıt anlamlısına dokun. Dikkat: şıklarda yakın anlamlısı da olabilir.");
+  if(k==="choose the meaning")return line("Üstteki kelimenin İngilizce anlamına dokun.");
+  if(/\bls\b/.test(mode))return line(has(".qz-words")&&!has(".qz-words").hidden?"Kelimelere sırayla dokun ve cümleyi kur. Yanlış koyduğuna dokunursan geri gider.":has(".qz-src")&&own(has(".qz-src"))?"Önce yazıyı ya da tabloyu oku. Sonra soruya uyan şıkka dokun.":has(".qz-gap")?"Boşluğa uyan cevaba dokun.":"Doğru cevaba dokun.",CHECK,NEXT);
+  if(has(".bank"))return line("Kelimelere sırayla dokun ve cümleyi kur. Yanlış koyduğuna dokunursan geri gider.",/question/i.test(en)&&"Bu cümle bir soru olacak.","Bütün kelimeleri kullan, sonra *✓ Check* düğmesine bas.");
+  if(k===key("Tap the mistake"))return line("Cümlede bir kelime yanlış. O kelimeye dokun.");
+  if(has(".qz"))return line("Önce yazıyı ya da resmi incele. Sonra soruyu oku ve doğru şıkka dokun.","Bu soruda süre durur, acele etme.");
+  const read=has(".src"),q=has(".q,.wc-q"),gap=q&&(/_{3}/.test(q.textContent)||q.querySelector(".wc-gap"));
+  if(k===key("True or False?"))return line(read?"Önce yazıyı oku. Alttaki cümle yazıya göre doğru mu?":"Cümle doğru mu?","Doğruysa *True*, yanlışsa *False* düğmesine dokun.");
+  if(/odd one out/.test(k))return line("Kelimelerden biri ötekilerle aynı gruptan değil. O kelimeye dokun.");
+  return line(read&&"Önce üstteki yazıyı oku.",gap||read&&/_{3}/.test(read.textContent)?"Boşluğa uyan cevaba dokun.":"Soruya uyan cevaba dokun.");
+}
+// ---- after an answer
+function answer(box){
+  const good=/Great|Correct!/.test(own(box)),hint=own(box),right=/Correct form: (.+?)(?:−|Next|$)/.exec(hint);
+  return{en:good?"Great!":"Not yet",tr:good?"Harika, doğru!":"Henüz olmadı",l:[good?"":"Doğru cevap ekranda yazıyor. Oku ve dinle.",
+    /question word \/ helping verb first/.test(hint)?"İpucu: soruda önce soru kelimesi ya da yardımcı fiil gelir.":/who \+ verb/.test(hint)?"İpucu: önce kim, sonra fiil, sonra cümlenin geri kalanı gelir.":right?"İpucu: doğru biçimi “"+right[1].trim()+"”.":"",
+    /comes again/.test(hint)?"Bu kelime biraz sonra yine gelecek.":"",box.closest(".wc")?"🔊: cümleyi dinle. *Türkçe göster*: kelimenin Türkçesini aç.":LISTEN,NEXT].filter(Boolean)};
+}
+// ---- the other cards: start, rules, results
+const CARD=[
+ [/^Enbika Home/,"Home Practice","Ev alıştırması","3 dakika boyunca soru çöz ve rekorunu geçmeye çalış.","Doğru cevap 10 yıldız kazandırır, yanlış cevap 3 yıldız götürür.","*Choose your hero*: kahramanını seç.","*🏆 Best*: şimdiye kadarki en iyi puanın.","*▶ Start*: başla."],
+ [/ points$/,"Points","Tur bitti, bu senin puanın","*New record*: yeni rekor. *Best*: en iyi puanın.","*Study these*: bu cümleleri bir daha çalış.","*Top 10*: en yüksek puanlı 10 öğrenci.","*↻ Play again*: yeniden oyna."],
+ [/^Practice Test/,"Practice Test","Deneme testi","10 soru, 20 dakika.","3 yanlış 1 doğruyu götürür. Boş bıraktığın soru puan götürmez.","Geri dönüp cevabını değiştirebilirsin. Süre hiç durmaz.","*▶ Start the test*: testi başlat. *▶ Continue your test*: yarım kalan teste devam et."],
+ [/^Finish the test\?/,"Finish the test?","Testi bitirmek istiyor musun?","*Blank answer*: boş bıraktığın soru.","*← Go back*: teste dön. *🏁 Finish*: bitir ve sonucu gör."],
+ [/^(Time is up|Well done, you finished)/,"Result","Test sonucun","*correct*: doğru. *wrong*: yanlış. *blank*: boş.","*net*: doğru sayından yanlışların üçte biri çıkınca kalan sayı.","Bir soru numarasına dokun: doğru cevabı ve nedenini gör.","*↻ New test*: yeni test."],
+ [/^WordCraft/,"WordCraft","Kelime öğrenme","Önce büyük düğmeye bas. Sıradaki işin odur. *Learn*: yeni kelime öğren. *Review … today*: bugünkü tekrar.","Alttaki kutular kelime gruplarıdır. 0 / 8, sekiz kelimeden kaçını öğrendiğini gösterir.","*⚡ Match*: eşleştirme oyunu. *↔ Similar & Opposite*: yakın ve zıt anlamlılar.","*📝 Word Test*: 20 soruluk kelime testi. *📖 Word List*: bütün kelimeler.","Ertesi gün yine gel. Kelimeler tekrar edilince akılda kalır."],
+ [/^Word Test/,"Word Test","Kelime testi","20 soru. Yardım yok, cevaplar testin sonunda.","*▶ Start*: başla. *← Back*: geri dön."],
+ [/new words!$/,"New words","Bu kelimeleri öğrendin","Turuncu kelimeler bugün seni zorladı. Yine karşına çıkacaklar.","Yarın tekrar için gel.",CARRY],
+ [/^Score:/,"Score","Kelime testi sonucun","Yanlış yaptığın kelimeler listede. *Türkçe göster*: Türkçelerini aç.","*🔁 Practise these words*: bu kelimeleri çalış.",CARRY],
+ [/^Word List/,"Word List","Kelime listesi","Simge, kelimeyi kaç gün sonra tekrar edeceğini gösterir.","🔊: kelimeyi dinle. *Türkçe göster*: bütün Türkçeleri aç.","*Test words*: testlerde çıkan kelimeler. *Phrases*: birlikte kullanılan kelimeler."],
+ [/seconds$/,"Match","Eşleştirme bitti","*seconds*: kaç saniyede bitirdiğin. *New record*: yeni rekor.","*↻ Again*: yeniden oyna.",CARRY],
+ [/^[^A-Za-z]*\d+ \/ \d+$/,"Result","Sonucun","İlk sayı doğruların, ikinci sayı bütün sorular.","Listedekileri bir daha oku.","*Again* yazan düğme: bir daha dene."],
+ [/^This link does not work/,"This link does not work","Bu bağlantı çalışmıyor","Öğretmeninden bağlantıyı yeniden göndermesini iste."],
+ // Rule the World
+ [/^Rule the World/,"Rule the World","Dünyayı yönet: harita oyunu","Doğru cevap verdikçe haritada ülke kazanırsın. En çok puanı olan kazanır.","*Who plays?*: kim oynuyor? Tek başına bilgisayara karşı (*1 player*) ya da takımlarla.","*Game*: oyunun uzunluğu. *Short*: kısa, *Normal*: orta, *Long*: uzun.","*Computer*: rakibin seviyesi. *Easy*: kolay, *Medium*: orta, *Hard*: zor.","*Questions*: soruların konusu.","*❓ Rules*: kurallar. *▶ Start*: başla."],
+ [/^Rules$/,"Rules","Kurallar","👑 *Your home*: her takım bir ülkeyle başlar. Onu kimse alamaz.","👆 *Choose a land*: kendi ülkelerinin yanındaki bir ülkeye dokun. Denizdeki noktalı çizgiler de yoldur.","✅ *Free land*: boş ülke için bir soru gelir. Bilirsen ülke senin olur.","🦝 *Steal*: cevap yanlışsa aynı soruyu sıradaki takım cevaplar ve ülkeyi alabilir.","⚔️ *Duel*: başka takımın ülkesi için bir kelime, bir dil bilgisi sorusunu bilmelisin.","🛡 *Safe land*: yeni alınan ülke, o takımın sonraki sırasına kadar güvendedir. Düello kaybedilirse ülke bir tur güvende kalır.","🚀 *Fly*: herkesin 2 ya da daha fazla puan gerisindeysen istediğin ülkeyi seçebilirsin.","🏆 *Points*: her ülke 1 puandır. Bir kıtanın tamamını alırsan o kıtanın puanı ikiye katlanır."],
+ [/^Leave this game\?/,"Leave this game?","Bu oyundan çıkmak istiyor musun?","*← Keep playing*: oyuna devam et. *New game*: yeni oyun kur."],
+ [/(rules?|won) the world!$|draw!$/,"Result","Oyun bitti","*land*: ülke. Sağdaki sayı toplam puandır.","*See the map*: haritaya bak. *↻ New game*: yeni oyun."]
+];
+function about(card){
+  const how=card.querySelector(".how");if(how)return task(how,card);
+  const h=card.querySelector("h1");if(!h)return null;
+  const t=own(h).replace(/^[^A-Za-z\d]+/,"");
+  if(/^(Great!|Not yet)/.test(t))return answer(card);
+  const x=CARD.find(c=>c[0].test(t));return x?{en:x[1],tr:x[2],l:x.slice(3)}:null;
+}
+
+// ---- the main menu: what every button opens, how to write the code
+const MODES={"Home Practice":"3 dakikalık alıştırma. Cümle kur, doğru cevabı seç.","Practice Test":"10 soruluk, 20 dakikalık test.",WordCraft:"Kelime öğren ve tekrar et.","Rule the World":"Dünya haritasında yarışma oyunu.","Class Game":"Sınıfta öğretmenle oynanır.","Mystery Boxes":"Sınıfta öğretmenle oynanır.",Book:"Ders kitabı, öğretmen içindir."};
+const SAY=[[/code is not right/,"Bu kod doğru değil. Kâğıttaki koda bakıp yeniden yaz."],[/student list is not ready/,"Öğrenci listesi hazır değil. Öğretmenine söyle."],[/[Nn]o connection/,"İnternet bağlantısı yok. Bağlanıp yeniden dene."]];
+function screen(){
+  const h=menu.querySelector("h1,h2");if(!h)return null;
+  const t=own(h),code=menu.querySelector("input"),note=menu.querySelector(".note"),names=[...menu.querySelectorAll(".modes button")].map(b=>b.textContent.trim()),en=t.replace(/^[^A-Za-z]+/,"");
+  if(menu.querySelector("#logo")&&names.length)return{en,tr:"Bir bölüm seç",l:[...names.map(n=>{const k=Object.keys(MODES).find(m=>n.includes(m));return k&&`*${k}*: ${MODES[k]}`}).filter(Boolean),[...menu.querySelectorAll(".mini button")].some(b=>b.textContent==="Sign out")&&"*Sign out*: çıkış yap. Telefonu başka bir öğrenci de kullanıyorsa işin bitince buna bas."].filter(Boolean)};
+  if(code&&code.type==="password")return null;   // the teacher code
+  const wrong=note&&SAY.find(x=>x[0].test(note.textContent)),back=[...menu.querySelectorAll("button")].some(b=>/Back/.test(b.textContent))&&"*← Back*: geri dön.";
+  if(code)return code.getAttribute("aria-label")==="Code"?{en,tr:/Quiz/.test(t)?"Öğretmeninden kısa sınav":"Kodunu yaz",l:[wrong&&wrong[1],"Öğretmeninin sana verdiği kodu kutuya yaz. Boşluk bırakma.","Kodunu bilmiyorsan öğretmenine sor.","*Enter ▶*: gir.",back].filter(Boolean)}
+    :{en,tr:/Quiz/.test(t)?"Öğretmeninden kısa sınav":"Adın ne?",l:["Adını kutuya yaz.","*Join ▶* ya da *Start ▶*: başla.",back].filter(Boolean)};
+  if(/Quiz/.test(t))return{en,tr:"Öğretmeninden kısa sınav",l:["*questions*: soru sayısı.","*Start ▶*: başla.","*I am another student*: adı görünen öğrenci sen değilsen buna bas."]};
+  if(/No connection/.test(t))return{en,tr:"Bağlantı yok",l:["Kodunu kontrol etmek için internet gerekir.","*↻ Try again*: yeniden dene.",back]};
+  if(/Coming soon/.test(t))return{en,tr:"Yakında",l:["Bu bölüm senin sınıfın için henüz hazır değil.",back]};
+  if(/grade/.test(t))return{en,tr:"Sınıfını seç",l:["*Grade* sınıf demektir. Kaçıncı sınıftaysan ona dokun.",back]};
+  if(/choose|words$/i.test(t)&&menu.querySelector(".row button"))return{en,tr:"Bir konu seç",l:["*Theme* tema, *Unit* ünite demektir.","Derste işlediğiniz konuya dokun.",back]};
+  return null;
+}
+
+// ---- the window with the help
+const rich=(e,t)=>{t.split("*").forEach((x,i)=>{if(!(i%2))return e.append(x);const b=document.createElement("b");b.textContent=x;if(!/[ğışİçöü]/.test(x))b.lang="en";e.append(b)});return e};
+let paused=false;
+function open(find,from){
+  const x=find();if(!x||document.querySelector(".tr-over"))return;
+  const o=document.createElement("div"),c=document.createElement("div"),h=document.createElement("h2"),p=document.createElement("p"),u=document.createElement("ul"),ok=document.createElement("button");
+  o.className="tr-over";o.lang="tr";c.className="tr-card";c.setAttribute("role","dialog");c.setAttribute("aria-modal","true");c.setAttribute("aria-label","Türkçe açıklama");
+  p.className="tr-en";p.lang="en";p.textContent=x.en.replace(/\s*❓$/,"");h.textContent=x.tr||"Ne yapacaksın?";ok.type="button";ok.className="tr-ok";ok.textContent="Tamam";
+  x.l.filter(Boolean).forEach(l=>u.append(rich(document.createElement("li"),l)));c.append(p,h,u,ok);o.append(c);document.body.append(o);
+  // Home Practice: the clock waits while the help is open
+  const clock=document.getElementById("t");
+  try{if(main&&main.querySelector("#t")&&S&&!S.wait){S.wait=paused=true;clock.textContent="⏸ "+S.time+"s"}}catch(e){}
+  const close=()=>{o.remove();document.removeEventListener("keydown",keys,true);if(paused){paused=false;S.wait=false;if(clock)clock.textContent="⏱ "+S.time+"s"}if(from.isConnected)from.focus({preventScroll:true})};
+  const keys=e=>{e.stopPropagation();if(e.key==="Escape"){e.preventDefault();close()}else if(e.key==="Tab"){e.preventDefault();ok.focus()}};
+  document.addEventListener("keydown",keys,true);
+  ok.onclick=close;o.onclick=e=>{if(e.target===o)close()};ok.focus({preventScroll:true});
+}
+const button=(find,cls)=>{const b=document.createElement("button");b.type="button";b.className=cls;b.lang="tr";b.textContent="Türkçe";b.setAttribute("aria-label","Türkçe açıklama");b.onclick=e=>{e.stopPropagation();open(find,b)};return b};
+function place(){
+  if(menu){
+    if(menu.hidden||menu.querySelector(".tr-m")||!screen())return;
+    const b=button(screen,"tr-m"),d=document.createElement("div");d.className="mini";d.append(b);
+    if(menu.querySelector("#logo")&&menu.querySelector(".modes")){   // the page for parents is in Turkish, so its button is too
+      const v=document.createElement("button");v.type="button";v.lang="tr";v.textContent="Veliler için";v.onclick=()=>{location.href="veli/"+(new URLSearchParams(location.search).has("deneme")?"?deneme":"")};
+      d.append(v)}
+    [...menu.querySelectorAll("h1,h2,.note")].pop().after(d);d.animate&&d.animate([{opacity:0},{opacity:1}],{duration:380});return;
+  }
+  document.querySelectorAll(".card:not(.ghost)").forEach(card=>{
+    if(card.closest(".ghost"))return;
+    const top=main&&main.querySelector(".ls-top .how"),host=top||card,find=()=>top?task(top,card):about(card);
+    if(!host.querySelector(":scope>.tr-b")&&find()){const b=button(find,"tr-b");host.prepend(b);let y=host.clientTop-15;for(let e=host;e;e=e.offsetParent)y+=e.offsetTop;if(y<2)b.style.top=2-15-y+"px"}   // never above the edge of the page
+   
+  });
+}
+const css=document.createElement("style");css.textContent=`
+.card,.ls-top .how{position:relative}
+.tr-b.tr-b.tr-b{all:unset;position:absolute;right:12px;top:-15px;z-index:2;box-sizing:border-box;height:28px;padding:0 12px;border:3px solid #16255c;border-radius:99px;background:#fffdf5;color:#16255c;font:800 15px/22px 'Baloo 2',system-ui,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tr-b.tr-b.tr-b:after{content:"";position:absolute;inset:-9px -8px}
+.tr-b.tr-b.tr-b:focus-visible,.tr-over .tr-ok:focus-visible{outline:3px solid #ff9a1f;outline-offset:2px}
+.tr-over{position:fixed;inset:0;z-index:60;display:grid;place-items:safe center;overflow:auto;padding:14px 14px 56px;background:#16255cf0;text-align:left}
+.tr-over :where(:not(.pic,.pic *)){all:revert;box-sizing:border-box;font-family:'Baloo 2',system-ui,sans-serif;color:#16255c}
+.tr-over .tr-card{width:min(560px,100%);background:#fffdf5;border:3px solid #16255c;border-radius:22px;padding:18px 20px 20px}
+.tr-over .tr-en{margin:0;font-size:17px;font-weight:600;line-height:1.3}.tr-over h2{margin:0 0 10px;font-size:26px;font-weight:800;line-height:1.2;-webkit-text-stroke:0;text-shadow:none}
+.tr-over ul{margin:0 0 16px;padding-left:20px}.tr-over li{margin:0 0 7px;font-size:18px;font-weight:600;line-height:1.4}.tr-over b{font-weight:800}
+.tr-over .pic{display:inline-block;width:1.3em;height:1.3em;vertical-align:-.3em}.tr-over .pic svg{display:block;width:100%;height:100%}
+.tr-over .tr-ok{display:block;margin:0 auto;min-width:150px;min-height:46px;border:3px solid #16255c;border-radius:16px;background:#ffd447;font-size:20px;font-weight:800;cursor:pointer}
+`;document.head.append(css);
+let wait=0;const soon=()=>{if(!wait)wait=requestAnimationFrame(()=>{wait=0;place()})};
+new MutationObserver(soon).observe(menu||document.body,{childList:true,subtree:true,attributes:!!menu,attributeFilter:menu?["hidden"]:undefined});
+place();
+window.turkishHelp={TR,key,about};   // for the test script
+})();
+</script>
 <script id="icons">
 // ===== ICONS: the game's own pictures (thick navy line, logo colours) instead of emoji. =====
 // Used by the menu and by Mystery Boxes. pic(element) swaps every emoji listed in PICS for its drawing, so the texts
@@ -16054,7 +16586,7 @@ function play(mode,pool){
   const add=code=>"<script>"+code+"<\/script>";
   const teams=()=>add($("icons").textContent+"watchTeams();");
   f.srcdoc=mode==="print"?printDoc():mode==="world"?worldDoc(myGrade()?[myGrade()]:GRADES.map(x=>x[0])):mode==="class"?decode("f_class")+teams():decode("f_home")+add($("f_quiz").textContent)+(extra?add(extra()):"")
-    +(mode==="home"&&pool.id[0]==="G"?add(`const UNIT_NAME=${JSON.stringify(pool.name)};`+(pool.id.startsWith("G5")?$("f_test5").textContent+$("f_g5").textContent:$("f_sol").textContent+$("f_lgs").textContent+$("f_home8").textContent)):"")+(mode==="home"?teams():"");
+    +(mode==="home"&&pool.id[0]==="G"?add(`const UNIT_NAME=${JSON.stringify(pool.name)};`+(pool.id.startsWith("G5")?$("f_test5").textContent+$("f_g5").textContent:$("f_sol").textContent+$("f_lgs").textContent+$("f_home8").textContent)):"")+(mode==="home"?teams():"")+(mode==="box"||mode==="lesson"?"":add($("trhelp").textContent));
 }
 // PRINT (block f_print): paper tests and word sheets for the teacher. The question blocks run on an empty page here, without the Home page.
 function printDoc(){
@@ -16081,7 +16613,7 @@ function worldDoc(grades){
   }));
   const add=code=>"<script>"+code+"<\/script>",[page,code]=text("f_world").split("\n=====CODE=====\n");
   return'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Enbika – Rule the World</title><style>'+home.match(/@font-face\{[^}]*\}/g).join("")+"</style>"+page.trim()
-    +add(text("icons"))+add("const QUESTIONS="+js(Q)+",GRADES="+js(Object.fromEntries(grades.map(n=>[n,lists[n].map(p=>[p.id,p.name.replace(/^\w+ (\d+) – /,"$1 ")])])))+";")+add(code)+"</body></html>";
+    +add(text("icons"))+add("const QUESTIONS="+js(Q)+",GRADES="+js(Object.fromEntries(grades.map(n=>[n,lists[n].map(p=>[p.id,p.name.replace(/^\w+ (\d+) – /,"$1 ")])])))+";")+add(code)+add(text("trhelp"))+"</body></html>";
 }
 // results are kept on the device and re-sent later if there is no internet
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};

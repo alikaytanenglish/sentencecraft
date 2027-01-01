@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- © 2026 Ali Kaytan. Tüm hakları saklıdır. Veliler için bilgi sayfası, tamamen Türkçe. Yazı tipi ve logo tanitim/ klasöründen gelir. -->
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enbika: veliler için Türkçe rehber</title>
+<meta name="description" content="İngilizce bilmeyen veliler için Enbika rehberi: çocuğunuz nasıl girer, bölümler ne işe yarar, düğmeler ne demek, evde nasıl yardım edersiniz.">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Enbika: veliler için Türkçe rehber">
+<meta property="og:description" content="İngilizce bilmeden de çocuğunuza yardım edebilirsiniz.">
+<meta property="og:url" content="https://enbika.com/veli/">
+<meta property="og:image" content="https://enbika.com/tanitim/img/paylasim.jpg">
+<link rel="icon" type="image/png" href="../icon-192.png"><link rel="apple-touch-icon" href="../icon-180.png"><meta name="theme-color" content="#1e1b4b">
+<style>
+@font-face{font-family:'Baloo 2';font-weight:600;font-display:swap;src:url(../tanitim/baloo2-latin-ext-600.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:'Baloo 2';font-weight:600;font-display:swap;src:url(../tanitim/baloo2-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:'Baloo 2';font-weight:800;font-display:swap;src:url(../tanitim/baloo2-latin-ext-800.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:'Baloo 2';font-weight:800;font-display:swap;src:url(../tanitim/baloo2-latin-800.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+:root{color-scheme:light;--ink:#16255c;--sun:#ffd447}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fffdf5;color:var(--ink);font:600 18px/1.55 'Baloo 2',ui-rounded,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-weight:800;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,6vw,3rem)}h2{font-size:clamp(1.7rem,4.5vw,2.4rem);margin-bottom:.5em}
+p{margin:.6em 0;max-width:62ch}b{font-weight:800}
+.band{padding:clamp(36px,6vw,68px) max(5vw,16px)}.in{max-width:980px;margin:auto}
+.top{background:linear-gradient(#1e1b4b,#3b82f6 70%,#86c95a);color:#fff}
+.top .logo{width:min(300px,64vw);margin-bottom:22px}.top p{font-size:1.15rem}
+.btn{display:inline-block;background:var(--sun);color:var(--ink);font-weight:800;font-size:1.2rem;text-decoration:none;border:3px solid var(--ink);border-radius:16px;padding:8px 24px;margin-top:10px;box-shadow:0 4px 0 #d99a00,0 7px 0 var(--ink)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #d99a00,0 3px 0 var(--ink)}
+a:focus-visible,summary:focus-visible{outline:4px solid #ff9a1f;outline-offset:3px;border-radius:12px}
+.blue{background:#d9efff}.green{background:#e9f8dc}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,280px));gap:20px;margin-top:24px}
+figure{margin:0}figure img{border:6px solid var(--ink);border-radius:24px;width:100%}figcaption{font-size:1rem;line-height:1.35;margin-top:10px}
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:16px}
+.steps li{counter-increment:s;position:relative;padding-left:60px;min-height:46px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:2px;width:44px;height:44px;border-radius:13px;border:3px solid var(--ink);background:var(--sun);display:grid;place-content:center;font-size:1.4rem;font-weight:800;line-height:1}
+dl{margin:0;border-top:2px solid var(--ink)}dl div{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:2px 24px;padding:12px 0;border-bottom:2px solid #16255c40}
+dt{font-weight:800}dd{margin:0}
+ul{margin:.4em 0;padding-left:1.2em}ul li{margin:.5em 0}
+details{border-bottom:2px solid var(--ink)}summary{cursor:pointer;font-weight:800;font-size:1.1rem;padding:13px 0;line-height:1.35}details p{margin:0 0 16px}
+footer small{font-size:.95rem}footer a{color:inherit}
+@media(max-width:560px){.pics{gap:12px}figure img{border-width:4px;border-radius:18px}dl:not(.short) div{grid-template-columns:minmax(0,1fr)}dl.short div{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:9px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+
+<header class="band top"><div class="in"><img class="logo" src="../tanitim/img/logo.png" width="1280" height="569" alt="Enbika">
+<h1>İngilizce bilmeden de çocuğunuza yardım edebilirsiniz</h1>
+<p>Enbika, 5, 6 ve 8. sınıflar için ücretsiz bir İngilizce tekrar oyunudur. Sorular İngilizcedir, çünkü çocuğunuz İngilizce çalışıyor. Ne yapılacağını ise Türkçe okuyabilirsiniz.</p>
+<a class="btn" href="../">Oyuna gir</a></div></header>
+
+<main>
+<section class="band"><div class="in"><h2>“Türkçe” düğmesi ne yapılacağını anlatır</h2>
+<p>Ekranda ne yapılacağını anlamadıysanız <b>Türkçe</b> yazan küçük düğmeye dokunun. Yönergenin Türkçesi ve yapılacak iş açılır. Soru ve cevaplar İngilizce kalır.</p>
+<div class="pics"><figure><img src="img/soru.webp" width="720" height="1200" alt="Karışık kelimelerden cümle kurma sorusu. Kartın sağ üstünde Türkçe düğmesi var."><figcaption>Düğme kartın sağ üstünde.</figcaption></figure>
+<figure><img src="img/turkce.webp" width="720" height="1200" alt="Türkçe açıklama açık: Kelimeleri sıraya koy."><figcaption>Dokununca açıklama açılır. “Tamam” ile kapanır.</figcaption></figure></div></div></section>
+
+<section class="band blue"><div class="in"><h2>Çocuğunuz nasıl girer?</h2>
+<ol class="steps"><li><b>enbika.com</b> adresini açın.</li><li>Bir bölüme dokunun, örneğin <b lang="en">Home Practice</b>.</li><li>Öğretmeninin verdiği kodu yazın, <b lang="en">Enter</b> düğmesine basın. Cihaz kodu hatırlar.</li><li>Derste işlenen konuyu seçin. <b lang="en">Theme</b> tema, <b lang="en">Unit</b> ünite demektir.</li></ol></div></section>
+
+<section class="band"><div class="in"><h2>Hangi bölüm ne işe yarar?</h2>
+<dl><div><dt lang="en">WordCraft</dt><dd>Kelime öğretir. Kelimeyi anlamı, sesi ve örnek cümlesiyle gösterir, sonraki günlerde yeniden sorar.</dd></div>
+<div><dt lang="en">Home Practice</dt><dd>3 dakikalık alıştırma. Çocuğunuz cümle kurar, doğru cevabı seçer.</dd></div>
+<div><dt lang="en">Practice Test</dt><dd>10 soruluk, 20 dakikalık test. Üç yanlış bir doğruyu götürür. Test bitince doğru cevaplar ve nedenleri görülür.</dd></div>
+<div><dt lang="en">Rule the World</dt><dd>Dünya haritasında yarışma. Kardeşle, arkadaşla, sizinle ya da tek başına bilgisayara karşı oynanır.</dd></div>
+<div><dt><span lang="en">Class Game</span>, <span lang="en">Mystery Boxes</span>, <span lang="en">Book</span></dt><dd>Bunlar sınıf içindir, öğretmen açar. Evde kullanılmaz.</dd></div></dl></div></section>
+
+<section class="band green"><div class="in"><h2>Evde nasıl yardım edersiniz?</h2>
+<p>Uzun ve seyrek yerine <b>kısa ve düzenli</b> çalışmak daha iyidir. Haftada birkaç gün 10-15 dakika iyi bir başlangıçtır. Yeni bir konuda önce WordCraft, sonra Home Practice, en son Practice Test yapılabilir.</p>
+<ul><li><b>Kelime sorun.</b> WordCraft'ta <b lang="en">Word List</b> düğmesine, sonra <b>Türkçe göster</b> düğmesine basın. Türkçesini siz söyleyin, İngilizcesini çocuğunuz söylesin.</li>
+<li><b>Birlikte dinleyin.</b> 🔊 düğmesi kelimeyi ya da cümleyi doğru sesle okur. Çocuğunuz dinleyip tekrar etsin.</li>
+<li><b>Yanlışlara birlikte bakın.</b> Practice Test bitince bir soru numarasına dokunun. Sonra <b>Türkçe göster</b> düğmesine basın: cevabın nedeni Türkçe yazar.</li>
+<li><b>Cevabı siz vermeyin.</b> Öğretmen sonuçlara bakarak sınıfta hangi konuya döneceğini görür. Yanlış yapmak da işe yarar.</li></ul>
+<div class="pics"><figure><img src="img/kelime.webp" width="720" height="1200" loading="lazy" alt="WordCraft kelime kartı, kelimenin Türkçesi açık."><figcaption>WordCraft: kelimenin Türkçesi açılmış.</figcaption></figure></div></div></section>
+
+<section class="band"><div class="in"><h2>Düğmeler ne demek?</h2>
+<dl class="short" lang="en">
+<div><dt>Start</dt><dd lang="tr">Başla</dd></div><div><dt>Check</dt><dd lang="tr">Cevabı kontrol et</dd></div><div><dt>Next</dt><dd lang="tr">Sonraki</dd></div><div><dt>Back</dt><dd lang="tr">Geri</dd></div><div><dt>Listen</dt><dd lang="tr">Dinle</dd></div><div><dt>Leave blank</dt><dd lang="tr">Boş bırak</dd></div><div><dt>Finish</dt><dd lang="tr">Bitir</dd></div><div><dt>Result, Score</dt><dd lang="tr">Sonuç, puan</dd></div><div><dt>Play again, Try again</dt><dd lang="tr">Yeniden oyna, yeniden dene</dd></div><div><dt>Menu</dt><dd lang="tr">Ana sayfaya dön</dd></div><div><dt>Sign out</dt><dd lang="tr">Çıkış yap</dd></div></dl></div></section>
+
+<section class="band blue"><div class="in"><h2>Bir sorun çıkarsa</h2>
+<details><summary>Kodu kabul etmiyor ya da kodu kaybettik.</summary><p>Kodu boşluk bırakmadan yeniden yazın. Yine olmazsa İngilizce öğretmenine sorun, kodlar ondadır.</p></details>
+<details><summary>İki kardeş aynı telefonu kullanıyor.</summary><p>Biri bitirince ana sayfada <b lang="en">Sign out</b> düğmesine bassın. Sonra öteki kendi koduyla girsin. Yoksa çalışması kardeşinin adına yazılır.</p></details>
+<details><summary>WordCraft'ta öğrendiği kelimeler görünmüyor.</summary><p>Kelime ilerlemesi kullanılan cihazda durur. Hep aynı telefonda ya da bilgisayarda çalışsın.</p></details>
+<details><summary>Ses çıkmıyor.</summary><p>Telefonun sessizde olmadığına ve sağ alttaki 🔊 düğmesinin açık olduğuna bakın. 8. sınıfın test sorularında ses yoktur.</p></details>
+<details><summary>İnternet gerekli mi?</summary><p>Evet. Oyunun açılması, kodun kontrolü ve sesler için internet gerekir.</p></details>
+<details><summary>Ücretli mi, reklam var mı?</summary><p>Hayır. Enbika ücretsizdir ve içinde reklam yoktur.</p></details></div></section>
+
+<section class="band"><div class="in"><h2>Çocuğunuzun bilgileri</h2>
+<ul><li>E-posta ya da telefon numarası istenmez. Çocuğunuz öğretmeninin verdiği kodla girer.</li><li>Öğretmen hangi gün, kaç dakika çalışıldığını, doğruları ve yanlışları görür. Bu kayıtlar öğretmenin Google tablosunda tutulur.</li><li>İlk 10 listesinde yalnızca ad ve soyadın ilk harfi görünür, örneğin “Elif Y.”. Yanlışları diğer öğrenciler göremez.</li><li>Sonuçları merak ederseniz ya da kayıtların silinmesini isterseniz İngilizce öğretmenine söyleyin.</li></ul></div></section>
+</main>
+
+<footer class="band top"><div class="in"><h2>İlk denemeyi birlikte yapın</h2><p>Kodu yanınıza alın, derste işlenen konuyu seçin.</p><a class="btn" href="../">Oyuna gir</a>
+<p><small>Öğrenciler ve öğretmenler için: <a href="../tanitim/">Enbika tanıtım sayfası</a><br>© 2026 Ali Kaytan. Tüm hakları saklıdır. Resimler oyunun gerçek ekranlarıdır.</small></p></div></footer>
+<script>/* opened from the trial link: the way back is the trial link too */if(new URLSearchParams(location.search).has("deneme"))document.querySelectorAll('a[href="../"],a[href="../tanitim/"]').forEach(a=>{a.href+="?deneme"})</script>
+</body></html>

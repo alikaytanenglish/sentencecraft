@@ -4,6 +4,10 @@
 ## Tanıtım sayfası
 `tanitim/` klasörü öğrenci, veli ve öğretmen için tanıtım sayfasıdır: https://enbika.com/tanitim/ . Resimler oyunun gerçek ekranlarıdır, içindeki öğrenci adları uydurmadır.
 
+## Türkçe açıklama ve veli sayfası
+Sorular İngilizcedir. Öğrenci isterse karttaki "Türkçe" düğmesi yönergeyi Türkçe açıklar (`index.html` içinde `trhelp` bölümü). Yeni bir yönerge eklenince oradaki `TITLES` listesine karşılığını yazın. Öğretmenin tahtada kullandığı bölümlerde bu düğme yoktur.
+`veli/` klasörü veliler için tamamen Türkçe bilgi sayfasıdır: https://enbika.com/veli/
+
 ## Öğrenci girişi ve kayıt
 Öğrenciler kendi koduyla girer. Liste, kodlar ve sonuçlar öğretmenin Google tablosunda durur; bu depoya öğrenci bilgisi konmaz.
 Tablonun betiği: `google-sheet/Code.gs`. Betik değişince: Apps Script > Dağıt > Dağıtımları yönet > Düzenle > Yeni sürüm (adres aynı kalır).
