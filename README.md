@@ -6,6 +6,7 @@
 
 ## Türkçe açıklama ve veli sayfası
 Sorular İngilizcedir. Öğrenci isterse karttaki "Türkçe" düğmesi yönergeyi Türkçe açıklar (`index.html` içinde `trhelp` bölümü). Yeni bir yönerge eklenince oradaki `TITLES` listesine karşılığını yazın. Öğretmenin tahtada kullandığı bölümlerde bu düğme yoktur.
+Ana menüdeki kutuların İngilizce ve Türkçe açıklamaları `index.html` içindeki `WHAT` listesindedir. Menüye yeni bir bölüm eklenince oraya da bir satır yazın.
 `veli/` klasörü veliler için tamamen Türkçe bilgi sayfasıdır: https://enbika.com/veli/
 
 ## Öğrenci girişi ve kayıt

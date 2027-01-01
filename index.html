@@ -61,7 +61,6 @@ button,input{line-height:1.3}
 .modes button:nth-child(5){background:#d3b5ff;box-shadow:0 4px 0 #a57fe0,0 7px 0 #16255c}
 .modes button:nth-child(6){background:#74e3d2;box-shadow:0 4px 0 #3fb09f,0 7px 0 #16255c}
 .modes button:nth-child(7){background:#ffb765;box-shadow:0 4px 0 #db8a33,0 7px 0 #16255c}
-@media (min-width:1060px){.modes:has(button:nth-child(7)){max-width:1040px}}
 @media (max-width:500px){
   #menu h2{font-size:1.6rem}
   .modes .pic{width:40px;height:40px}
@@ -72,6 +71,33 @@ button,input{line-height:1.3}
   .modes button{width:min(270px,100%);font-size:1.3rem;padding:5px 18px}
 }
 @media (max-width:380px){.row:not(.modes) button{font-size:1rem}}
+/* the main menu: square cards, a coloured top with the picture, under it the name and what it is in English (navy) and Turkish (orange) */
+#menu:has(.tiles){background:linear-gradient(#1e1b4b,#3b82f6 60%,#86c95a)}
+.tiles{gap:20px 18px;max-width:920px;margin-bottom:8px}
+.tiles:has(button:nth-child(5):last-child){max-width:1160px}
+.tiles.tiles button{--c:#8fd0ff;--d:#5b9fd9;flex-direction:column;gap:0;width:212px;min-width:0;min-height:212px;padding:0 0 8px;overflow:hidden;border-radius:22px;text-align:center;background:#fffdf5;box-shadow:0 4px 0 var(--d),0 7px 0 #16255c}
+.tiles.tiles button:nth-child(2){--c:#ffa9a0;--d:#e0776e}.tiles.tiles button:nth-child(3){--c:#b5ec8c;--d:#83c255}.tiles.tiles button:nth-child(4){--c:#ffd447;--d:#d99a00}
+.tiles.tiles button:nth-child(5){--c:#d3b5ff;--d:#a57fe0}.tiles.tiles button:nth-child(6){--c:#74e3d2;--d:#3fb09f}.tiles.tiles button:nth-child(7){--c:#ffb765;--d:#db8a33}
+.tiles.tiles button:active{box-shadow:0 1px 0 var(--d),0 3px 0 #16255c}
+.tiles.tiles button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.tiles .top{align-self:stretch;display:grid;place-items:center;padding:10px 0;background:var(--c);border-bottom:3px solid #16255c}
+.tiles .top .pic{width:66px;height:66px}
+.tiles b{margin:8px 6px 0;font-size:1.45rem;line-height:1.3}
+.tiles small{margin:0 8px;text-wrap:balance;font-size:1.02rem;font-weight:600;line-height:1.25}
+.tiles small+small{margin-top:2px;color:#b23a00;font-weight:800}
+#menu:has(.tiles) #logo{width:min(640px,92vw,50vh)}
+@media (min-width:700px){#menu:has(.tiles){padding-bottom:30px}}
+@media (min-width:501px) and (max-height:830px){#menu:has(.tiles){gap:8px;padding-top:8px}.tiles{gap:16px 18px}.tiles.tiles button{min-height:180px}.tiles .top{padding:6px 0}.tiles .top .pic{width:54px;height:54px}.tiles b{margin-top:4px}}
+@media (min-width:1600px) and (min-height:900px){#menu:has(.tiles) #logo{width:42vh}.tiles{max-width:1120px}.tiles:has(button:nth-child(5):last-child){max-width:1400px}.tiles.tiles button{width:256px;min-height:236px}.tiles .top .pic{width:76px;height:76px}.tiles b{font-size:1.75rem}.tiles small{font-size:1.24rem}}
+@media (max-width:930px){.tiles:has(button:nth-child(4):last-child){max-width:460px}}
+@media (max-width:500px){
+  #menu:has(.tiles) #logo{width:min(340px,82vw)}
+  .tiles{gap:16px 12px}
+  .tiles.tiles button{width:calc(50% - 6px);max-width:190px;min-height:min(44vw,172px);padding-bottom:6px;border-radius:18px}
+  .tiles .top{padding:6px 0}.tiles .top .pic{width:50px;height:50px}
+  .tiles b{margin:6px 2px 0;font-size:1.2rem}.tiles small{margin:0 3px;font-size:.92rem}
+}
+@media (max-width:350px){.tiles b{font-size:1.08rem}.tiles small{font-size:.85rem}}
 .mini{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center;font-weight:800;font-size:1.15rem}
 #menu .copy{margin:-6px 0 -10px;font-size:.8rem;font-weight:600;line-height:1.2;color:#fff;text-shadow:0 1px 2px #16255c}
 @media (min-width:700px){#menu{position:relative}#menu .copy{position:absolute;left:0;right:0;bottom:4px;margin:0}}
@@ -16304,8 +16330,7 @@ const MODES={"Home Practice":"3 dakikalık alıştırma. Cümle kur, doğru ceva
 const SAY=[[/code is not right/,"Bu kod doğru değil. Kâğıttaki koda bakıp yeniden yaz."],[/student list is not ready/,"Öğrenci listesi hazır değil. Öğretmenine söyle."],[/[Nn]o connection/,"İnternet bağlantısı yok. Bağlanıp yeniden dene."]];
 function screen(){
   const h=menu.querySelector("h1,h2");if(!h)return null;
-  const t=own(h),code=menu.querySelector("input"),note=menu.querySelector(".note"),names=[...menu.querySelectorAll(".modes button")].map(b=>b.textContent.trim()),en=t.replace(/^[^A-Za-z]+/,"");
-  if(menu.querySelector("#logo")&&names.length)return{en,tr:"Bir bölüm seç",l:[...names.map(n=>{const k=Object.keys(MODES).find(m=>n.includes(m));return k&&`*${k}*: ${MODES[k]}`}).filter(Boolean),[...menu.querySelectorAll(".mini button")].some(b=>b.textContent==="Sign out")&&"*Sign out*: çıkış yap. Telefonu başka bir öğrenci de kullanıyorsa işin bitince buna bas."].filter(Boolean)};
+  const t=own(h),code=menu.querySelector("input"),note=menu.querySelector(".note"),en=t.replace(/^[^A-Za-z]+/,"");
   if(code&&code.type==="password")return null;   // the teacher code
   const wrong=note&&SAY.find(x=>x[0].test(note.textContent)),back=[...menu.querySelectorAll("button")].some(b=>/Back/.test(b.textContent))&&"*← Back*: geri dön.";
   if(code)return code.getAttribute("aria-label")==="Code"?{en,tr:/Quiz/.test(t)?"Öğretmeninden kısa sınav":"Kodunu yaz",l:[wrong&&wrong[1],"Öğretmeninin sana verdiği kodu kutuya yaz. Boşluk bırakma.","Kodunu bilmiyorsan öğretmenine sor.","*Enter ▶*: gir.",back].filter(Boolean)}
@@ -16338,11 +16363,12 @@ function open(find,from){
 const button=(find,cls)=>{const b=document.createElement("button");b.type="button";b.className=cls;b.lang="tr";b.textContent="Türkçe";b.setAttribute("aria-label","Türkçe açıklama");b.onclick=e=>{e.stopPropagation();open(find,b)};return b};
 function place(){
   if(menu){
-    if(menu.hidden||menu.querySelector(".tr-m")||!screen())return;
-    const b=button(screen,"tr-m"),d=document.createElement("div");d.className="mini";d.append(b);
+    if(menu.hidden||menu.querySelector(".tr-m"))return;
     if(menu.querySelector("#logo")&&menu.querySelector(".modes")){   // the page for parents is in Turkish, so its button is too
-      const v=document.createElement("button");v.type="button";v.lang="tr";v.textContent="Veliler için";v.onclick=()=>{location.href="veli/"+(new URLSearchParams(location.search).has("deneme")?"?deneme":"")};
-      d.append(v)}
+      const v=document.createElement("button");v.type="button";v.lang="tr";v.className="tr-m";v.textContent="Veliler için";v.onclick=()=>{location.href="veli/"+(new URLSearchParams(location.search).has("deneme")?"?deneme":"")};
+      [...menu.querySelectorAll(".mini")].pop().append(v);return}
+    if(!screen())return;
+    const b=button(screen,"tr-m"),d=document.createElement("div");d.className="mini";d.append(b);
     [...menu.querySelectorAll("h1,h2,.note")].pop().after(d);d.animate&&d.animate([{opacity:0},{opacity:1}],{duration:380});return;
   }
   document.querySelectorAll(".card:not(.ghost)").forEach(card=>{
@@ -16548,8 +16574,20 @@ function show(...k){
   else{f.style.opacity=0;fade(f,1,0,280);setTimeout(close,280)}
   k.forEach((e,i)=>fade(e,0,1,380,18,i*60));
 }
-// the modes: a big picture on the left, the name next to it
-const modes=(...k)=>{const d=row(...k);d.classList.add("modes");k.forEach(b=>{const[name]=b.textContent.split(" ",1);b.replaceChildren(picture(name),el("span",b.textContent.slice(name.length+1)))});return d};
+// What every part is, on its card in the main menu: English and Turkish. Keep each line under 30 letters. A new part needs a line here.
+const WHAT={
+ "Home Practice":["Make sentences in 3 minutes.","3 dakikada cümle kur."],
+ "Class Game":["Play with your teacher.","Sınıfta öğretmenle oyna."],
+ "Mystery Boxes":["A team game for the class.","Sınıf için takım oyunu."],
+ "Rule the World":["Answer and win countries.","Soruyu bil, ülkeyi al."],
+ "Practice Test":["10 questions, 20 minutes.","20 dakikada 10 soru."],
+ WordCraft:["Learn and review words.","Kelime öğren, tekrar et."],
+ "My progress":["See your results.","Sonuçlarını gör."],
+ Book:["Course book for teachers.","Öğretmen için kitap."]
+};
+const tile=(b,icon,name)=>{const top=el("span"),tr=el("small",WHAT[name][1]);top.className="top";top.append(picture(icon));tr.lang="tr";b.replaceChildren(top,el("b",name),el("small",WHAT[name][0]),tr);b.parentNode.classList.add("tiles")};
+// the modes: a card for every part; the grades: a big picture on the left, the name next to it
+const modes=(...k)=>{const d=row(...k);d.classList.add("modes");k.forEach(b=>{const[name]=b.textContent.split(" ",1),word=b.textContent.slice(name.length+1);if(WHAT[word])return tile(b,name,word);b.replaceChildren(picture(name),el("span",word))});return d};
 const forBoard=(...k)=>user&&user.role==="student"?[]:k;   // these parts need the teacher code, so a student who signed in does not see them
 function main(){asked++;flush();cur=null;forget("sc_cur");show($("logoT").content.cloneNode(true),el("h2","Choose a mode"),modes(el("button","🏠 Home Practice",()=>enter("home")),...forBoard(el("button","🏫 Class Game",()=>enter("class")),el("button","🎁 Mystery Boxes",()=>enter("box"))),el("button","🌍 Rule the World",()=>enter("world")),el("button","📝 Practice Test",()=>enter("test")),el("button","🔤 WordCraft",()=>enter("words")),...forBoard(el("button","📖 Book",()=>enter("lesson")))),
   mini(...(TRIAL?[el("span","Trial version · results are not saved")]:user?[el("span",user.name+(user.cls?" · "+user.cls:"")),el("button","Sign out",signOut)]:[]),el("button","About Enbika",()=>{location.href="tanitim/"+(TRIAL?"?deneme":"")}),...(TRIAL?[]:[el("button","Teacher page",teacherPage)])),COPY())}   // tanitim/ = the introduction page for students, parents and teachers
