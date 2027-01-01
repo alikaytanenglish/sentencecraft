@@ -2,7 +2,8 @@
 // Öğrenci adları, şifreler ve öğretmen kodu yalnız bu tabloda durur; bu dosyaya hiçbirini yazmayın.
 // - Öğrenci listesi: başlıklarında "First Name" ve "Access Code" olan sayfa (ZipGrade'in students.csv dosyası, olduğu gibi).
 // - Settings: öğretmen kodu. Log: oyunun gönderdiği kayıtlar. İkisini kurulum() açar.
-const LOG = "Log", SETTINGS = "Settings", MIN = 8;   // MIN: öğretmen kodunun en az uzunluğu
+// - Teachers ve Class lists: oyundaki Teacher page'den eklenen öğretmenler ve onların öğrencileri. Kodları betik verir, elle değiştirmeyin.
+const LOG = "Log", SETTINGS = "Settings", TEACHERS = "Teachers", LISTS = "Class lists", MIN = 8;   // MIN: öğretmen kodunun en az uzunluğu
 const HEAD = ["Date", "Class", "Student", "ID", "Mode", "Unit", "Part", "Score", "Right", "Wrong", "Blank", "Seconds", "Work", "Chunk", "Answers"];
 
 // Bir kez elle çalıştırılır; öğrenci listesi değişince denetim için yeniden çalıştırılabilir.
@@ -34,6 +35,7 @@ function log_() {
   return s;
 }
 
+const locked_ = f => { const k = LockService.getScriptLock(); k.waitLock(20000); try { const x = f(); SpreadsheetApp.flush(); return x; } finally { k.releaseLock(); } };
 const clean_ = v => String(v === null || v === undefined ? "" : v).trim();
 const heads_ = s => s.getLastColumn() ? s.getRange(1, 1, 1, s.getLastColumn()).getValues()[0].map(x => clean_(x).replace(/^\uFEFF/, "").toLowerCase()) : [];
 const isList_ = h => h.indexOf("access code") >= 0 && h.indexOf("first name") >= 0;
@@ -72,10 +74,136 @@ function find_(list, code) {
   return near.length === 1 ? near[0] : null;
 }
 
-function isTeacher_(code) {
-  const s = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SETTINGS), c = clean_(code).toLowerCase();
-  const real = s ? clean_(s.getRange(1, 2).getValue()).toLowerCase() : "";
-  return real.length >= MIN && real === c;
+// The first teacher is the owner of the sheet (id ""): the code is in Settings, the students are in the ZipGrade list.
+function teachers_() {
+  const book = SpreadsheetApp.getActiveSpreadsheet(), a = book.getSheetByName(SETTINGS), b = book.getSheetByName(TEACHERS), n = b ? b.getLastRow() - 1 : 0;
+  const list = [{ id: "", name: "Teacher", code: a ? clean_(a.getRange(1, 2).getValue()).toLowerCase() : "" }];
+  if (n > 0) b.getRange(2, 1, n, 3).getValues().forEach((r, i) => { if (clean_(r[0]) && clean_(r[2])) list.push({ row: i + 2, id: clean_(r[2]), name: clean_(r[0]).slice(0, 40), code: clean_(r[1]).toLowerCase() }); });
+  return list.filter(t => t.code.length >= MIN);
+}
+// Only the owner: op list, add (name), code (id; the old code stops working), del (id; with all students and results). The answer is the whole list with the codes.
+function staff_(t, r) {
+  if (t.id) return { error: "owner" };
+  const book = SpreadsheetApp.getActiveSpreadsheet();
+  const e = r.op && r.op !== "list" ? locked_(() => {
+    let s = book.getSheetByName(TEACHERS);
+    if (r.op === "add") {
+      const name = clean_(r.name).replace(/[^\p{L}\p{M}\d .'’-]/gu, " ").replace(/\s+/g, " ").replace(/^[^\p{L}]+/u, "").slice(0, 40), low = x => x.toLocaleLowerCase("tr");
+      if (!name) return "data";
+      if (teachers_().some(x => low(x.name) === low(name))) return "same";
+      if (!s) { s = book.insertSheet(TEACHERS, book.getSheets().length); s.appendRow(["Teacher", "Code", "ID"]); s.setFrozenRows(1); }
+      const at = s.getLastRow() + 1;
+      if (at > s.getMaxRows()) s.insertRowsAfter(s.getMaxRows(), 50);
+      s.getRange(at, 1, 1, 3).setNumberFormat("@").setValues([[name, newCode_(), "K" + newCode_()]]);
+      return "";
+    }
+    const x = teachers_().find(y => y.id && y.id === clean_(r.id));
+    if (!x) return "data";
+    if (r.op === "code") { s.getRange(x.row, 2).setNumberFormat("@").setValue(newCode_()); return ""; }
+    if (r.op === "del") { forget_(added_().filter(y => y.tid === x.id)); s.getRange(x.row, 1, 1, 3).clearContent(); return ""; }
+    return "data";
+  }) : "";
+  if (e) return { error: e };
+  const all = added_();
+  return { ok: true, teachers: teachers_().filter(x => x.id).map(x => [x.id, x.name, x.code.toUpperCase(), all.filter(y => y.tid === x.id).length]) };
+}
+const teacher_ = code => { const c = clean_(code).toLowerCase(); return teachers_().find(t => t.code === c) || null; };
+
+// ---- CLASS LISTS of the other teachers. One row per student: teacher id, class, short name, code, student id.
+function added_() {
+  const s = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(LISTS), n = s ? s.getLastRow() - 1 : 0;
+  if (n < 1) return [];
+  return s.getRange(2, 1, n, 5).getValues().map((r, i) => ({ row: i + 2, tid: clean_(r[0]), cls: clean_(r[1]), name: clean_(r[2]), code: clean_(r[3]), id: clean_(r[4]) })).filter(x => x.id && x.tid);
+}
+// the students of one teacher, and everybody who can sign in now (students of a deleted teacher cannot)
+const mine_ = t => t.id ? added_().filter(s => s.tid === t.id) : students_();
+function everybody_() {
+  const ids = teachers_().map(t => t.id);
+  return students_().map(s => { s.tid = ""; return s; }).concat(added_().filter(s => ids.indexOf(s.tid) >= 0));
+}
+// Full names are not kept: the last word becomes its first letter ("Ada Yılmaz" > "Ada Y."). "Ada Yı." stays, for two students with the same short name.
+function short_(v) {
+  const w = clean_(v).replace(/[^\p{L}\p{M}\d .'’-]/gu, " ").split(/\s+/).map(x => x.replace(/^[^\p{L}]+/u, "")).filter(Boolean);
+  if (w.length > 1 && !/^\p{L}{1,3}\.$/u.test(w[w.length - 1])) w.push(Array.from(w.pop())[0] + ".");
+  return w.join(" ").slice(0, 30);
+}
+// No vowels: no words, no dates and no numbers can come out. Every code is new in all lists.
+function studentCode_(used) {
+  const abc = "BCDFGHJKMNPQRTVWXY23479";
+  for (;;) {
+    const b = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid() + Utilities.getUuid()).map(x => (x + 256) % 256).filter(x => x < 253);
+    const c = b.slice(0, 6).map(x => abc[x % 23]).join("");
+    if (c.length === 6 && /[A-Z]/.test(c[0]) && !used[c.toLowerCase()]) { used[c.toLowerCase()] = 1; return c; }
+  }
+}
+// op: list, add (cls, names), name (id, name), code (id: a new code, the results stay), del (ids). The answer is always the whole list of this teacher.
+function classes_(t, r) {
+  if (!t.id) return { error: "owner" };   // the owner's list is the ZipGrade page
+  const out = { ok: true };
+  if (r.op && r.op !== "list") {
+    const e = locked_(() => change_(t, r, out));
+    if (e) return { error: e };
+  }
+  out.students = added_().filter(s => s.tid === t.id).map(s => [s.id, s.name, s.cls, s.code]);
+  return out;
+}
+function change_(t, r, out) {
+  const all = added_(), own = all.filter(s => s.tid === t.id), low = x => x.toLocaleLowerCase("tr");
+  if (r.op === "add") {
+    const cls = clean_(r.cls).toLocaleUpperCase("tr");
+    if (!/^\d{1,2}\p{L}{0,8}$/u.test(cls) || !Array.isArray(r.names)) return "data";
+    const here = {}, used = {}, rows = []; out.skipped = [];
+    own.forEach(s => { if (s.cls === cls) here[low(s.name)] = 1; });
+    all.concat(students_()).forEach(s => { used[s.code.toLowerCase()] = 1; });
+    r.names.slice(0, 60).map(short_).filter(Boolean).forEach(n => {
+      if (here[low(n)]) { out.skipped.push(n); return; }
+      here[low(n)] = 1; rows.push([t.id, cls, n, studentCode_(used), "E" + Utilities.getUuid().replace(/-/g, "").slice(0, 16)]);
+    });
+    if (own.length + rows.length > 300) return "full";
+    out.added = rows.length;
+    if (rows.length) {
+      const book = SpreadsheetApp.getActiveSpreadsheet();
+      let s = book.getSheetByName(LISTS);
+      if (!s) { s = book.insertSheet(LISTS, book.getSheets().length); s.appendRow(["Teacher ID", "Class", "Student", "Code", "ID"]); s.setFrozenRows(1); }
+      const at = s.getLastRow() + 1;
+      if (at + rows.length > s.getMaxRows()) s.insertRowsAfter(s.getMaxRows(), rows.length + 50);
+      s.getRange(at, 1, rows.length, 5).setNumberFormat("@").setValues(rows);
+    }
+    return "";
+  }
+  if (r.op === "name") {
+    const s = own.find(x => x.id === r.id), n = short_(r.name);
+    if (!s || !n) return "data";
+    if (own.some(x => x !== s && x.cls === s.cls && low(x.name) === low(n))) return "same";
+    SpreadsheetApp.getActiveSpreadsheet().getSheetByName(LISTS).getRange(s.row, 3).setValue(n);
+    return "";
+  }
+  if (r.op === "code") {
+    const s = own.find(x => x.id === r.id), used = {};
+    if (!s) return "data";
+    all.concat(students_()).forEach(x => { used[x.code.toLowerCase()] = 1; });
+    SpreadsheetApp.getActiveSpreadsheet().getSheetByName(LISTS).getRange(s.row, 4).setNumberFormat("@").setValue(studentCode_(used));
+    return "";
+  }
+  if (r.op === "del") {
+    const ids = Array.isArray(r.ids) ? r.ids : [], l = own.filter(s => ids.indexOf(s.id) >= 0);
+    forget_(l); out.deleted = l.length;
+    return "";
+  }
+  return "data";
+}
+// Deletes students and all their results. Rows are emptied, not removed: a result that arrives at the same moment is never lost or moved.
+function forget_(list) {
+  if (!list.length) return;
+  const ids = {}, log = log_(), a = []; list.forEach(s => { ids[s.id] = 1; });
+  SpreadsheetApp.getActiveSpreadsheet().getSheetByName(LISTS).getRangeList(list.map(s => "A" + s.row + ":E" + s.row)).clearContent();
+  let from = 0;
+  rows_(4).concat([["", "", "", ""]]).forEach((r, i) => {
+    const hit = !!ids[r[3]];
+    if (hit && !from) from = i + 2;
+    if (!hit && from) { a.push("A" + from + ":O" + (i + 1)); from = 0; }
+  });
+  for (let i = 0; i < a.length; i += 500) log.getRangeList(a.slice(i, i + 500)).clearContent();
 }
 
 const json_ = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
@@ -85,9 +213,18 @@ const num_ = (v, max) => Math.min(max, Math.max(0, Math.round(Number(v) || 0)));
 function doPost(e) {
   const r = JSON.parse(e.postData.contents);
   if (!r.a) return ContentService.createTextOutput("ok");   // a page from before the student codes: nothing is saved
-  const list = students_();
+  if (r.a === "place") return json_(place_(r));
+  if (r.a === "report" || r.a === "answers" || r.a === "classes" || r.a === "teachers") {
+    const t = teacher_(r.code);
+    if (!t) { Utilities.sleep(1000); return json_({ error: "code" }); }
+    return json_(r.a === "report" ? report_(t) : r.a === "answers" ? answers_(t, clean_(r.id)) : r.a === "classes" ? classes_(t, r) : staff_(t, r));
+  }
   if (r.a === "login") {
-    if (isTeacher_(r.code)) return json_({ ok: true, role: "teacher", name: "Teacher", key: placeKey_() });
+    const t = teacher_(r.code);
+    if (t) return json_({ ok: true, role: "teacher", name: t.name, key: placeKey_(t), tid: t.id });
+  }
+  const list = everybody_();
+  if (r.a === "login") {
     if (!list.length) return json_({ error: "setup" });
     const s = find_(list, r.code);
     if (s) return json_({ ok: true, role: "student", name: s.name, cls: s.cls });
@@ -98,13 +235,8 @@ function doPost(e) {
     if (!list.length) return json_({ error: "setup" });
     const s = find_(list, r.code);
     if (!s) return json_({ error: "code" });
-    return r.a === "log" ? save_(s, r) : json_(top_(list, s, clean_(r.unit)));
+    return r.a === "log" ? save_(s, r) : json_(top_(list.filter(x => x.tid === s.tid), s, clean_(r.unit)));
   }
-  if (r.a === "report" || r.a === "answers") {
-    if (!isTeacher_(r.code)) { Utilities.sleep(1000); return json_({ error: "code" }); }
-    return json_(r.a === "report" ? report_(list) : answers_(clean_(r.id)));
-  }
-  if (r.a === "place") return json_(place_(r));
   return json_({ error: "action" });
 }
 
@@ -118,23 +250,27 @@ function save_(s, r) {
   return json_({ ok: true });
 }
 
-// Where every class is in the book. The key comes from the teacher code (a new code gives a new key) and opens nothing but this one cell.
-function placeKey_() {
-  const code = clean_(SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SETTINGS).getRange(1, 2).getValue()).toLowerCase();
-  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, "book place/" + code).map(b => ((b + 256) % 256).toString(16).padStart(2, "0")).join("").slice(0, 32);
-}
+// Where every class is in the book: one row per teacher, the owner in the first. The key comes from the teacher code (a new code gives a new key) and opens nothing but this one cell.
+const placeKey_ = t => Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, "book place/" + t.code).map(b => ((b + 256) % 256).toString(16).padStart(2, "0")).join("").slice(0, 32);
 function place_(r) {
-  if (!SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SETTINGS) || clean_(r.key).length < 32 || clean_(r.key) !== placeKey_()) { Utilities.sleep(1000); return { error: "code" }; }
+  const key = clean_(r.key), t = key.length === 32 && teachers_().find(x => placeKey_(x) === key);
+  if (!t) { Utilities.sleep(1000); return { error: "code" }; }
   const book = SpreadsheetApp.getActiveSpreadsheet();
-  let s = book.getSheetByName("Book");
-  if (!s) { s = book.insertSheet("Book", book.getSheets().length); s.appendRow(["Place in the book (please do not change)", ""]); }
+  const cell = make => {
+    let s = book.getSheetByName("Book");
+    if (!s) { if (!make) return null; s = book.insertSheet("Book", book.getSheets().length); s.appendRow(["Place in the book (please do not change)", ""]); }
+    if (!t.id) return s.getRange(1, 2);
+    let n = s.getRange(1, 1, s.getLastRow(), 1).getValues().findIndex(x => clean_(x[0]) === t.id) + 1;
+    if (!n) { if (!make) return null; s.appendRow([t.id, ""]); n = s.getLastRow(); }
+    return s.getRange(n, 2);
+  };
   if (r.data) {
-    const t = JSON.stringify(r.data);
-    if (t.length > 45000 || !Array.isArray(r.data.classes)) return { error: "data" };
-    s.getRange(1, 2).setValue(t);
+    const d = JSON.stringify(r.data);
+    if (d.length > 45000 || !Array.isArray(r.data.classes)) return { error: "data" };
+    locked_(() => cell(true).setValue(d));
     return { ok: true };
   }
-  let d = null; try { d = JSON.parse(s.getRange(1, 2).getValue()); } catch (e) {}
+  const c = cell(false); let d = null; try { d = JSON.parse(c.getValue()); } catch (e) {}
   return { ok: true, data: d };
 }
 
@@ -151,13 +287,15 @@ function top_(list, me, unit) {
   return { ok: true, top: Object.keys(best).sort((a, b) => best[b] - best[a]).slice(0, 10).map(id => ({ name: short[id], score: best[id], me: id === me.id })) };
 }
 
-// Teacher page: every student and every record, without the answers
-function report_(list) {
-  return { ok: true, students: list.map(s => [s.id, s.name, s.cls]), problems: problems_(list).length,
-    rows: rows_(14).map(r => [new Date(r[0]).getTime(), r[3], r[4], r[5], r[6], r[7], r[8], r[9], r[10], r[11], r[12], r[13]]) };
+// Teacher page: the teacher's own students and their records, without the answers. classes: this teacher adds the students in the game.
+function report_(t) {
+  const list = mine_(t), ids = {}; list.forEach(s => { ids[s.id] = 1; });
+  return { ok: true, classes: !!t.id, staff: !t.id, name: t.name, students: list.map(s => [s.id, s.name, s.cls]), problems: t.id ? 0 : problems_(list).length,
+    rows: rows_(14).filter(r => ids[r[3]]).map(r => [new Date(r[0]).getTime(), r[3], r[4], r[5], r[6], r[7], r[8], r[9], r[10], r[11], r[12], r[13]]) };
 }
 
-function answers_(id) {
+function answers_(t, id) {
+  if (!mine_(t).some(s => s.id === id)) return { error: "student" };
   const s = log_(), out = [];
   rows_(4).forEach((r, i) => { if (r[3] === id) out.push(i + 2); });
   // rows that follow each other are read together
@@ -172,6 +310,6 @@ function answers_(id) {
 
 // Opening the address shows no names and no results. The game only asks if student codes are ready: {"v":2,"login":true}
 function doGet(e) {
-  if (e.parameter.v) return json_({ v: 2, login: students_().some(s => s.code) });
+  if (e.parameter.v) return json_({ v: 2, login: everybody_().some(s => s.code) });
   return json_([]);   // the ranking of the old pages, without a code, is closed
 }
