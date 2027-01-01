@@ -16483,7 +16483,7 @@ function screen(){
   if(/Coming soon/.test(t))return{en,tr:"Yakında",l:["Bu bölüm senin sınıfın için henüz hazır değil.",back]};
   if(/^Mixed Test/.test(t))return{en,tr:"Karışık test",l:["Bitirdiğiniz ünitelerin hepsinden 10 soru gelir.","*Units 1–5*: 1. üniteden 5. üniteye kadar. Sınıfta bitirdiğiniz son üniteyi seç.",back]};
   if(/grade/.test(t))return{en,tr:"Sınıfını seç",l:["*Grade* sınıf demektir. Kaçıncı sınıftaysan ona dokun.",back]};
-  if(/choose|words$/i.test(t)&&menu.querySelector(".row button"))return{en,tr:"Bir konu seç",l:["*Theme* tema, *Unit* ünite demektir.","Derste işlediğiniz konuya dokun.",back]};
+  if(/choose|words$/i.test(t)&&menu.querySelector(".row button"))return{en,tr:"Bir konu seç",l:["*Theme* tema, *Unit* ünite demektir.","Derste işlediğiniz konuya dokun.",...(/🔒/.test(menu.textContent)?["🔒 olan konulara sınıfınız henüz gelmedi."]:[]),back]};
   return null;
 }
 
@@ -16783,14 +16783,16 @@ function grades(mode){
   if(mine)return POOLS[poolKey(mode,mine)].length?pools(poolKey(mode,mine)):show(el("h1","Coming soon"),note("This part is not ready for Grade "+mine+" yet."),backTo(all,2));
   show(el("h1",(mode==="words"?"WordCraft – choose":"Choose")+" your grade"),modes(...openGrades(mode).map(([g,name])=>el("button",name,()=>pools(poolKey(mode,g))))),backTo(()=>user?main():askName(mode),gradeLevel()));
 }
+// A student opens the themes up to the theme of the class (the teacher chooses it on the Teacher page); the later ones are locked. Without a class theme, and for the teacher, all are open.
+const openThemes=list=>{const i=onPath()?list.findIndex(p=>p.id===user.now):-1;return i<0?list.length:i+1};
 // the themes or units of one list in POOLS
 function pools(key){
-  const mode=/^[a-z]+/.exec(key)[0],g=/\d*$/.exec(key)[0]||"6";
-  show(el("h1",mode==="words"?"WordCraft – Grade "+g+" words":g==="8"?"Choose a unit":"Choose a theme"),row(...POOLS[key].map(p=>{const b=el("button",p.name+(p.soon?" (soon)":""),()=>play(mode,p,null,()=>pools(key)));b.disabled=!!p.soon;return b})),...(key==="test8"?[el("button","🎯 Mixed Test",mixed)]:[]),backTo(()=>myGrade()?all():grades(mode),listLevel()));
+  const mode=/^[a-z]+/.exec(key)[0],g=/\d*$/.exec(key)[0]||"6",n=openThemes(POOLS[key]);
+  show(el("h1",mode==="words"?"WordCraft – Grade "+g+" words":g==="8"?"Choose a unit":"Choose a theme"),...(n<POOLS[key].length?[note("🔒 = your class is not there yet.")]:[]),row(...POOLS[key].map((p,i)=>{const b=el("button",(i<n?"":"🔒 ")+p.name+(p.soon?" (soon)":""),()=>play(mode,p,null,()=>pools(key)));b.disabled=!!p.soon||i>=n;return b})),...(key==="test8"&&n>1?[el("button","🎯 Mixed Test",mixed)]:[]),backTo(()=>myGrade()?all():grades(mode),listLevel()));
 }
 // Grade 8: one test with questions of all the units that the class has finished
 function mixed(){
-  show(el("h1","Mixed Test"),note("How many units did you finish?"),row(...POOLS.test8.slice(1).map((_,i)=>el("button","Units 1–"+(i+2),()=>play("test",mixPool(i+2),null,mixed)))),backTo(()=>pools("test8"),listLevel()+1));
+  show(el("h1","Mixed Test"),note("How many units did you finish?"),row(...POOLS.test8.slice(1,openThemes(POOLS.test8)).map((_,i)=>el("button","Units 1–"+(i+2),()=>play("test",mixPool(i+2),null,mixed)))),backTo(()=>pools("test8"),listLevel()+1));
 }
 const mixPool=n=>({id:"G8MIX"+n,name:`Mixed Test – Units 1–${n}`,sheet:`Grade 8 – Mixed Test – Units 1–${n}`});
 const decode=id=>new TextDecoder().decode(Uint8Array.from(atob($(id).textContent.trim()),c=>c.charCodeAt(0)));
@@ -16873,7 +16875,7 @@ function worldDoc(grades){
   }));
   const add=code=>"<script>"+code+"<\/script>",[page,code]=text("f_world").split("\n=====CODE=====\n");
   return'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Enbika – Rule the World</title><style>'+home.match(/@font-face\{[^}]*\}/g).join("")+"</style>"+page.trim()
-    +add(text("icons"))+add("const QUESTIONS="+js(Q)+",GRADES="+js(Object.fromEntries(grades.map(n=>[n,lists[n].map(p=>[p.id,p.name.replace(/^\w+ (\d+) – /,"$1 ")])])))+";")+add(code)+add(text("trhelp"))+add(text("f_back"))+"</body></html>";
+    +add(text("icons"))+add("const QUESTIONS="+js(Q)+",GRADES="+js(Object.fromEntries(grades.map(n=>[n,lists[n].slice(0,openThemes(lists[n])).map(p=>[p.id,p.name.replace(/^\w+ (\d+) – /,"$1 ")])])))+";")+add(code)+add(text("trhelp"))+add(text("f_back"))+"</body></html>";
 }
 // results are kept on the device and re-sent later if there is no internet
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};
@@ -17153,7 +17155,7 @@ function classNow(){
     s.disabled=false;
     if(r.ok){p.data.path=r.path;say.textContent=unit?`Saved. ${c} works on ${s.selectedOptions[0].text} now.`:`Saved. ${c} has no theme. Every student goes on from the own last theme.`}
     else{s.value=p.data.path[c]||"";say.textContent=DESK_ERROR[r.error]||"No connection. Try again.";say.classList.add("no")}});return box};
-  return[el("h3","Where are your classes now?"),mini(...list.map(one)),say,note("My path of the students begins with this theme, and then goes back to the earlier themes that are not finished. It never goes further than your class.")];
+  return[el("h3","Where are your classes now?"),mini(...list.map(one)),say,note("My path of the students begins with this theme, and then goes back to the earlier themes that are not finished. It never goes further than your class. In “All themes” the later themes are locked. If no theme is chosen, all themes are open.")];
 }
 const top3=(title,...b)=>{const d=el("div");d.className="top3";d.append(el("h2",title),...b);b.forEach(x=>{if(x.textContent[0]==="←")x.className="bk"});return d};
 async function deskLoad(){
