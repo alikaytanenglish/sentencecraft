@@ -235,7 +235,7 @@ function doPost(e) {
     if (!list.length) return json_({ error: "setup" });
     const s = find_(list, r.code);
     if (!s) return json_({ error: "code" });
-    if (r.a === "mine") return json_({ ok: true, name: s.name, cls: s.cls, rows: work_([s]), answers: given_(s.id) });   // a student sees only the own results
+    if (r.a === "mine") { const all = rows_(14); return json_({ ok: true, name: s.name, cls: s.cls, rows: work_([s], all), answers: given_(s.id, all) }); }   // a student sees only the own results
     return r.a === "log" ? save_(s, r) : json_(top_(list.filter(x => x.tid === s.tid), s, clean_(r.unit)));
   }
   return json_({ error: "action" });
@@ -295,21 +295,25 @@ function report_(t) {
     rows: work_(list) };
 }
 // the records of these students, without the answers
-function work_(list) {
+function work_(list, all) {
   const ids = {}; list.forEach(s => { ids[s.id] = 1; });
-  return rows_(14).filter(r => ids[r[3]]).map(r => [new Date(r[0]).getTime(), r[3], r[4], r[5], r[6], r[7], r[8], r[9], r[10], r[11], r[12], r[13]]);
+  return (all || rows_(14)).filter(r => ids[r[3]]).map(r => [new Date(r[0]).getTime(), r[3], r[4], r[5], r[6], r[7], r[8], r[9], r[10], r[11], r[12], r[13]]);
 }
 
 function answers_(t, id) {
   return mine_(t).some(s => s.id === id) ? { ok: true, answers: given_(id) } : { error: "student" };
 }
 // every answer of one student
-function given_(id) {
+function given_(id, all) {
   const s = log_(), out = [];
-  rows_(4).forEach((r, i) => { if (r[3] === id) out.push(i + 2); });
-  // rows that follow each other are read together
+  (all || rows_(4)).forEach((r, i) => { if (r[3] === id) out.push(i + 2); });
+  // Every reading takes time: near rows are read together, and there are never more than 10 readings (the smallest gaps are closed first)
   const blocks = [];
   out.forEach(n => { const b = blocks[blocks.length - 1]; if (b && n - b[1] <= 20) b[1] = n; else blocks.push([n, n]); });
+  while (blocks.length > 10) {
+    let k = 1; for (let i = 2; i < blocks.length; i++) if (blocks[i][0] - blocks[i - 1][1] < blocks[k][0] - blocks[k - 1][1]) k = i;
+    blocks[k - 1][1] = blocks[k][1]; blocks.splice(k, 1);
+  }
   const list = [];
   blocks.forEach(b => s.getRange(b[0], 1, b[1] - b[0] + 1, 15).getValues().forEach(r => {
     if (r[3] === id) { let a = []; try { a = JSON.parse(r[14]); } catch (e) {} list.push([new Date(r[0]).getTime(), r[4], r[5], r[13], a]); }
