@@ -77,6 +77,9 @@ button,input{line-height:1.3}
 @media (min-width:700px){#menu{position:relative}#menu .copy{position:absolute;left:0;right:0;bottom:4px;margin:0}}
 .mini button{min-width:0;font-size:1rem;padding:4px 16px;background:#fffdf5;box-shadow:0 3px 0 #16255c}
 #menu .note{max-width:620px;margin:0;font-size:1.25rem;background:#fffdf5;color:#16255c;border:3px solid #16255c;border-radius:14px;padding:6px 16px}#menu .note.bad{background:#ffd9d3}
+/* one step back: the left corner of every menu screen */
+#menu .step{position:absolute;left:14px;top:14px;z-index:2;min-width:0;font-size:1.25rem;padding:4px 18px}#desk .top3 .bk{order:-1;background:#ffd447}
+@media(max-width:700px){#desk .top3 h2{font-size:1.5rem}#menu .step{left:10px;top:10px;font-size:1.05rem;padding:3px 14px}#menu:has(>.step){padding-top:62px}}
 /* teacher page */
 #desk{min-height:100%;max-width:1200px;margin:auto;padding:16px;background:#fffdf5;color:#16255c;font-weight:600;font-size:1.05rem}
 #desk button{min-width:0;font-size:1rem;padding:5px 16px;box-shadow:0 3px 0 #16255c}
@@ -4520,7 +4523,7 @@ function ask(){
   const paint=()=>{v.querySelectorAll(".qz-opts button").forEach(b=>b.classList.toggle("on",x.pick!==null&&+b.dataset.i===x.pick));
     numbers.children[at].classList.toggle("done",x.pick!==null);blank.style.visibility=x.pick===null?"hidden":""};
   v.querySelectorAll(".qz-opts button").forEach(b=>delete b.dataset.right);
-  const back=btn("◀ Back","",()=>go(at-1));back.style.visibility=at?"":"hidden";
+  const back=btn("◀ Previous","",()=>go(at-1));back.style.visibility=at?"":"hidden";
   paint();
   const src=v.querySelector(".qz-src"),inner=QZ.pane();src.replaceWith(inner);inner.firstChild.append(src);
   screen("ask",div("ex-top",time,numbers,QZ.glass(fit),btn("🏁 Finish","ex-end",sure)),
@@ -4572,6 +4575,8 @@ function review(){
       div("ex-foot",VOICE?btn("🔊 Listen","",()=>speak(d.say)):"",turk,at<T.items.length-1?btn("Next ▶","go",()=>go(at+1)):btn("📊 Result","go",()=>result()))));
 }
 // used by the main menu when "⌂ Menu" is tapped
+// the button "← Back" (block f_back)
+window.stepBack=()=>({intro:null,ask:{ask:"Leave this test?\n\nYour answers are saved, but the clock does not stop. To continue, tap “Continue your test”.",go:intro},sure:{go:ask},review:{go:()=>result()}}[scr]??(scr==="intro"?null:{go:intro}));
 window.liveGame=()=>!!(T&&!T.over);window.saveSession=()=>{clearInterval(tick);if(window.liveGame())keep()};
 window.leaveText="Your answers are saved, but the clock does not stop. To continue, open Practice Test with the same name and theme.";
 document.title="Enbika – Practice Test";
@@ -7496,6 +7501,7 @@ function winner(){
 }
 
 // used by the main menu when "⌂ Menu" is tapped
+window.stepBack=()=>A.classList.contains("mb-setup")?null:A.classList.contains("mb-ask")?{go:board}:{go:setup,ask:g?"Leave this game?\n\nIt is saved. To continue it, tap “Continue last game”.":""};
 window.liveGame=()=>!!g;window.saveSession=()=>g&&keep();window.gameName="Mystery Boxes";
 document.title="Enbika – Mystery Boxes";
 // the sound button belongs to the Home page and changes its own sign, so it is redrawn here
@@ -9568,7 +9574,7 @@ function feedback(card,d,n,ok,chosen,next,again,t){
   ok?tone([523,659,784,1047],"triangle",.18):tone([220,160],"sawtooth",.28);
   if(!muted)speak(fill(d,n),650);
 }
-const topBar=(i,n,quit)=>{const b=div("wc-bar",el("i"));b.firstChild.style.width=i/n*100+"%";return div("wc-top",btn("✕","wc-x-btn",quit),b,el("b",Math.min(i+1,n)+" / "+n))};
+const topBar=(i,n)=>{const b=div("wc-bar",el("i"));b.firstChild.style.width=i/n*100+"%";return div("wc-top",b,el("b",Math.min(i+1,n)+" / "+n))};
 
 // ---- Learn: meet 4 words, use them, meet 4 more, then come back to the first ones. Every word is answered in 3 ways.
 function learn(all,name){
@@ -9580,13 +9586,13 @@ function learn(all,name){
     if(i>=q.length)return over();
     const{d,t}=q[i];
     if(t==="card")return show();
-    question(d,t,0,topBar(i,q.length,start),(ok)=>{
+    question(d,t,0,topBar(i,q.length),(ok)=>{
       if(!ok){miss.add(d.w);q.splice(Math.min(q.length,i+4),0,{d,t})}
       else if(t==="build"&&!box(d))put(d,1);
       return!ok},next);
   };
   const show=()=>{const{d}=q[i];
-    screen("new",topBar(i,q.length,start),div("card",how("read","👀 New word"),div("wc-word big",el("span",d.e),el("b",d.w),ear(d.w)),
+    screen("new",topBar(i,q.length),div("card",how("read","👀 New word"),div("wc-word big",el("span",d.e),el("b",d.w),ear(d.w)),
       el("p",d.m,"wc-m"),turk?el("p","🇹🇷 "+d.tr,"wc-also"):"",family(d),marked(d.x),
       div("wc-foot",ear(bare(d.x)),turkBtn(show),btn("Next ▶","go",next))));
     if(!muted)speak(d.w,450)};
@@ -9609,7 +9615,7 @@ function family3(){
   const q=pairs(mix(LIST).sort((a,b)=>!!box(b)-!!box(a)).filter(d=>d.also||d.opp).slice(0,12)),n=q.length,miss=new Set();let i=0;live=true;
   const next=()=>{i++;go()};
   const go=()=>{
-    if(i<q.length){const{d,t}=q[i];return question(d,t,0,topBar(i,q.length,start),ok=>{if(!ok){miss.add(d.w);q.splice(Math.min(q.length,i+4),0,{d,t})}return!ok},next)}
+    if(i<q.length){const{d,t}=q[i];return question(d,t,0,topBar(i,q.length),ok=>{if(!ok){miss.add(d.w);q.splice(Math.min(q.length,i+4),0,{d,t})}return!ok},next)}
     live=false;tone([523,523,784,659,784,1047],"square",.2);const score=Math.round((n-miss.size)/n*100);report("Similar and Opposite",score,[...miss].join(" | "));
     screen("done",div("card",el("h1",`↔ ${n-miss.size} / ${n}`),miss.size?div("wc-list",...LIST.filter(d=>miss.has(d.w)).map(d=>row(d,1))):el("p","No mistakes! 🌟"),
       div("wc-foot mid",btn("↻ Again","",family3),btn("🏠 WordCraft","go",start))))};
@@ -9624,7 +9630,7 @@ function review(ws,real){
   const go=()=>{
     if(i>=q.length)return over();
     const{d,t,first}=q[i];
-    question(d,t,1,topBar(i,q.length,start),ok=>{
+    question(d,t,1,topBar(i,q.length),ok=>{
       if(first){if(ok){good++;if(real)put(d,Math.min(TOP,box(d)+1))}else{bad.push(d.w);put(d,1)}}
       if(!ok)q.splice(Math.min(q.length,i+4),0,{d,t,first:false});
       return!ok},next);
@@ -9647,7 +9653,7 @@ function test(){
       if(i>=q.length)return over();
       const{d,t}=q[i];let used=false;
       const[title,...parts]=ASK[t](d,(ok,w)=>{if(used)return;used=true;tell(d,t,1,ok,t==="mean"&&byWord(w)?byWord(w).m:w);if(!ok)bad.push(d);i++;setTimeout(ask,160)},1);
-      screen("ask",topBar(i,q.length,start),asked(t,title,parts));A.querySelectorAll(".wc-opts button").forEach(b=>delete b.dataset.right);
+      screen("ask",topBar(i,q.length),asked(t,title,parts));A.querySelectorAll(".wc-opts button").forEach(b=>delete b.dataset.right);
     };
     const over=()=>{live=false;const n=q.length,score=Math.round((n-bad.length)/n*100);
       bad.forEach(d=>{if(box(d))P[d.w]=[1,today()]});keep();   // a missed word comes back in today's review
@@ -9659,7 +9665,7 @@ function test(){
     ask();
   };
   screen("intro",div("card",el("h1","📝 Word Test"),el("p",THEME_NAME),el("p",`${TESTN} questions · no help · answers at the end`),el("p","You will see every word of the "+(/^(G5)?T/.test(UNIT_ID)?"theme":"unit")+" in 3 tests."),
-    div("wc-foot mid",btn("← Back","",start),btn("▶ Start","go",go))));
+    div("wc-foot mid",btn("▶ Start","go",go))));
 }
 
 // ---- Match: 6 words and 6 meanings against the clock
@@ -9691,6 +9697,7 @@ function list(){
 }
 
 // used by the main menu when "⌂ Menu" is tapped
+window.stepBack=()=>scr==="start"?null:{go:start,ask:live==="test"?"Stop this test?\n\nIt is not finished, so you will not get a score.":live?"Stop here?\n\nThe words you finished are saved. The other words will wait for you.":scr==="match"?"Stop this game?":""};
 window.liveGame=()=>!!live;window.saveSession=keep;
 window.leaveText="The words you finished are saved. The other words will wait for you.";
 document.title="Enbika – WordCraft";
@@ -15239,6 +15246,12 @@ function quiz(qs,link){
       div("ls-row",miss.length?btn(`🔁 Ask these again (${miss.length})`,"go",()=>quiz(mix(miss),link)):"",...(link?[]:[btn("📝 New quiz","",()=>maker(from)),btn("📖 Book","",()=>cls?start(cls.page,cls.act):start(bookAt||from[0]))]))))};
   ask();
 }
+// most screens of the book have their own way back ("⌂ Home", "⤢ Page", "← …", "✕"), so only the phone's back button uses it there
+window.stepBack=()=>{
+  if(window.QUIZ_LINK)return live?{ask:"Leave this quiz?\n\nYour answers will be lost. You start again with question 1."}:null;
+  if(scr==="home")return null;
+  const b=[...A.querySelectorAll("button")].find(x=>/^(⌂ Home|⤢ |← |✕|📖 Book)/.test(x.textContent));return{own:!!b,go:()=>b?b.click():home()};
+};
 window.liveGame=()=>live;window.leaveText="Your place in the book is saved.";
 document.title="Enbika – Book";
 document.head.append(el("style",`html{font-size:clamp(9px,min(1.2vw,2.15vh),30px)} html body{padding:0;display:block;min-height:100dvh;background-attachment:fixed} main.ls{max-width:none;width:100%;min-height:100dvh;padding:.8rem 1.4rem 4.6rem;display:flex;flex-direction:column;gap:.9rem} .ls-quiz{max-width:105rem!important;margin:auto} .ls button,.ls .ls-a{margin:0;font-size:1.6rem;padding:.35rem 1.2rem;touch-action:manipulation;color:var(--ink)}.ls button:disabled{opacity:.4;cursor:default} .ls .ls-a{display:inline-block;background:#b5ec8c;border:3px solid var(--ink);border-radius:16px;box-shadow:0 5px 0 var(--ink);font-weight:800;text-decoration:none} .ls .on{background:#ffd447;outline:0}.ls .go{background:#ff9a1f} .ls p{margin:0;line-height:1.3}.ls h1{font-size:3rem;margin:0;line-height:1.1}.ls h2{font-size:2rem;margin:0;line-height:1.2} .ls .pic{width:1.25em;height:1.25em;vertical-align:-.28em} .ls .card{width:100%;max-width:88rem;margin:auto;padding:1.4rem 1.8rem 1.8rem;display:flex;flex-direction:column;gap:1.3rem;align-items:center} .ls-row{display:flex;flex-wrap:wrap;gap:1.2rem;justify-content:center;align-items:center;padding-bottom:7px} .ls .ls-note{text-align:center;font-size:1.7rem;font-weight:700}.ls-saved{font-size:1.3rem;font-weight:600} .ls-steps{display:grid;gap:1.1rem;justify-items:center;font-size:1.8rem;font-weight:700} .ls-classes{display:grid;grid-template-columns:repeat(auto-fill,minmax(26rem,1fr));gap:1.3rem;width:100%}.ls-classes:empty{display:none} .ls-class{position:relative;border:3px solid var(--ink);border-radius:20px;padding:.9rem 1rem 1rem;display:grid;gap:.7rem;justify-items:center;background:#dff0ff}.ls-class:nth-child(4n+2){background:#ffe3df}.ls-class:nth-child(4n+3){background:#e6f8d8}.ls-class:nth-child(4n){background:#ece0ff} .ls-class strong{font-size:2.6rem;line-height:1.1}.ls-class small{font-size:1.35rem;font-weight:700}.ls .ls-del{position:absolute;right:.6rem;top:.6rem;font-size:1.1rem;padding:.1rem .7rem;box-shadow:none;background:#fff} .ls-tiles{display:grid;grid-template-columns:repeat(8,1fr);gap:1rem;width:100%}.ls .ls-tiles button{font-size:1.9rem;padding:.7rem .2rem;color:#fff;background:#d9822b}.ls .ls-tiles button:nth-child(6n+2){background:#3f7fd0}.ls .ls-tiles button:nth-child(6n+3){background:#4c9a4a}.ls .ls-tiles button:nth-child(6n+4){background:#8259c9}.ls .ls-tiles button:nth-child(6n+5){background:#cf5480}.ls .ls-tiles button:nth-child(6n){background:#3a938c} .ls .ls-new input{width:18rem}.ls-themes{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem 1rem;width:100%;padding-bottom:7px}.ls-themes.by3{grid-template-columns:repeat(3,1fr)}.ls .ls-themes button{font-size:1.3rem;padding:.3rem .5rem;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}.ls-themes span{font-size:1.15rem}.ls-which button{min-height:3.4rem}.ls-grades{padding-bottom:0}@media(min-width:700px) and (orientation:landscape){.ls .ls-themes.by3 button{flex-direction:row;gap:.5rem;padding:.35rem .4rem}.ls-themes.by3 span::before{content:"· "}.ls-themes{gap:.75rem 1rem}.ls .ls-which button{min-height:2.9rem;font-size:1.5rem;padding:.25rem 1.1rem}.ls-notes{margin-top:-.2rem}main.ls:has(.ls-themes){padding-top:.6rem;padding-bottom:.6rem}.ls-body:has(.ls-themes){padding-top:.8rem;padding-bottom:.6rem}}.ls-notes{display:flex;flex-wrap:wrap;gap:.2rem 2.5rem;justify-content:center}@media(min-width:700px) and (orientation:landscape){.ls-body:has(.ls-themes){gap:.65rem}.ls-body:has(.ls-themes) h1{font-size:2.6rem;margin:0}.ls .ls-new input,.ls .ls-new button{font-size:1.5rem;padding:.4rem 1rem}.ls-classes{grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:.8rem}.ls-class{padding:.4rem .6rem .5rem;gap:.2rem}.ls-class strong{font-size:1.9rem}.ls-class small{font-size:1.1rem}.ls .ls-class .ls-row{gap:.7rem}.ls .ls-class .ls-row button{font-size:1.35rem;padding:.35rem 1rem}.ls-classes:not(:empty)~.ls-tiles button{padding:.35rem .2rem}} .ls-top{display:flex;align-items:center;gap:1rem}.ls .ls-top .how{flex:1;margin:0;font-size:2.1rem;padding:.25rem 1rem;text-transform:none;letter-spacing:0;background:#ffd447} .ls-page{white-space:nowrap;background:#fffdf5;border:3px solid var(--ink);border-radius:12px;padding:.15rem .8rem;font-weight:800;font-size:1.4rem} .ls-foot{display:flex;gap:1.1rem;justify-content:center;align-items:center;padding:0 0 7px}.ls-foot .go{min-width:15rem;font-size:2.1rem!important} .ls-set{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;width:100%;padding-bottom:5px}.ls-set>b{font-size:1.6rem;min-width:10rem;text-align:left}.ls .ls-set button{font-size:1.4rem} .ls-list{display:grid;gap:.6rem;width:100%}.ls-item{width:100%;display:flex;align-items:center;gap:.8rem;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:.4rem .9rem .6rem;text-align:left}.ls-item>div{flex:1;display:grid;min-width:0}.ls-item b{font-size:1.5rem;line-height:1.25}.ls-item small{font-size:1.2rem;font-weight:600}.ls .ls-item button{font-size:1.4rem;padding:.1rem .9rem;box-shadow:0 3px 0 var(--ink)} .ls-stick{position:sticky;bottom:.6rem;z-index:3} .ls input,.ls textarea{font:inherit;font-size:1.7rem;font-weight:800;width:min(100%,60rem);border:3px solid var(--ink);border-radius:14px;padding:.5rem 1rem;color:var(--ink);background:#fff}.ls textarea{font-size:1.3rem;font-weight:600;word-break:break-all;resize:none} .ls-quiz .card{max-width:none;flex:1;justify-content:center;margin:0 0 7px}.ls .qz{--u:1.45rem;grid-template-columns:1.05fr 1fr}.ls .qz.solo{grid-template-columns:1fr;max-width:72rem;margin:auto}.ls .solo .qz-src{display:none}.ls .solo .qz-q{font-size:2.8rem}.ls .solo .qz-opts{grid-template-columns:1fr 1fr} .ls-out{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;justify-content:center;align-items:center;min-height:3.6rem;font-size:1.9rem;font-weight:600}.ls-out b{font-size:2.3rem} .ls-miss{display:grid;gap:.6rem;font-size:1.7rem;font-weight:600;text-align:left;width:100%}.ls-miss p{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:.3rem 1rem}  main.ls-book{height:100dvh;min-height:0;padding:0;gap:0;flex-direction:row;overflow:hidden;align-items:stretch} .bk-side{width:8.5rem;flex:none;display:flex;flex-direction:column;gap:.9rem;padding:.7rem .5rem;align-items:stretch;z-index:3}.bk-side.l{padding-bottom:4.4rem}.bk-side.r{padding-bottom:6rem} .ls .bk-side button{font-size:1.35rem;padding:.4rem .3rem;line-height:1.15}.ls .bk-side .bk-arrow{margin-top:auto;font-size:2.8rem;min-height:7.5rem;background:#8fd0ff} .bk-tools{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.ls .bk-tools button{font-size:1.8rem;height:3.7rem;padding:0;border-radius:12px;box-shadow:0 3px 0 var(--ink)}.ls .bk-tools .bk-col{background:radial-gradient(circle,var(--c) 45%,#fffdf5 48%)} .bk-side select{font:inherit;font-weight:800;font-size:1.15rem;width:100%;border:3px solid var(--ink);border-radius:12px;padding:.5rem .1rem;background:#fffdf5;color:var(--ink)} .bk-info{background:#fffdf5;border:3px solid var(--ink);border-radius:12px;padding:.3rem;text-align:center;font-size:1.3rem;font-weight:700;display:grid;overflow-wrap:break-word;line-height:1.2} .ls .bk-play{font-size:1.35rem;padding:.5rem .3rem;line-height:1.15;text-align:center;box-shadow:0 4px 0 var(--ink)} .bk-stage{flex:1;display:flex;align-items:center;justify-content:center;min-width:0}.bk-stage.col{flex-direction:column} .bk-mid{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}.bk-mid .bk-stage{min-height:0} .bk-sound{flex:none;height:4.3rem;margin:0 .6rem .5rem;display:flex;align-items:center;gap:.8rem;padding:0 .8rem 4px;background:#fffdf5;border:3px solid var(--ink);border-radius:16px}.ls .bk-sound button{font-size:1.5rem;height:3.1rem;padding:0 .9rem;border-radius:12px;box-shadow:0 3px 0 var(--ink);white-space:nowrap}.ls .bk-sound .bk-pp{min-width:5rem;font-size:1.8rem}.ls .bk-sound input{flex:1;width:auto;min-width:0;height:3rem;padding:0;border:0;background:none;accent-color:#ff9a1f;touch-action:none}.bk-time{font-size:1.5rem;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums} .bk-film{position:fixed;inset:0;z-index:50;background:#0b1020;display:flex;flex-direction:column;padding-bottom:3.6rem}.bk-tube{flex:none;height:max(13rem,204px);margin:0 .6rem 1rem;display:flex;justify-content:center;gap:1rem}.bk-tube iframe{height:100%;aspect-ratio:16/9;border:3px solid var(--ink);border-radius:12px;background:#000}.bk-tubeside{display:flex;flex-direction:column;justify-content:center;gap:.4rem;color:#fff;font-size:1.5rem}.bk-tubeside small{font-size:1.1rem}.bk-tubeside div{display:flex;flex-wrap:wrap;gap:.6rem}.bk-tubeside :is(button,a){font-size:1.3rem;padding:.4rem .8rem;margin:0}.bk-film iframe{flex:1;min-height:0;width:100%;border:0}.bk-film video{flex:1;min-height:0;width:100%;object-fit:contain}.bk-filmtop{display:flex;align-items:center;gap:1rem;padding:.6rem 1rem 1rem;color:#fff;font-size:1.8rem}.bk-filmtop .ls-note{flex:1} .bk-page{position:relative;background:#fff;flex:none;container-type:inline-size;box-shadow:0 0 0 2px #16255c55}.bk-pic{position:absolute;inset:0;width:100%;height:100%;user-select:none}.bk-wait{position:absolute;inset:0;display:grid;place-items:center;font-size:2rem;color:#64748b} .bk-view{position:relative;overflow:hidden;border:4px solid var(--ink);border-radius:14px;box-sizing:content-box;background:#fff;flex:none}.bk-view .bk-page{position:absolute;box-shadow:none} .bk-ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.drawing .bk-ink{pointer-events:auto;touch-action:none;cursor:crosshair} .ls .bk-hot{position:absolute;background:none;border:3px solid transparent;border-radius:12px;box-shadow:none;padding:0;min-width:0}.ls .bk-hot:hover,.ls .bk-hot:focus-visible{border-color:#ff9a1f;background:#ff9a1f14}.ls .bk-hot::after{content:"🔍";position:absolute;right:0;top:0;font-size:1.3rem;line-height:1.4;opacity:.6} .bk-ans{position:absolute;transform:translate(-50%,-42%);color:#d60f2b;font-weight:800;font-size:2.2cqw;line-height:1;white-space:nowrap;background:#fffffff0;border-radius:.2em;padding:0 .12em;pointer-events:none}.bk-ans.one{font-size:2.9cqw;background:none}.bk-ans.tick{background:none;font-size:3.4cqw}.bk-ans.left{transform:translate(0,-42%)}.bk-fill{position:absolute;opacity:.38;border-radius:.3cqw;pointer-events:none} .bk-ring{position:absolute;transform:translate(-50%,-50%);border:.35cqw solid #d60f2b;border-radius:50%;pointer-events:none} .bk-line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.bk-line.wide line{stroke-width:2.6;opacity:.38}.bk-line line{stroke:#d60f2b;stroke-width:.4;stroke-linecap:round} .shut{visibility:hidden}.bk-list{display:grid;gap:.7rem;align-content:center;padding:.6rem 1rem;font-size:2.1rem;font-weight:800;color:#d60f2b;text-align:left;background:#fffdf5;border:3px solid var(--ink);border-radius:16px;margin:.7rem 0 0}.bk-list.side{margin:0 0 0 14px}.bk-list[hidden],.bk-list.none{visibility:hidden}.bk-list[hidden]{display:none}.bk-list small{color:#475569;font-size:1.2rem}  main.ls-paper{align-items:center}.sheet{width:min(100%,210mm);background:#fff;color:#000;padding:10mm;border:1px solid #94a3b8;text-align:left;font-size:11pt} .pq-top{display:flex;justify-content:space-between;border-bottom:2px solid #000;padding-bottom:1mm;font-size:13pt}.pq-name{margin:3mm 0 4mm;font-size:10pt;white-space:pre-wrap} .pq-cols{columns:2;column-gap:7mm;column-rule:1px solid #cbd5e1}.pq{break-inside:avoid;margin-bottom:4mm;display:flex;gap:1.5mm}.pq-n{font-size:11pt}.ls .pq .qz{--u:8.6pt;display:block;flex:1;min-width:0;max-width:none;margin:0}.ls .pq .qz-src{margin-bottom:1.5mm}.pq.plain .qz-src{display:none}.ls .pq .qz-q{font-size:10.5pt;margin:0 0 1mm;text-align:left}.ls .pq .qz-opts{display:grid;grid-template-columns:1fr 1fr;gap:.5mm 2mm;margin:0}.pq-o{font-size:10pt;font-weight:600;display:flex;gap:1.2mm;align-items:center;line-height:1.25} .qz-line{min-height:3.2em;font-size:2.4rem;border-bottom:4px dashed var(--ink);display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;align-items:center;padding:.4rem .4rem 1rem;border-radius:12px 12px 0 0}.qz-line.right{background:#d9f5c3}.qz-line.wrong{background:#ffd9d4}.qz-line.none{display:none}.qz-words{display:flex;flex-wrap:wrap;gap:1.1rem;justify-content:center;padding:.6rem 0 7px}.qz-words[hidden]{display:none} .ls .qz-line button,.ls .qz-words button{margin:0;font-size:2.4rem;padding:.6rem 1.6rem}.ls .qz-line button:disabled{opacity:1;color:var(--ink)}.ls .qz-words .gone{visibility:hidden} .ls-left{font-size:1.3rem;font-weight:600}.ls .qz .qz-gap+*{margin-left:0}.pq-line{border-bottom:1px solid #000;height:9mm;margin-right:2mm} .pq-how{display:block;font-size:8.5pt;font-style:italic;color:#475569} .pq-key{columns:2;margin-top:4mm}.pq-key div{display:flex;gap:2mm;margin-bottom:1.5mm;break-inside:avoid} @media print{@page{size:A4;margin:8mm}html{font-size:10px!important}html body{background:#fff!important;min-height:0}.no-print,main~*{display:none!important}main.ls-paper{padding:0;display:block;min-height:0}.sheet{width:auto;border:0;padding:0;break-after:page}.sheet:last-child{break-after:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}} @media(max-width:699px),(orientation:portrait){html{font-size:clamp(9px,2.4vw,16px)}main.ls{padding:.8rem .8rem 5.4rem}.ls-top{flex-wrap:wrap}.ls .ls-top .how{font-size:1.7rem}.ls .qz,.ls .solo .qz-opts{grid-template-columns:1fr}.ls-foot{flex-wrap:wrap}.ls-foot .go{min-width:9rem}.ls-themes,.ls-themes.by3{grid-template-columns:repeat(2,1fr);gap:1.3rem 1rem}.ls-themes.by3 button:first-child{grid-column:1/-1}.ls-tiles{grid-template-columns:repeat(4,1fr)} main.ls-book{flex-direction:column;padding:0 0 3.4rem}.bk-side,.bk-side.l,.bk-side.r{width:100%;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;padding:.4rem;gap:.6rem}.bk-tools{display:flex}.ls .bk-tools button{width:3.7rem}.ls .bk-side .bk-arrow{min-height:0;margin:0;padding:.1rem 1.4rem;font-size:2rem}.bk-side select{width:auto;max-width:14rem}.bk-info{padding:.2rem .8rem}} @media(min-width:900px){.ls-grades{margin-right:2.5rem}}`));
@@ -15883,6 +15896,7 @@ $("#snd").onclick=()=>{quiet=!quiet;$("#snd").replaceChildren(picture(quiet?"�
 $("#full").onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{})};
 $("#snd").replaceChildren(picture("🔊"));
 // used by the main menu of Enbika when "⌂ Menu" is tapped; its button stands in the left corner, so "New game" moves
+window.stepBack=()=>over_.querySelector(".rules,.quit")&&!over_.hidden?{go:()=>over_.querySelector(".card .go").click()}:g?{go:setup,ask:over()?"":"Leave this game?\n\nIt is saved. To continue it, tap “Continue last game”."}:null;
 window.liveGame=()=>!!g&&!over();window.saveSession=()=>save("rtw_game",g);window.gameName="Rule the World";
 document.documentElement.classList.toggle("inside",window.top!==window);
 // for tests: plays a whole game without a screen
@@ -15890,6 +15904,56 @@ window.RTW={sim(n,rounds,p,homes){if(homes)HOMES[n]=homes;g=create(n,rounds,fals
 setup();
 })();
 
+</script>
+<script type="text/plain" id="f_back">
+// ===== BACK: a small button "← Back" on the left corner of the card, across from "Türkçe". One tap = one screen back; "⌂ Menu" stays for the main menu. =====
+// play(), worldDoc() and printDoc() add this block to every section. A section says where "back" goes with window.stepBack():
+//   null = the first screen of the section, so the main page opens the list before it
+//   {go} = open the screen before this one; {ask} = ask first, because something is still running; {again} = open the section again; {own} = this screen has its own button, so no second one
+(()=>{
+const app=document.getElementById("app"),world=document.getElementById("world"),cls=document.getElementById("gameScreen"),paper=document.getElementById("pages");
+// Home Practice has no stepBack of its own, and Class Game keeps its game on the device, so opening it again shows "Continue last game"
+if(!window.stepBack)window.stepBack=
+  cls?()=>cls.classList.contains("hidden")?null:{again:true,ask:window.liveGame()?"Leave this game?\n\nIt is saved. To continue it, tap “Continue last game”.":""}:
+  app?()=>app.querySelector("#t")?{ask:"Stop this game?\n\nThe stars of this game will be lost.",go(){hush();home()}}:/ points$/.test((app.querySelector("h1")||{}).textContent||"")?{go(){hush();home()}}:null:
+  ()=>null;
+const make=c=>{const b=document.createElement("button");b.type="button";b.className="bk-b "+c;b.textContent="← Back";b.onclick=e=>{e.stopPropagation();window.onBack&&window.onBack()};return b};
+const one=(host,c,show=true)=>{let b=host.querySelector(":scope>.bk-b");if(!show){if(b)b.remove();return}if(!b)host.prepend(b=make(c));return b};
+function place(){
+  const s=window.stepBack();
+  if(cls)one(document.querySelector("#mainHeader>div>div"),"in");
+  else if(paper)one(document.getElementById("bar"),"in");
+  else if(app&&app.classList.contains("mb"))one(document.body,"fix");
+  else{
+    if(world)one(document.body,"fix",document.getElementById("over").hidden);
+    document.querySelectorAll(".card:not(.ghost)").forEach(card=>{
+      if(card.closest(".ghost"))return;
+      const b=one(card,"on",!(s&&s.own));if(!b)return;
+      const up=b.offsetHeight/2+1;let y=card.clientTop-up;for(let e=card;e;e=e.offsetParent)y+=e.offsetTop;b.style.top=y<2?2-up-y+"px":"";   // never above the edge of the page
+    });
+  }
+  window.onDepth&&window.onDepth(s&&!s.ask&&!s.go&&!s.again?0:s&&(s.go||s.again)?1:0);
+}
+const css=document.createElement("style");css.textContent=`
+.card{position:relative}
+.bk-b.bk-b.bk-b{all:unset;box-sizing:border-box;height:32px;padding:0 13px;border:3px solid #16255c;border-radius:99px;background:#ffd447;color:#16255c;font:800 17px/26px 'Baloo 2',system-ui,sans-serif;letter-spacing:0;text-transform:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.bk-b.bk-b.on{position:absolute;left:12px;top:-17px;z-index:2}.bk-b.bk-b.fix{position:fixed;left:10px;top:10px;z-index:7}.bk-b.bk-b.in{position:relative;flex:none;align-self:flex-start}#mainHeader .bk-b.bk-b.in{align-self:center}
+.bk-b.bk-b.bk-b:after{content:"";position:absolute;inset:-9px -8px}
+.bk-b.bk-b.bk-b:active{background:#ffe48a}.bk-b.bk-b.bk-b:focus-visible{outline:3px solid #ff9a1f;outline-offset:2px}
+@media(min-width:1200px) and (min-height:650px){.bk-b.bk-b.bk-b{height:40px;padding:0 18px;font-size:21px;line-height:34px}.bk-b.bk-b.on{top:-21px;left:16px}}
+@media(min-width:1700px) and (min-height:900px){.bk-b.bk-b.bk-b{height:52px;padding:0 24px;font-size:28px;line-height:46px}.bk-b.bk-b.on{top:-27px}#mainHeader .bk-b.bk-b.bk-b{height:36px;padding:0 15px;font-size:19px;line-height:30px}}
+@media(max-width:700px),(max-height:500px){.bk-b.bk-b.bk-b{height:28px;padding:0 11px;font-size:15px;line-height:22px}.bk-b.bk-b.on{top:-15px}.bk-b.bk-b.fix{left:6px;top:5px}}
+/* Rule the World and Mystery Boxes: the teams make room for the button */
+@media(min-width:641px){main.mb:not(.mb-draw) .mb-strip{padding-left:130px}}@media(min-width:641px){#scores{padding-left:130px!important}}
+@media(min-width:1700px){#scores{padding-left:170px!important}main.mb:not(.mb-draw) .mb-strip{padding-left:150px}}
+#bar .bk-b.bk-b.bk-b{background:#ffd447}
+@media(max-width:640px){main.mb:not(.mb-setup){padding-top:44px}}
+@media print{.bk-b.bk-b.bk-b{display:none}}
+`;document.head.append(css);
+let wait=0;const soon=()=>{if(!wait)wait=requestAnimationFrame(()=>{wait=0;place()})};
+new MutationObserver(soon).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","class"]});
+window.placeBack=place;place();
+})();
 </script>
 <script id="trhelp">
 // ===== TURKISH HELP: a small button "Türkçe" on the card. It opens what the instruction means and what to do; the questions stay in English. =====
@@ -16297,7 +16361,7 @@ function task(how,card){
     return line(steal&&"*Steal*: önceki takım bilemedi. Doğru cevap verirsen ülke senin olur.",what,CHECK,"*I don't know* / *We don't know*: bilmiyorum, geç.");
   }
   if(/ex-review/.test(mode))return line("Yeşil şık doğru cevaptır, kırmızı şık senin yanlış cevabındır.","Sarı yerler cevabı bulduran kelimelerdir.","Yanlış bir şıkka dokunursan neden yanlış olduğunu görürsün. *Türkçe göster* açıklamayı Türkçe yapar.","*📊 Result*: sonuç sayfasına dön.");
-  if(/ex-ask/.test(mode))return line("Önce yazıyı ya da resmi incele. Sonra soruyu oku ve bir şıkka dokun.","*🔍+* ve *🔍−*: yazıyı büyüt ya da küçült. Uzun soruyu parmağınla ya da sağdaki mavi çubukla kaydır.","Fikrin değişirse başka bir şıkka dokun. *⬜ Leave blank*: soruyu boş bırak.","*Next ▶*: sonraki soru. *◀ Back*: önceki soru.","*🏁 Finish*: testi bitir. Süre durmaz.");
+  if(/ex-ask/.test(mode))return line("Önce yazıyı ya da resmi incele. Sonra soruyu oku ve bir şıkka dokun.","*🔍+* ve *🔍−*: yazıyı büyüt ya da küçült. Uzun soruyu parmağınla ya da sağdaki mavi çubukla kaydır.","Fikrin değişirse başka bir şıkka dokun. *⬜ Leave blank*: soruyu boş bırak.","*Next ▶*: sonraki soru. *◀ Previous*: önceki soru.","*🏁 Finish*: testi bitir. Süre durmaz.");
   if(has(".wc-why"))return answer(has(".wc-why"));
   if(k==="new word")return line("Kelimeyi, anlamını ve örnek cümleyi oku. 🔊 düğmesiyle dinle.","*≈ Similar*: yakın anlamlısı. *↔ Opposite*: zıt anlamlısı.","*Türkçe göster*: kelimenin Türkçesini aç.","*Next ▶*: sonraki kelimeye geç.");
   if(k===key("Match the words and the meanings"))return line("Bir kelimeye, sonra onun anlamına dokun. Doğruysa ikisi de yeşil olur.","Hepsini en kısa sürede bitirmeye çalış.",CARRY);
@@ -16580,23 +16644,41 @@ const row=(...k)=>{const d=el("div");d.className="row";d.append(...k);return d};
 // soft changes between the menu screens and the games
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const fade=(e,a,b,ms,y=0,delay=0)=>e.animate?e.animate([{opacity:a,transform:y&&!calm?`translateY(${y}px)`:"none"},{opacity:b,transform:"none"}],{duration:ms,delay,easing:"ease-out",fill:"backwards"}):null;
-// The back button of the phone: from a game or a list it goes to the menu, and only from the menu it leaves the site.
-// Away from the menu there is one extra step in the history; "back" takes that step and we open the menu.
-let stepping=0;
-const away=()=>{if(!(history.state&&history.state.away))history.pushState({away:1},"")};
-const atBase=()=>{if(history.state&&history.state.away&&!(Date.now()-stepping<1000)){stepping=Date.now();history.back()}};
+// ---- ONE STEP BACK: the button "← Back" and the back button of the phone do the same: game -> first screen of the section -> themes -> grades -> main menu. Only from the main menu the phone leaves the site.
+// Every step has its own place in the history; "want" is the number of steps from the main menu to the screen that is open now.
+let want=0,stepping=0,level=0,leaveTo=null,lastPlay=null;
+const depth=()=>+(history.state&&history.state.away)||0;
+function steps(n){
+  want=n;if(Date.now()-stepping<1000)return;   // our own step is still on its way; popstate looks at "want" again
+  let d=depth();if(d>n){stepping=Date.now();return history.go(n-d)}
+  while(d<n)history.pushState({away:++d},"");
+}
 addEventListener("popstate",()=>{
-  if(Date.now()-stepping<1000){stepping=0;return}   // our own step back
-  if(history.state&&history.state.away)return atBase();   // "forward" opens nothing
-  if(!$("back").hidden){if(!leave())away();return}
-  if(!$("desk").hidden)return deskClose();
-  if(!$("menu").querySelector("#logo"))QUIZ?quizStart():main();
+  if(Date.now()-stepping<1000){stepping=0;return steps(want)}
+  if(depth()<want)back();   // "forward" opens nothing
+  steps(want);
 });
+function back(){
+  if(!$("back").hidden)return gameBack();
+  if(!$("desk").hidden){const b=[...$("desk").querySelectorAll(".top3 button:enabled")].find(x=>x.textContent[0]==="←");return b?b.click():deskClose()}
+  const b=$("menu").querySelector(".step");if(b)b.click();
+}
+function gameBack(){
+  const w=$("game").contentWindow,s=w.stepBack&&w.stepBack(),live=!!(w.liveGame&&w.liveGame());
+  if(s&&s.ask&&!confirm(s.ask))return;
+  if(live&&w.saveSession&&!(s&&s.own))w.saveSession();
+  if(s&&s.again){newFrame();return play(...lastPlay)}
+  if(s&&s.go){s.go();if(s.ask)flush(null,true);return}   // stopped in the middle: the work so far goes to the teacher's results
+  flush();cur=null;forget("sc_cur");leaveTo();
+}
+// a new, empty frame: an emptied one would leave steps in the history, and "back" would walk through old games
+function newFrame(){const f=$("game"),n=f.cloneNode(false);n.removeAttribute("srcdoc");n.hidden=true;n.style.opacity="";f.replaceWith(n)}
+// the way back of a menu screen, in the left corner; n = steps from the main menu to this screen
+const backTo=(fn,n=1)=>{const b=el("button","← Back",fn);b.className="step";b.n=n;return b};
 function show(...k){
-  QUIZ||k.some(e=>e.id==="logo"||e.querySelector&&e.querySelector("#logo"))?atBase():away();
+  const s=k.find(e=>e.className==="step");steps(level=s?s.n:0);if(s)k=[s,...k.filter(e=>e!==s)];
   tapLock=Date.now()+500;$("back").hidden=true;$("back").style.transform="";
-  const m=$("menu"),f=$("game"),close=()=>{   // a new, empty frame: an emptied one would leave steps in the history, and "back" would walk through old games
-    const n=f.cloneNode(false);n.removeAttribute("srcdoc");n.hidden=true;n.style.opacity="";f.replaceWith(n)};
+  const m=$("menu"),f=$("game"),close=()=>{if($("game")===f)newFrame()};
   m.replaceChildren(...k);m.hidden=false;m.style.opacity="";
   if(f.hidden||!f.animate)close();
   else{f.style.opacity=0;fade(f,1,0,280);setTimeout(close,280)}
@@ -16613,7 +16695,7 @@ function askName(mode){
   const i=el("input");i.placeholder="First name + initial (Ali K.)";i.maxLength=20;i.value=player;
   const go=()=>{player=i.value.trim();if(player)grades(mode);else i.focus()};
   i.onkeydown=e=>{if(e.key==="Enter")go()};
-  show(el("h1","What is your name?"),i,el("button","Join ▶",go),el("button","← Back",main));i.focus();
+  show(el("h1","What is your name?"),i,el("button","Join ▶",go),backTo(main));i.focus();
 }
 // a student sees only the grade of the own class: "6A" -> "6". Teachers, and classes that do not say a grade of the game, get "" and choose.
 function myGrade(){
@@ -16622,19 +16704,20 @@ function myGrade(){
   return g.length===1?g[0]:"";
 }
 // mode: home, test or words
+const gradeLevel=()=>user?1:2,listLevel=()=>myGrade()?1:gradeLevel()+1;
 function grades(mode){
   const mine=myGrade();
-  if(mine)return POOLS[poolKey(mode,mine)].length?pools(poolKey(mode,mine)):show(el("h1","Coming soon"),note("This part is not ready for Grade "+mine+" yet."),el("button","← Back",main));
-  show(el("h1",(mode==="words"?"WordCraft – choose":"Choose")+" your grade"),modes(...openGrades(mode).map(([g,name])=>el("button",name,()=>pools(poolKey(mode,g))))),el("button","← Back",()=>user?main():askName(mode)));
+  if(mine)return POOLS[poolKey(mode,mine)].length?pools(poolKey(mode,mine)):show(el("h1","Coming soon"),note("This part is not ready for Grade "+mine+" yet."),backTo(main));
+  show(el("h1",(mode==="words"?"WordCraft – choose":"Choose")+" your grade"),modes(...openGrades(mode).map(([g,name])=>el("button",name,()=>pools(poolKey(mode,g))))),backTo(()=>user?main():askName(mode),gradeLevel()));
 }
 // the themes or units of one list in POOLS
 function pools(key){
   const mode=/^[a-z]+/.exec(key)[0],g=/\d*$/.exec(key)[0]||"6";
-  show(el("h1",mode==="words"?"WordCraft – Grade "+g+" words":g==="8"?"Choose a unit":"Choose a theme"),row(...POOLS[key].map(p=>{const b=el("button",p.name+(p.soon?" (soon)":""),()=>play(mode,p));b.disabled=!!p.soon;return b})),...(key==="test8"?[el("button","🎯 Mixed Test",mixed)]:[]),el("button","← Back",()=>myGrade()?main():grades(mode)));
+  show(el("h1",mode==="words"?"WordCraft – Grade "+g+" words":g==="8"?"Choose a unit":"Choose a theme"),row(...POOLS[key].map(p=>{const b=el("button",p.name+(p.soon?" (soon)":""),()=>play(mode,p,null,()=>pools(key)));b.disabled=!!p.soon;return b})),...(key==="test8"?[el("button","🎯 Mixed Test",mixed)]:[]),backTo(()=>myGrade()?main():grades(mode),listLevel()));
 }
 // Grade 8: one test with questions of all the units that the class has finished
 function mixed(){
-  show(el("h1","Mixed Test"),note("How many units did you finish?"),row(...POOLS.test8.slice(1).map((_,i)=>el("button","Units 1–"+(i+2),()=>play("test",mixPool(i+2))))),el("button","← Back",()=>pools("test8")));
+  show(el("h1","Mixed Test"),note("How many units did you finish?"),row(...POOLS.test8.slice(1).map((_,i)=>el("button","Units 1–"+(i+2),()=>play("test",mixPool(i+2),null,mixed)))),backTo(()=>pools("test8"),listLevel()+1));
 }
 const mixPool=n=>({id:"G8MIX"+n,name:`Mixed Test – Units 1–${n}`,sheet:`Grade 8 – Mixed Test – Units 1–${n}`});
 const decode=id=>new TextDecoder().decode(Uint8Array.from(atob($(id).textContent.trim()),c=>c.charCodeAt(0)));
@@ -16644,8 +16727,9 @@ function ownBest(w){
   try{if(user&&user.role==="student"&&localStorage.getItem(old)!==null){if(localStorage.getItem(own)===null)localStorage.setItem(own,localStorage.getItem(old));localStorage.removeItem(old)}}catch(e){}
   w.eval("BEST="+JSON.stringify(own)+";home()");
 }
-function play(mode,pool,keys){   // keys: Home Practice with only these questions (My progress)
-  const f=$("game");
+function play(mode,pool,keys,up=QUIZ?quizStart:main){   // keys: Home Practice with only these questions (My progress); up: opens the screen before this section
+  const f=$("game"),base=mode==="quiz"||DIRECT(mode)?1:level+1;
+  lastPlay=[mode,pool,keys,up];leaveTo=up;
   f.onload=()=>{
     const w=f.contentWindow,d=f.contentDocument;
     const name=pool&&(pool.sheet||pool.name);
@@ -16664,14 +16748,15 @@ function play(mode,pool,keys){   // keys: Home Practice with only these question
       w.onWorld=t=>finished("","",t);
     }
     follow(w,d,mode);
+    w.onBack=back;w.onDepth=n=>{if(w===$("game").contentWindow&&!$("back").hidden)steps(base+n)};
     if(w.testDone)w.onTest(w.testDone);
     f.onload=null;
     // the menu stays until the game is ready, then the menu fades out and the game fades in
     const m=$("menu");m.style.opacity=0;fade(m,1,0,200);
-    f.style.opacity="";fade(f,0,1,380,0,120);$("back").hidden=false;
+    f.style.opacity="";fade(f,0,1,380,0,120);$("back").hidden=false;if(w.placeBack)w.placeBack();
     setTimeout(()=>{if(!$("back").hidden)m.hidden=true},500);
   };
-  away();f.style.opacity=0;f.hidden=false;
+  steps(base);f.style.opacity=0;f.hidden=false;
   // Mystery Boxes and Practice Test run on top of the Home page, so all of them use the same questions and voice
   const extra={words:()=>`const PLAYER=${JSON.stringify(player).replace(/</g,"\\u003c")},UNIT_ID=${JSON.stringify(pool.id)},THEME_NAME=${JSON.stringify(pool.name)};`+$("icons").textContent+$("f_words").textContent,
     box:()=>"const THEMES="+JSON.stringify({5:POOLS.home5,6:POOLS.home})+";"+$("icons").textContent+$("f_test5").textContent+$("f_g5").textContent+$("f_box").textContent,
@@ -16679,9 +16764,9 @@ function play(mode,pool,keys){   // keys: Home Practice with only these question
     lesson:()=>{const w=$("f_words").textContent,js=x=>JSON.stringify(x).replace(/</g,"\\u003c"),linked=mode==="quiz";return`Object.assign(window,${js({QUIZ_LINK:linked?QUIZ:"",QUIZ_NAME:linked?player:"",QUIZ_SIGNED:!!(user&&user.role==="student"),QUIZ_CODES:!TRIAL&&!!user&&user.role==="teacher",PLACE_ID:user&&user.tid||""})});const THEMES=${js({5:POOLS.home5,6:POOLS.home,8:POOLS.home8})};const WORDS_ALL=()=>({${w.slice(w.indexOf("const SETS={")+12,w.indexOf("\n}[UNIT_ID]"))}\n});`+$("icons").textContent+$("f_test5").textContent+$("f_g5").textContent+$("f_lesson").textContent},
     test:()=>`const PLAYER=${JSON.stringify(player).replace(/</g,"\\u003c")},TEST_ID=${JSON.stringify(pool.id)},THEME_NAME=${JSON.stringify(pool.name)};`+$("f_sol").textContent+(pool.id[0]==="G"?$(pool.id.startsWith("G5")?"f_test5":"f_lgs").textContent:"")+$("f_test").textContent}[mode==="quiz"?"lesson":mode];
   const add=code=>"<script>"+code+"<\/script>";
-  const teams=()=>add($("icons").textContent+"watchTeams();");
-  f.srcdoc=mode==="print"?printDoc():mode==="world"?worldDoc(myGrade()?[myGrade()]:GRADES.map(x=>x[0])):mode==="class"?decode("f_class")+teams():decode("f_home")+add($("f_quiz").textContent)+(extra?add(extra()):"")
-    +(mode==="home"&&pool.id[0]==="G"?add(`const UNIT_NAME=${JSON.stringify(pool.name)};`+(pool.id.startsWith("G5")?$("f_test5").textContent+$("f_g5").textContent:$("f_sol").textContent+$("f_lgs").textContent+$("f_home8").textContent)):"")+(mode==="home"?teams():"")+(mode==="box"||mode==="lesson"?"":add($("trhelp").textContent));
+  const teams=()=>add($("icons").textContent+"watchTeams();"),step=add($("f_back").textContent);
+  f.srcdoc=mode==="print"?printDoc():mode==="world"?worldDoc(myGrade()?[myGrade()]:GRADES.map(x=>x[0])):mode==="class"?decode("f_class")+teams()+step:decode("f_home")+add($("f_quiz").textContent)+(extra?add(extra()):"")
+    +(mode==="home"&&pool.id[0]==="G"?add(`const UNIT_NAME=${JSON.stringify(pool.name)};`+(pool.id.startsWith("G5")?$("f_test5").textContent+$("f_g5").textContent:$("f_sol").textContent+$("f_lgs").textContent+$("f_home8").textContent)):"")+(mode==="home"?teams():"")+(mode==="box"||mode==="lesson"?"":add($("trhelp").textContent))+step;
 }
 // Small screens: on a long page the Menu button stands at the end of the page, like the sound button, so it never covers an answer.
 function follow(w,d,mode){
@@ -16696,7 +16781,7 @@ function printDoc(){
   const words=w.slice(w.indexOf("const SETS={")+12,w.indexOf("\n}[UNIT_ID]"));   // only the word lists of WordCraft
   return'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Print</title></head><body>'
     +add('var ask,A,S,THEME,SOL={KEY:{},en:{},tr:{}},el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x||"";if(c)e.className=c;return e};const LISTS='+js({test:lists("test"),words:lists("words")})+",WORDS_CODE="+js(words)+";")
-    +add($("f_quiz").textContent)+add($("f_test5").textContent)+add($("f_lgs").textContent)+add($("f_print").textContent)+"</body></html>";
+    +add($("f_quiz").textContent)+add($("f_test5").textContent)+add($("f_lgs").textContent)+add($("f_print").textContent)+add($("f_back").textContent)+"</body></html>";
 }
 // RULE THE WORLD (block f_world): its own page, like Class Game. The questions come from the other blocks, so a change there arrives here by itself.
 // w = words [word, meaning, gap sentence, wrong words], g = fill in, o = put in order, b = find the mistake (not in Grade 8), p = choose (Grade 8, sentences with a gap only)
@@ -16714,7 +16799,7 @@ function worldDoc(grades){
   }));
   const add=code=>"<script>"+code+"<\/script>",[page,code]=text("f_world").split("\n=====CODE=====\n");
   return'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Enbika – Rule the World</title><style>'+home.match(/@font-face\{[^}]*\}/g).join("")+"</style>"+page.trim()
-    +add(text("icons"))+add("const QUESTIONS="+js(Q)+",GRADES="+js(Object.fromEntries(grades.map(n=>[n,lists[n].map(p=>[p.id,p.name.replace(/^\w+ (\d+) – /,"$1 ")])])))+";")+add(code)+add(text("trhelp"))+"</body></html>";
+    +add(text("icons"))+add("const QUESTIONS="+js(Q)+",GRADES="+js(Object.fromEntries(grades.map(n=>[n,lists[n].map(p=>[p.id,p.name.replace(/^\w+ (\d+) – /,"$1 ")])])))+";")+add(code)+add(text("trhelp"))+add(text("f_back"))+"</body></html>";
 }
 // results are kept on the device and re-sent later if there is no internet
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};
@@ -16770,10 +16855,10 @@ let asked=0;
 async function enter(mode){
   const mine=++asked;
   if(user&&(user.role==="teacher"||!LOCKED[mode]))return go(mode);
-  show(el("h1","One moment…"),el("button","← Back",main));
+  show(el("h1","One moment…"),backTo(main));
   const s=await status();if(mine!==asked)return;   // "Back" was tapped while waiting
   if(s==="old")return DIRECT(mode)?play(mode):askName(mode);
-  if(s==="offline")return show(el("h1","No connection"),note("The game needs the internet to check your code."),el("button","↻ Try again",()=>enter(mode)),el("button","← Back",main));
+  if(s==="offline")return show(el("h1","No connection"),note("The game needs the internet to check your code."),el("button","↻ Try again",()=>enter(mode)),backTo(main));
   askCode(LOCKED[mode]?LOCKED[mode]+" is for the teacher":"What is your code?",LOCKED[mode]?"Write the teacher code.":"Write the code that your teacher gave you.",LOCKED[mode]?"password":"text",async code=>{
     const r=await api({a:"login",code});
     if(r.error==="setup")return"The student list is not ready. Tell your teacher.";
@@ -16794,7 +16879,7 @@ function askCode(title,text,type,check,only){   // only: no way back to the menu
     ok.disabled=false;msg.textContent=wrong;msg.classList.add("bad");i.select();
   };
   ok.onclick=send;i.onkeydown=e=>{if(e.key==="Enter")send()};
-  show(el("h1",title),msg,i,ok,...(only?[]:[el("button","← Back",main)]));i.focus();
+  show(el("h1",title),msg,i,ok,...(only?[]:[backTo(main)]));i.focus();
 }
 function signIn(r,code){
   user={role:r.role,name:r.name,cls:r.cls||""};if(r.key)user.key=r.key;if(r.tid)user.tid=r.tid;   // key: opens only the teacher's place in the book
@@ -16909,7 +16994,7 @@ function works(data){
     if(w.done){w.result=w.mode==="home"||w.mode==="world"?pct(w.right,w.right+w.wrong)||0:w.score;const k=w.id+w.name;w.nth=tries[k]=(tries[k]||0)+1}});
   return{parts,list};
 }
-function deskShow(...k){away();$("menu").hidden=true;$("desk").hidden=false;$("desk").replaceChildren(...k);scrollTo(0,0)}
+function deskShow(...k){if(!$("game").hidden){$("back").hidden=true;newFrame()}steps(level=desk&&k.some(e=>e.className==="top3"&&e.querySelector(".bk"))?2:1);$("menu").hidden=true;$("desk").hidden=false;$("desk").replaceChildren(...k);scrollTo(0,0)}
 function deskHide(){desk=null;$("desk").hidden=true;$("desk").replaceChildren()}
 function deskClose(){deskHide();main()}
 // rows: {cells:[…], sort:[…], open}
@@ -16956,7 +17041,7 @@ function deskList(y=0){
   const k=desk.sort,dir=desk.down?-1:1;
   rows.sort((a,b)=>{const x=a.v[k]??-1,y=b.v[k]??-1;return dir*(typeof x==="string"?x.localeCompare(y,"tr"):x-y)||a.v[0].localeCompare(b.v[0],"tr")});
   const classes=[...new Set(data.students.map(s=>s[2]))].sort(),active=rows.filter(r=>r.v[5]).length;
-  deskShow(top3("Teacher page"+(data.classes?" · "+data.name:""),...(data.classes?[el("button","My classes and codes",()=>deskClasses())]:[]),...(data.staff?[el("button","Teachers",()=>deskStaff())]:[]),el("button","Print tests and words",()=>{deskHide();play("print")}),el("button","↻ Refresh",deskLoad),el("button","⌂ Menu",deskClose)),
+  deskShow(top3("Teacher page"+(data.classes?" · "+data.name:""),...(data.classes?[el("button","My classes and codes",()=>deskClasses())]:[]),...(data.staff?[el("button","Teachers",()=>deskStaff())]:[]),el("button","Print tests and words",()=>{const p=desk;deskHide();play("print",null,null,()=>{desk=p;deskList()})}),el("button","↻ Refresh",deskLoad),el("button","⌂ Menu",deskClose)),
     mini(pickBox("Class",[["","All"],...classes.map(c=>[c,c])],cls,v=>{desk.cls=v;deskList(scrollY)})),
     ...topWeek(all),
     el("h3","All students"),mini(pickBox("Time",[[1,"Today"],[7,"Last 7 days"],[30,"Last 30 days"],[0,"All time"]],days,v=>{desk.days=+v;deskList(scrollY)})),
@@ -16966,7 +17051,7 @@ function deskList(y=0){
     note("First try = the average of the first finished tries. Later tries = the average of the second, third… tries. A big difference can mean that the student learned, or remembered the answers."));
   scrollTo(0,y);
 }
-const top3=(title,...b)=>{const d=el("div");d.className="top3";d.append(el("h2",title),...b);return d};
+const top3=(title,...b)=>{const d=el("div");d.className="top3";d.append(el("h2",title),...b);b.forEach(x=>{if(x.textContent[0]==="←")x.className="bk"});return d};
 async function deskLoad(){
   const p=desk;deskShow(el("p","Loading…"),el("button","⌂ Menu",deskClose));
   const r=await api({a:"report",code:p.code}).catch(()=>({}));if(desk!==p)return;
@@ -17112,7 +17197,7 @@ async function progress(parent){
     if(!r.ok||r.role!=="student")return mineTr?"Bu kod doğru değil. Yeniden bakın.":"This code is not right. Look at it again.";
     signIn(r,code);progress();
   });
-  const me=++asked,T=(en,tr)=>mineTr?tr:en,head=()=>top3(T("My progress","Çalışma sonuçları"),el("button",mineTr?"English":"Türkçe",()=>{mineTr=!mineTr;write("sc_mine_tr",mineTr);draw()}),el("button",T("⌂ Menu","⌂ Ana sayfa"),deskClose));
+  const me=++asked,T=(en,tr)=>mineTr?tr:en,head=()=>top3(T("My progress","Çalışma sonuçları"),el("button",mineTr?"English":"Türkçe",()=>{mineTr=!mineTr;write("sc_mine_tr",mineTr);draw()}),el("button",T("← Back","← Geri"),deskClose));
   let data=null,state="wait",draw=()=>{
     $("desk").lang=mineTr?"tr":"en";
     if(!data)return deskShow(head(),el("p",state==="wait"?T("Loading…","Yükleniyor…"):state==="old"?T("This page is not ready yet. Your teacher will open it soon.","Bu sayfa henüz hazır değil. Öğretmen yakında açacak."):T("No connection.","Bağlantı yok.")),...(state==="off"?[el("button",T("↻ Try again","↻ Yeniden dene"),()=>progress())]:[]));
@@ -17137,7 +17222,7 @@ function mineShow(data,T,head){
     const x=qs.get(k)||{};Object.assign(x,{q,mode,unit,t,ok,u,key:u&&id?"quiz:"+key.replace(/^quiz:/,""):key});if(ok!==1){x.given=given;x.good=good}qs.set(k,x)})});
   const miss=[...qs.values()].filter(x=>x.ok!==1&&!(x.mode==="world"&&x.ok<0)).sort((a,b)=>b.t-a.t),by=new Map();
   miss.forEach(x=>{if(x.u){const e=by.get(x.u.p.id)||{...x.u,keys:[]};e.keys.push(x.key);by.set(x.u.p.id,e)}});
-  const again=[...by.values()].sort((a,b)=>b.keys.length-a.keys.length),go=(mode,u,keys)=>{deskHide();u?play(mode,POOLS[poolKey(mode,u.g)].find(x=>x.id===u.p.id),keys):grades(mode)};
+  const again=[...by.values()].sort((a,b)=>b.keys.length-a.keys.length),go=(mode,u,keys)=>{deskHide();u?play(mode,POOLS[poolKey(mode,u.g)].find(x=>x.id===u.p.id),keys,()=>progress()):grades(mode)};
   // what to do next: words, then Home Practice, then a test, then the mistakes of the theme of the last work
   const last=[...list].reverse().map(x=>unitOf(x.unit)).find(Boolean),in_=m=>last&&list.some(x=>x.mode===m&&x.unit===(last.p.sheet||last.p.name)&&(x.done||m==="words")),bad=last&&by.get(last.p.id),name=last&&last.p.name;
   const[say,label,act]=!last?[T("Learn the words of the theme that you have at school now.","Okulda işlediğiniz temanın kelimeleriyle başla."),"WordCraft",()=>go("words")]
