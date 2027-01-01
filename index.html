@@ -4677,6 +4677,7 @@ intro();
 // ===== GRADE 8 HOME PRACTICE: Units 1-9. Runs on top of the Home Practice page; loaded only for Grade 8. No "find the mistake" here. =====
 // o = put in order: words of the sentence, "_" keeps words together, "|" separates other correct orders.
 // p = choose: [text, right answer, two wrong ones, hint, instruction]. "\n" separates the reading part from its question.
+// g = fill in (Mystery Boxes): "sentence with the [answer] in brackets|three wrong options"; the sentence is always one of the "o" sentences.
 // Voice: voice-themeG8U<unit>.dat. After a change, record the new sentences with ses_kiti.zip.
 (()=>{
 const BANK8={
@@ -4810,6 +4811,30 @@ G8U1:{o:[
 ["Selim says: “The film starts at eight. Let's meet half an hour before.”\nWhat time are they meeting?", "at half past seven", "at eight o'clock", "at half past eight", "before", "Read and answer"],
 ["Tarık says: “Berk always listens to me and gives me good advice.”\nWhy does Tarık like Berk?", "He is helpful.", "He is rich.", "He is famous.", "good advice", "Read and answer"],
 ["Zeynep says: “I promised to help my brother, so I can't go out.”\nWhat is Zeynep doing?", "keeping her promise", "breaking her promise", "asking for help", "She helps him.", "Read and answer"]
+],g:[
+"Would you like [to come] over tonight|coming|come|came",
+"Would you like to [join] our picnic|joining|joins|joined",
+"How about [going] to the cinema on Saturday|go|to go|goes",
+"What about [having] a slumber party at my house|have|to have|has",
+"Do you want to go [for] a walk with me|on|at|in",
+"[Are] you busy tomorrow evening|Do|Is|Does",
+"[Why] can't you come to my party|Who|What|Which",
+"What time [shall] we meet|are|have|is",
+"Would you like [some] orange juice|a|many|an",
+"Which friend do you trust the [most]|more|much|many",
+"I'd love to [but] I'm really busy|so|because|or",
+"I can't join you [because] I have to study|but|so|or",
+"I'm afraid I can't because I'm [visiting] my aunt|visit|visits|visited",
+"I'll be there [at] seven o'clock|on|in|to",
+"True friends always [support] each other|refuse|argue|forget",
+"You can always count [on] me|at|with|for",
+"I get on well [with] my classmates|on|at|from",
+"We have a lot [in] common|on|at|with",
+"A reliable friend never [tells] your secrets|keeps|tell|telling",
+"My best friend always [keeps] his promises|takes|keep|keeping",
+"She [backs] me up when I have a problem|back|backing|to back",
+"We [share] the same interests|shares|sharing|to share",
+"I trust him because he is [honest]|selfish|rude|jealous"
 ]},
 // ---- Unit 2: Teen Life
 G8U2:{o:[
@@ -4936,6 +4961,32 @@ G8U2:{o:[
 ["Merve says: “My brother loves metal music, but it's too loud for me.”\nWhat does Merve think about metal music?", "It is noisy.", "It is relaxing.", "It is terrific.", "loud", "Read and answer"],
 ["Berk says: “When the weather is bad, we play chess at home.”\nWhen do they play chess?", "on a rainy day", "on a sunny day", "every day", "bad weather", "Read and answer"],
 ["Elif says: “I have a guitar lesson on Mondays and a drum lesson on Fridays.”\nHow many music lessons does Elif have in a week?", "two", "one", "three", "guitar and drums", "Read and answer"]
+],g:[
+"What do you usually [do] after school|does|doing|did",
+"How [often] do you hang out with your friends|many|old|tall",
+"What type [of] music do you like|for|in|at",
+"Do you prefer [reading] or watching TV|read|reads|to reading",
+"[Why] do you like jazz|Who|Which|How many",
+"Which sport do you [prefer]|prefers|preferring|to prefer",
+"Are you interested [in] fashion|on|of|at",
+"What do you [think] about rock music|thinks|thinking|thought",
+"How many [times] do you train in a week|time|hour|often",
+"Does your sister [like] romantic films|likes|liking|to like",
+"I'm keen [on] camping|of|in|at",
+"She is fond [of] reading detective stories|on|in|at",
+"I can't stand [listening] to loud music|listen|listens|listened",
+"I prefer tea [to] coffee|from|of|than",
+"I prefer [staying] at home at weekends|stay|stays|stayed",
+"He is crazy [about] computer games|on|in|of",
+"Teenagers often hang [out] at shopping centres|on|of|in",
+"We rarely [go] to the theatre|goes|going|to go",
+"I seldom argue [with] my parents|at|of|on",
+"He goes to the gym [twice] a week|two|second|two time",
+"She [wears] casual clothes every day|wear|wearing|to wear",
+"I'm not [interested] in classical music|interesting|interest|interests",
+"Watching documentaries [is] really educational|are|am|be",
+"I listen to music [because] it is relaxing|but|so|or",
+"My brother sometimes [stays] up late at weekends|stay|staying|to stay"
 ]},
 // ---- Unit 3: In the Kitchen
 G8U3:{o:[
@@ -5065,6 +5116,33 @@ G8U3:{o:[
 ["Zeynep says: “I usually eat fried fish, but the doctor says less oil. Tonight I'm grilling it.”\nHow is Zeynep cooking the fish tonight?", "She's grilling it.", "She's frying it.", "She's boiling it.", "tonight", "Read and answer"],
 ["Harun says: “It's cold, sweet and white. Children love it in summer.”\nWhat is Harun talking about?", "ice cream", "soup", "cheese", "cold and sweet", "Read and answer"],
 ["Melis says: “Put the dough in the fridge for one hour. It's two o'clock now.”\nWhen can we use the dough?", "at three o'clock", "at one o'clock", "at two o'clock", "one hour later", "Read and answer"]
+],g:[
+"How do you [make] an omelette|makes|making|made",
+"How long does it [take] to cook rice|takes|took|taking",
+"What [are] the ingredients of this soup|is|do|does",
+"Do you prefer baked [or] fried potatoes|but|so|because",
+"Can you [give] me the recipe|gives|giving|to give",
+"Should I [add] some salt|adds|adding|to add",
+"How [much] sugar do we need|many|often|long",
+"Which kitchen tool do you [need]|needs|needing|to need",
+"What should we do [first]|one|once|last week",
+"Do you know [how] to make baklava|who|which|why",
+"Would you like some [more] dessert|many|most|much",
+"First [peel] and slice the potatoes|pour|drink|melt",
+"Then [add] some salt and pepper|peel|slice|bake",
+"Next [pour] the milk into the bowl|chop|peel|slice",
+"After that [mix] the flour and the eggs|mixes|mixing|mixed",
+"[Melt] the butter in a pan|Peel|Squeeze|Drink",
+"Put the cake [in] the oven|of|to|at",
+"[Preheat] the oven to 180 degrees|Slice|Pour|Peel",
+"Bake it [for] forty minutes|at|on|since",
+"[Boil] the eggs for ten minutes|Grate|Pour|Melt",
+"Grate some [cheese] over the pasta|milk|oil|water",
+"I prefer grilled fish [to] fried fish|than|from|of",
+"The soup is [too] salty for me|to|two|many",
+"We use a [knife] to cut vegetables|spoon|bowl|plate",
+"You should [wash] the vegetables first|washing|to wash|washes",
+"My grandmother [makes] delicious Turkish desserts|make|making|to make"
 ]},
 // ---- Unit 4: On the Phone
 G8U4:{o:[
@@ -5193,6 +5271,33 @@ G8U4:{o:[
 ["Leyla says: “Mum, tell Sinem that I'll wait at the bus stop.”\nWho will be at the bus stop?", "Leyla", "Leyla's mum", "Sinem's teacher", "I'll wait", "Read and answer"],
 ["Berk says: “I called Ege twice, but the line was engaged.”\nWhy couldn't Berk talk to Ege?", "The line was busy.", "Ege was ill.", "It was a wrong number.", "engaged", "Read and answer"],
 ["Zeynep says: “I'll be late. Start the film without me.”\nWhat is Zeynep's message about?", "coming late", "buying tickets", "choosing a film", "late", "Read and answer"]
+],g:[
+"[May] I speak to Mr Brown|Am|Have|Does",
+"Can I [take] a message|takes|taking|to take",
+"Would you like to [leave] a message|leaves|leaving|left",
+"Could you speak a bit [louder]|loudest|the louder|most loud",
+"Could you [repeat] your name|repeats|repeating|to repeat",
+"[Who] is calling|Which|What time|Whose",
+"How can I [help] you|helps|helping|to help",
+"How often do you [make] phone calls|do|makes|making",
+"[When] will she be back|Who|Which|What",
+"What is your extension [number]|message|minute|touch",
+"How do you keep in [touch] with your cousins|call|hand|phone",
+"Can you hold [on] for a minute|at|of|in",
+"I'll [put] you through to the manager|give|make|hang",
+"I'll call you [back] later|on|through|down",
+"I'm [afraid] she isn't available at the moment|fear|afraid of|frighten",
+"The line is [engaged] right now|polite|hungry|patient",
+"I'm sorry you have the [wrong] number|mistake|late|ill",
+"Please tell him [to call] me back|calling|calls|called",
+"I'll give [her] your message|she|hers|herself",
+"I would like to [make] an appointment|do|making|made",
+"I can't [hear] you very well|hears|hearing|to hear",
+"We'll [meet] at the library at three o'clock|meets|meeting|to meet",
+"I'm calling [to invite] you to my party|inviting|invites|invited",
+"She will get [back] to you in ten minutes|up|off|down",
+"I'll [text] you the address|texts|texting|to text",
+"Don't worry I'll [help] you|helps|helping|helped"
 ]},
 // ---- Unit 5: The Internet
 G8U5:{o:[
@@ -5317,6 +5422,34 @@ G8U5:{o:[
 ["Selim says: “My mum lets me go online after I finish my homework.”\nWhat does Selim do first?", "his homework", "online games", "his e-mails", "after", "Read and answer"],
 ["Ayşe says: “I uploaded ten photos, but I deleted three of them.”\nHow many photos can we see now?", "seven", "ten", "three", "10 − 3", "Read and answer"],
 ["Murat says: “I shop online because the shops are far from my village.”\nWhy does Murat shop online?", "There aren't any shops nearby.", "He doesn't like walking.", "Online shops are free.", "far", "Read and answer"]
+],g:[
+"How often do you [go] online|goes|going|went",
+"What do you use the Internet [for]|from|at|of",
+"How many [hours] do you spend online every day|hour|time|often",
+"Do you [have] a social media account|has|having|had",
+"Would you like [to join] our chat group|joining|join|joined",
+"Can you [send] me the photos|sends|sending|sent",
+"Why don't you [restart] the computer|restarts|restarting|to restart",
+"Did you [check] your e-mails|checked|checks|checking",
+"Which search [engine] do you prefer|keyboard|password|attachment",
+"Is your Internet [connection] fast|password|username|attachment",
+"[Should] I share my password|Am|Have|Does",
+"Never [share] your password with strangers|shares|sharing|shared",
+"Don't share your [personal] information online|person|people|personally",
+"You should log [out] after you use the computer|of|from|at",
+"I use the Internet [to do] research for my homework|doing|does|did",
+"I can't open the [attachment]|username|password|keyboard",
+"My Internet connection is very [slow] today|slowly|slower|slowest",
+"I would love to but my computer is [broken]|break|breaks|broke",
+"You need a username and a password to sign [in]|at|of|by",
+"I [forgot] my password again|forget to|forgotten|forgetting",
+"She [uploaded] her holiday photos yesterday|uploads|uploading|upload",
+"He deleted the file [by] mistake|with|on|at",
+"Internet addicts [spend] too much time online|spends|pay|spending",
+"My parents [pay] the bills online|pays|paying|to pay",
+"I prefer reading e-books [to] printed books|than|from|of",
+"You must [confirm] your e-mail address|confirms|confirming|to confirm",
+"Shopping online [is] easy and fast|are|am|be"
 ]},
 // ---- Unit 6: Adventures
 G8U6:{o:[
@@ -5446,6 +5579,34 @@ G8U6:{o:[
 ["Ege says: “Skiing is exciting, surfing is more exciting, but skydiving is the best!”\nWhich sport does Ege like the most?", "skydiving", "surfing", "skiing", "the best", "Read and answer"],
 ["Yasemin says: “I wanted to climb, but it was windy, so we stayed in the tent.”\nWhy didn't Yasemin climb?", "because of the weather", "because she was tired", "because she had no tent", "windy", "Read and answer"],
 ["Kenan says: “Four of us started the race, but two of us stopped because of the rain.”\nHow many people finished the race?", "two", "four", "six", "4 − 2", "Read and answer"]
+],g:[
+"Have you ever [tried] rafting|try|tries|trying",
+"Would you like to [try] scuba diving|trying|tries|tried",
+"Which sport is more [dangerous]|danger|dangerously|safer",
+"Which one would you [rather] do|prefer|more|better",
+"Do you like [taking] risks|take|takes|took",
+"Why do you prefer [caving]|cave|caved|to caving",
+"What do you need [for] climbing|to|at|of",
+"Is skiing [easier] than snowboarding|easy|easiest|more easy",
+"Do you think surfing [is] difficult|are|does|be",
+"Who is the [most] adventurous student in your class|more|much|many",
+"Would you rather [go] kayaking or canoeing|going|to go|goes",
+"I would rather go camping [than] stay at home|to|from|then",
+"I'd rather [try] caving than rafting|trying|to try|tries",
+"I prefer hiking [to] climbing|than|from|of",
+"I think skydiving is really [exciting]|excited|excite|excites",
+"Bungee-jumping is [more] dangerous than cycling|most|much|the most",
+"Motor racing is more expensive [than] running|then|to|from",
+"You must wear a [helmet] for your safety|sandal|ticket|ball",
+"She is afraid [of] heights|from|at|to",
+"Extreme sports are not [for] everyone|at|of|by",
+"He has never [been] in a cave|be|being|was",
+"We [went] rafting on the river last summer|go|goes|going",
+"I love adventure [because] it is exciting|but|so|or",
+"Rafting is one of the most popular water [sports]|sport|sporting|sporty",
+"I'd like to climb the [highest] mountain in the world|higher|high|most high",
+"You should always [check] your equipment|checks|checking|to check",
+"It is fascinating [to explore] the underwater world|explore|explores|explored"
 ]},
 // ---- Unit 7: Tourism
 G8U7:{o:[
@@ -5572,6 +5733,34 @@ G8U7:{o:[
 ["Berk says: “Rome was great, Paris was better, but Prague was the best.”\nWhich city did Berk like the most?", "Prague", "Paris", "Rome", "the best", "Read and answer"],
 ["Ayşe says: “I don't like hot weather. I love snow and quiet places.”\nWhich holiday is good for Ayşe?", "a winter holiday in the mountains", "a summer holiday by the sea", "a trip to a desert", "snow", "Read and answer"],
 ["Melis says: “I bought a magnet for my aunt and two mugs for my parents.”\nWhat is Melis talking about?", "souvenirs", "tickets", "hotels", "gifts", "Read and answer"]
+],g:[
+"Have you ever [been] abroad|be|was|being",
+"Which city would you like to [visit]|visiting|visits|visited",
+"What do you [think] about Rome|thinks|thinking|thought",
+"Where did you [go] last summer|went|goes|going",
+"How [long] did you stay there|many|much|far",
+"What was the weather [like]|look|likes|liking",
+"Would you rather [visit] museums or go shopping|visiting|to visit|visits",
+"What is your favourite tourist [attraction]|attractive|attract|attractively",
+"Did you [try] the local food|tried|tries|trying",
+"Is Paris [more] crowded than Madrid|most|the most|much",
+"How [much] does the ticket cost|many|long|often",
+"I have been [to] London twice|at|on|of",
+"I have never [seen] the Pyramids|saw|see|seeing",
+"We [stayed] at an all-inclusive hotel|staying|stays|to stay",
+"We visited the [ancient] city of Ephesus|modern|brand new|future",
+"I'd rather visit historic sites [than] modern shops|to|from|then",
+"İstanbul is the [most] crowded city in Türkiye|more|much|many",
+"I prefer the countryside [to] big cities|than|from|of",
+"The museum was [more] interesting than the market|most|the most|much",
+"People there [are] friendly and helpful|is|am|be",
+"She [bought] souvenirs for her friends|buy|buying|buyed",
+"He has just [come] back from Italy|came|comes|coming",
+"We went there [by] plane last year|on|with|in",
+"I think Cappadocia is [an] incredible place|a|some|two",
+"The beach is a perfect place [to relax]|relax|relaxes|relaxed",
+"Travelling helps us [learn] about other cultures|learns|learned|learnt",
+"We [took] a lot of photos on our trip|did|taked|taking"
 ]},
 // ---- Unit 8: Chores
 G8U8:{o:[
@@ -5701,6 +5890,34 @@ G8U8:{o:[
 ["Selim says: “I walk the dog in the morning, and my sister walks it in the evening.”\nHow many times does the dog go out in a day?", "twice", "once", "three times", "morning and evening", "Read and answer"],
 ["Tarık says: “I'll play games after I tidy up my room.”\nWhat will Tarık do first?", "tidy up his room", "play games", "go to bed", "after", "Read and answer"],
 ["Yasemin says: “I'm wearing gloves because the water is hot and there are twenty plates.”\nWhat is Yasemin doing?", "washing the dishes", "watering the plants", "mopping the floor", "plates", "Read and answer"]
+],g:[
+"What are you responsible [for] at home|of|to|with",
+"Do you have [to make] your bed|making|make|made",
+"Who [does] the shopping in your family|makes|do|doing",
+"How often do you [tidy] up your room|tidies|tidying|tidied",
+"Do you like [helping] your parents|help|helps|helped",
+"Can you [take] out the garbage|takes|taking|to take",
+"Could you [set] the table please|sets|setting|to set",
+"Which [chores] do you hate|jobless|hungry|responsible",
+"Whose [turn] is it to wash the dishes|time|hour|week",
+"Does your brother [have to] iron his shirts|has to|having to|must",
+"Why should we [share] the housework|shares|sharing|to share",
+"I'm responsible for [feeding] the cat|feed|feeds|fed",
+"My father is in charge [of] cooking dinner|for|to|at",
+"I [have to] vacuum the carpets every Saturday|has to|having to|must to",
+"She [has to] load the dishwasher after dinner|have to|having to|must to",
+"You must [do] your homework on time|make|doing|to do",
+"I don't mind [doing] the laundry|do|does|did",
+"I can't stand [ironing] clothes|iron|irons|ironed",
+"My sister hates mopping the [floor]|dishes|shirts|cloth",
+"We should [respect] our elders|respects|respecting|to respect",
+"You [mustn't] break the rules|must|have to|should",
+"He [doesn't] have to cook on Sundays|don't|isn't|hasn't",
+"Everyone must help [with] the housework|at|of|on",
+"I enjoy [walking] the dog in the park|walk|walks|to walk",
+"Please [empty] the bin before you leave|feed|iron|set",
+"My parents [give] me some pocket money|gives|giving|to give",
+"We must arrive at school [on] time|at|by|to"
 ]},
 // ---- Unit 9: Science
 G8U9:{o:[
@@ -5831,6 +6048,34 @@ G8U9:{o:[
 ["Kaan says: “I mixed the liquids, but nothing happened. Then I heated them, and the colour changed!”\nWhen did the colour change?", "after he heated them", "before he mixed them", "after he added water", "then", "Read and answer"],
 ["Elif says: “This invention is small. It is in my pocket, and it takes photos, too.”\nWhat is Elif talking about?", "a smartphone", "a fridge", "a telescope", "in a pocket", "Read and answer"],
 ["Berk says: “The scientist was born in 1900 and won a prize at the age of thirty.”\nWhen did the scientist win the prize?", "in 1930", "in 1900", "in 1913", "1900 + 30", "Read and answer"]
+],g:[
+"Who [invented] the telephone|is invent|inventing|invent",
+"When [did] scientists discover DNA|does|were|are",
+"What are you [reading] these days|read|reads|to read",
+"What is the scientist [doing] now|do|does|did",
+"Where [was] Newton born|did|were|is",
+"How did this invention [change] our lives|changed|changes|changing",
+"Why [do] scientists do experiments|does|are|is",
+"What did they [find] in the cave|found|finds|finding",
+"Are you working [on] a new project|of|by|to",
+"Which invention is the [most] important|more|much|many",
+"Did they [succeed] in the end|success|succeeded|successful",
+"Scientists are [looking] for a new cure|look|looks|looked",
+"She is [doing] an experiment in the lab now|did|does|do",
+"We are learning [about] planets this week|for|at|to",
+"Edison was a famous [inventor]|invention|invent|inventing",
+"Newton [discovered] gravity many years ago|discovers|discovering|discover",
+"Archimedes was [taking] a bath when he had the idea|take|takes|took",
+"They [tested] the medicine many times|testing|tests|to test",
+"The first computers [were] very big|was|did|be",
+"She won a [prize] for her discovery|price|mistake|planet",
+"Vaccines protect us [from] diseases|to|of|with",
+"The telescope helps us [see] the stars|sees|saw|seeing",
+"He failed many times but he never gave [up]|on|down|at",
+"I'm currently [reading] a science magazine|read|reads|to read",
+"We wear gloves and glasses [for] safety|at|of|by",
+"Technology is developing very [fast] nowadays|fastly|fastest|a fast",
+"You must be [careful] in the lab|carefully|careless|care"
 ]}
 };
 let unit="";
@@ -7252,7 +7497,14 @@ Object.entries(BANK5).forEach(([t,B])=>{
   const blank=d=>d[0].includes("___");
   BANKS[t]={q:QZ.BANK[t]||[],o:B.o,b:B.b,p:B.p.filter(d=>!blank(d)),g:[...B.p.filter(blank),...B.g.map(gapLine)]};
 });
-const gradeOf=t=>t.startsWith("G5")?5:6;
+// Grade 8 (block f_home8): no "find the mistake"; the test questions come from the Practice Test (f_lgs)
+// LONG: too much to read on the board, the letters would be small for the back row. They stay in the Practice Test.
+const LONG=new Set("G8U1-02 G8U1-11 G8U1-21 G8U1-22 G8U1-30 G8U1-32 G8U1-80 G8U1-85 G8U1-99 G8U2-98 G8U3-35 G8U4-75 G8U5-10 G8U6-77 G8U6-100 G8U7-25 G8U8-100 G8U9-100".split(" "));
+Object.entries(BANK8).forEach(([t,B])=>{
+  const blank=d=>d[0].includes("___");
+  BANKS[t]={q:(QZ.BANK[t]||[]).filter(d=>!LONG.has(d.id)),o:B.o,b:[],p:B.p.filter(d=>!blank(d)),g:[...B.p.filter(blank),...B.g.map(gapLine)]};
+});
+const gradeOf=t=>t[0]==="G"?+t[1]:6;
 const POINTS={p:10,g:10,b:15,q:15,o:20};
 const PRIZES={
   gift:["🎁","A present!","Your team gets 15 points."],
@@ -7331,12 +7583,12 @@ function setup(){
   const themes=()=>{
     const ids=THEMES[opt.grade].map(t=>t.id);
     if(opt.theme!=="ALL"&&!ids.includes(opt.theme))opt.theme=ids[0];
-    const box=group("Theme","theme",[...THEMES[opt.grade].map(t=>[t.id,t.name]),["ALL","🌍 All themes"]]);
-    const row=div("mb-grades",...[5,6].map(n=>btn("Grade "+n,opt.grade===n?"on":"",()=>{if(opt.grade===n)return;opt.grade=n;save(SET,JSON.stringify(opt));box.replaceWith(themes())})));
-    // "Test" is only offered when this grade has test questions
-    const tests=Object.keys(BANKS).some(t=>gradeOf(t)===opt.grade&&BANKS[t].q.length);
-    if(!tests&&opt.kind==="q")opt.kind="mix";
-    setTimeout(()=>{const b=A.querySelectorAll(".mb-kind button");b.forEach((x,i)=>{if(i===5)x.hidden=!tests;if(!tests&&i===0&&opt.kind==="mix")x.classList.add("on")})});
+    const box=group("Theme","theme",[...THEMES[opt.grade].map(t=>[t.id,t.name]),["ALL",opt.grade===8?"🌍 All units":"🌍 All themes"]]);
+    const row=div("mb-grades",...Object.keys(THEMES).map(Number).map(n=>btn("Grade "+n,opt.grade===n?"on":"",()=>{if(opt.grade===n)return;opt.grade=n;save(SET,JSON.stringify(opt));box.replaceWith(themes())})));
+    // "Test" and "Mistakes" are only offered when this grade has such questions
+    const has=k=>Object.keys(BANKS).some(t=>gradeOf(t)===opt.grade&&BANKS[t][k].length);
+    if("bq".includes(opt.kind)&&!has(opt.kind))opt.kind="mix";
+    setTimeout(()=>{const b=A.querySelectorAll(".mb-kind button");["mix","p","g","o","b","q"].forEach((k,i)=>{b[i].hidden=k!=="mix"&&!has(k);b[i].classList.toggle("on",opt.kind===k)})});
     box.prepend(row);return box;
   };
   const info=el("p","","mb-info"),total=()=>{info.textContent=`${opt.teams*opt.rounds} boxes · Easy 10, medium 15, hard 20 points · The game checks the answers`};
@@ -7493,7 +7745,7 @@ function question(b,i,pts,rival=-1){
   }else if(k==="q"){
     const v=QZ.view(d,mix([0,1,2,3])),row=v.querySelector(".qz-opts");
     title=["read",d.how.replace(/^\p{Extended_Pictographic}/u,e=>PICS[e]?e:"📖")];[...row.children].forEach(o=>options(row,o));
-    body.append(v);check=chosen;answer={text:d.say,say:d.say,why:d.why};
+    body.append(v);check=chosen;answer=d.say?{text:d.say,say:d.say,why:d.why}:{text:"→ "+QZ.label(d.o[0]),why:d.why,quiet:true};   // the Grade 8 test questions have no recorded voice
   }else if(k==="b"){
     const[text,bad,good]=d,stop=isQ(text)?"?":".",zone=div("q mb-words");
     title=["bug","🔎 Find the mistake"];
@@ -7502,7 +7754,7 @@ function question(b,i,pts,rival=-1){
     answer={text:fix(d)+stop,hl:[[text.search(new RegExp("\\b"+bad+"\\b")),good.length]]};
   }else{
     const[text,right,x,y,,name,z]=d,parts=text.split("\n"),tf=name==="Read and decide: True or False",gap=k==="g";
-    title=tf?["tf","⚖️ True or False?"]:gap?["read","✏️ Fill in the blank"]:parts.length>1?["read",gradeOf(t)===5&&name!=="Read and answer"?"💬 "+name:"📖 Read and answer"]:["pick","👆 "+(name||"Choose the word")];
+    title=tf?["tf","⚖️ True or False?"]:gap?["read","✏️ Fill in the blank"]:parts.length>1?["read",gradeOf(t)!==6&&name!=="Read and answer"?"💬 "+name:"📖 Read and answer"]:["pick","👆 "+(name||"Choose the word")];
     if(parts.length>1)body.append(el("div","📖 "+parts[0],"src"));
     const row=div("mb-row mb-choices"+(gap?" mb-test":""));
     (tf?["True","False"]:mix([right,x,y,z].filter(Boolean))).forEach((w,n)=>{
@@ -7530,7 +7782,7 @@ function question(b,i,pts,rival=-1){
       if(!duel){if(ok)g.scores[me]+=pts;return}
       const[a,z]=ok?[rival,me]:[me,rival],n=Math.min(pts,g.scores[a]);g.scores[a]-=n;g.scores[z]+=n;
     },ok?"✅":"❌");
-    const m=model(answer.text,say,answer.hl,true);if(answer.why)m.prepend(el("span",answer.why,"mb-why"));
+    const m=model(answer.text,say,answer.hl,true);if(answer.why)m.prepend(el("span",answer.why,"mb-why"));if(answer.quiet)m.querySelector("button").remove();
     return[verdict,m,row];
   };
   const reveal=ok=>{
@@ -7539,7 +7791,7 @@ function question(b,i,pts,rival=-1){
     foot.replaceChildren(...result(ok));pic(foot);fit(true);
     [...foot.children].forEach((e,n)=>FX.in(e,{y:20,delay:n*110}));
     ok?tone([523,659,784,1047],"triangle",.18):tone([220,160],"sawtooth",.28);
-    if(!muted)speak(answer.say||answer.text,750);
+    if(!muted&&!answer.quiet)speak(answer.say||answer.text,750);
   };
   // the room for the answer is kept from the start, so nothing jumps when it appears
   foot.append(...result(false));
@@ -16860,7 +17112,7 @@ function play(mode,pool,keys,up=QUIZ?quizStart:main){   // keys: Home Practice w
   if(mode==="grammar"){f.contentWindow.location.replace(new URL(pool.src,location.href));return}   // a page of its own in grammar/; nothing is recorded. "replace" adds no step to the history
   // Mystery Boxes and Practice Test run on top of the Home page, so all of them use the same questions and voice
   const extra={words:()=>`const PLAYER=${JSON.stringify(player).replace(/</g,"\\u003c")},UNIT_ID=${JSON.stringify(pool.id)},THEME_NAME=${JSON.stringify(pool.name)};`+$("icons").textContent+$("f_words").textContent,
-    box:()=>"const THEMES="+JSON.stringify({5:POOLS.home5,6:POOLS.home})+";"+$("icons").textContent+$("f_test5").textContent+$("f_g5").textContent+$("f_box").textContent,
+    box:()=>{const h=$("f_home8").textContent,a=h.indexOf("const BANK8={");return"const THEMES="+JSON.stringify({5:POOLS.home5,6:POOLS.home,8:POOLS.home8})+";"+$("icons").textContent+$("f_sol").textContent+$("f_test5").textContent+$("f_g5").textContent+$("f_lgs").textContent+h.slice(a,h.indexOf("\n};",a)+3)+$("f_box").textContent},
     // Book (block f_lesson): the Student's Book on the board and the quiz after it. The same block is the quiz of a student who opened a link (QUIZ)
     lesson:()=>{const w=$("f_words").textContent,js=x=>JSON.stringify(x).replace(/</g,"\\u003c"),linked=mode==="quiz";return`Object.assign(window,${js({QUIZ_LINK:linked?QUIZ:"",QUIZ_NAME:linked?player:"",QUIZ_SIGNED:!!(user&&user.role==="student"),QUIZ_CODES:!TRIAL&&!!user&&user.role==="teacher",PLACE_ID:user&&user.tid||""})});const THEMES=${js({5:POOLS.home5,6:POOLS.home,8:POOLS.home8})};const WORDS_ALL=()=>({${w.slice(w.indexOf("const SETS={")+12,w.indexOf("\n}[UNIT_ID]"))}\n});`+$("icons").textContent+$("f_test5").textContent+$("f_g5").textContent+$("f_lesson").textContent},
     test:()=>`const PLAYER=${JSON.stringify(player).replace(/</g,"\\u003c")},TEST_ID=${JSON.stringify(pool.id)},THEME_NAME=${JSON.stringify(pool.name)};`+$("f_sol").textContent+(pool.id[0]==="G"?$(pool.id.startsWith("G5")?"f_test5":"f_lgs").textContent:"")+$("f_test").textContent}[mode==="quiz"?"lesson":mode];
