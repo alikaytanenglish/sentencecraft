@@ -26,7 +26,7 @@ https://enbika.com/?deneme : başka okullardaki öğretmenler ve öğrencileri i
 Teacher page > "Print tests and words". Program `index.html` içinde `f_print` bölümündedir; soruları ve kelimeleri oyunun kendi listelerinden alır, yeni soru ya da kelime eklenince kâğıtlara kendiliğinden girer.
 
 ## My path
-Koduyla giren öğrenci önce kendi yolunu görür: kelimeler, cümle kurma, yanlışlar, test. Testte 10 soruda 7 doğru o temayı bitirir; altında kalırsa önce yanlışlar ve zor kelimeler gelir. Bütün bölümler "All themes" altında durur. Her sınıfın teması Teacher page'de "Where are your classes now?" altından seçilir ve Google tablosunda "Class themes" sayfasında saklanır (yeni `google-sheet/Code.gs` gerekir).
+Koduyla giren öğrenci önce kendi yolunu görür: kelimeler, cümle kurma, yanlışlar, test. Testte 10 soruda 7 doğru o temayı bitirir; altında kalırsa önce yanlışlar ve zor kelimeler gelir. Bütün bölümler "All themes" altında durur; sınıfın temasından sonraki temalar orada kilitlidir. Her sınıfın teması Teacher page'de "Where are your classes now?" altından seçilir ve Google tablosunda "Class themes" sayfasında saklanır (yeni `google-sheet/Code.gs` gerekir).
 
 ## Telif
 © 2026 Ali Kaytan. Tüm hakları saklıdır.
