@@ -16593,6 +16593,7 @@ addEventListener("popstate",()=>{
   if(!$("menu").querySelector("#logo"))QUIZ?quizStart():main();
 });
 function show(...k){
+  $("menu").removeAttribute("lang");
   QUIZ||k.some(e=>e.id==="logo"||e.querySelector&&e.querySelector("#logo"))?atBase():away();
   tapLock=Date.now()+500;$("back").hidden=true;$("back").style.transform="";
   const m=$("menu"),f=$("game"),close=()=>{   // a new, empty frame: an emptied one would leave steps in the history, and "back" would walk through old games
@@ -16752,7 +16753,11 @@ async function board(d,pool){
 const load1=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const forget=k=>{try{localStorage.removeItem(k)}catch(e){}};
 const rid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-const api=async(o,keepalive=false)=>{const r=await fetch(SCORE_URL,{method:"POST",body:JSON.stringify(o),keepalive,signal:AbortSignal.timeout(30000)});return r.json()};
+const api=async(o,keepalive=false)=>{
+  const once=async()=>{const r=await fetch(SCORE_URL,{method:"POST",body:JSON.stringify(o),keepalive,signal:AbortSignal.timeout(30000)});return r.json()};
+  // Google's script can fail or sleep at the first call of the day: what only reads is asked a second time
+  return["login","mine","top","report","answers"].includes(o.a)&&navigator.onLine!==false?once().catch(()=>new Promise(r=>setTimeout(r,800)).then(once)):once();
+};
 // TRIAL LINK for teachers of other schools and their students: …/tikabo/?deneme
 // No code, no names, every grade and every part open. The guest works like a teacher who is trying the game, so nothing is recorded or sent;
 // there is no Teacher page, and a student who is signed in on this device stays signed in at the normal address.
@@ -16788,8 +16793,9 @@ function askCode(title,text,type,check,only){   // only: no way back to the menu
   i.type=type;i.placeholder="Your code";i.maxLength=40;i.autocomplete="off";i.autocapitalize="none";i.spellcheck=false;i.setAttribute("autocorrect","off");i.setAttribute("aria-label","Code");msg.setAttribute("role","status");
   const send=async()=>{
     const code=i.value.trim(),mine=asked;if(ok.disabled)return;if(!code)return i.focus();
-    ok.disabled=true;msg.classList.remove("bad");msg.textContent="Checking…";
-    const wrong=await check(code).catch(()=>"No connection. Try again.");
+    ok.disabled=true;msg.classList.remove("bad");const tr=$("menu").lang==="tr";msg.textContent=tr?"Bakılıyor…":"Checking…";
+    const slow=setTimeout(()=>{if(msg.isConnected)msg.textContent=tr?"Bakılıyor… Bazen yarım dakika sürer.":"Checking… Sometimes it takes half a minute."},4000);
+    const wrong=await check(code).catch(()=>tr?"Bağlantı yok. Yeniden deneyin.":"No connection. Try again.");clearTimeout(slow);
     if(!i.isConnected||mine!==asked||!wrong)return;
     ok.disabled=false;msg.textContent=wrong;msg.classList.add("bad");i.select();
   };
@@ -16801,12 +16807,12 @@ function signIn(r,code){
   if(r.role==="student")user.code=code;
   player=user.name;write("sc_user",user);
 }
-function signOut(){flush();cur=null;forget("sc_cur");user=null;player="";forget("sc_user");main()}
+function signOut(){flush();cur=null;forget("sc_cur");user=null;player="";forget("sc_user");forget("sc_mine");main()}
 // a code that the teacher changed stops working on every device; a new class or name in the list arrives here too
 if(user&&user.role==="student")api({a:"login",code:user.code}).then((was=>r=>{
   if(user!==was)return;   // another student signed in meanwhile
   if(r.ok&&r.role==="student"){signIn(r,was.code);if((user.cls!==was.cls||user.name!==was.name)&&$("back").hidden)main();return}
-  if(r.error==="code"){user=null;player="";forget("sc_user");if($("back").hidden)main()}})(user)).catch(()=>{});
+  if(r.error==="code"){user=null;player="";forget("sc_user");forget("sc_mine");if($("back").hidden)main()}})(user)).catch(()=>{});
 
 // ---- WHAT THE STUDENT DOES: answers and minutes. Sent when a game ends, when the student leaves, or later if there is no internet.
 // One piece of work (a test, a game, a set of words) can arrive in several parts; "work" keeps them together, "chunk" stops doubles.
@@ -17104,24 +17110,34 @@ function quizStart(){
 // ---- MY PROGRESS: what the student did, what to do next and the mistakes, with the student's own code. Parents open it with …/?progress (link on the page for parents).
 // Needs the Google script with "mine". The page can be read in Turkish too, because parents use it.
 let mineTr=load1("sc_mine_tr")===true;
-async function progress(parent){
+async function progress(parent,first){   // first: the results that came together with the code
   asked++;
   if(parent)mineTr=true;
-  if(!user||user.role!=="student")return askCode(mineTr?"Çalışma sonuçları":"My progress",mineTr?"Çocuğunuzun kodunu yazın.":"Write your code.","text",async code=>{
-    const r=await api({a:"login",code});
-    if(!r.ok||r.role!=="student")return mineTr?"Bu kod doğru değil. Yeniden bakın.":"This code is not right. Look at it again.";
-    signIn(r,code);progress();
-  });
+  if(!user||user.role!=="student"){
+    status();   // wakes the script up while the code is written
+    askCode(mineTr?"Çalışma sonuçları":"My progress",mineTr?"Çocuğunuzun kodunu yazın.":"Write your code.","text",async code=>{
+      const r=await api({a:"mine",code});
+      if(r.error==="code"||r.error==="setup")return mineTr?"Bu kod doğru değil. Yeniden bakın.":"This code is not right. Look at it again.";
+      if(!r.ok)throw 0;
+      signIn({role:"student",name:r.name,cls:r.cls},code);progress(false,r);
+    });
+    $("menu").lang=mineTr?"tr":"en";return;
+  }
   const me=++asked,T=(en,tr)=>mineTr?tr:en,head=()=>top3(T("My progress","Çalışma sonuçları"),el("button",mineTr?"English":"Türkçe",()=>{mineTr=!mineTr;write("sc_mine_tr",mineTr);draw()}),el("button",T("⌂ Menu","⌂ Ana sayfa"),deskClose));
-  let data=null,state="wait",draw=()=>{
+  let data=first||null,state="wait",draw=()=>{
     $("desk").lang=mineTr?"tr":"en";
-    if(!data)return deskShow(head(),el("p",state==="wait"?T("Loading…","Yükleniyor…"):state==="old"?T("This page is not ready yet. Your teacher will open it soon.","Bu sayfa henüz hazır değil. Öğretmen yakında açacak."):T("No connection.","Bağlantı yok.")),...(state==="off"?[el("button",T("↻ Try again","↻ Yeniden dene"),()=>progress())]:[]));
+    if(!data)return deskShow(head(),el("p",state==="wait"?T("Loading… Sometimes it takes half a minute.","Yükleniyor… Bazen yarım dakika sürer."):state==="old"?T("This page is not ready yet. Your teacher will open it soon.","Bu sayfa henüz hazır değil. Öğretmen yakında açacak."):T("No connection.","Bağlantı yok.")),...(state==="off"?[el("button",T("↻ Try again","↻ Yeniden dene"),()=>progress())]:[]));
     mineShow(data,T,head());
   };
-  draw();
+  // the results of the last visit are on the screen at once; the new ones replace them
+  const old=load1("sc_mine");if(!data&&old&&old.code===user.code)data=old.data;
+  const keep=r=>write("sc_mine",{code:user.code,data:r});
+  draw();if(first&&!read("sc_log").length)return keep(first);
+  const wait=data&&el("p",T("Looking for new results…","Yeni sonuçlara bakılıyor…"));if(wait){wait.setAttribute("role","status");$("desk").children[0].after(wait)}
   await sendLog();   // the last game first
   const r=await api({a:"mine",code:user.code}).catch(()=>({error:"off"}));if(me!==asked||$("desk").hidden)return;
-  if(r.ok)data=r;else state=r.error==="action"?"old":"off";
+  if(!r.ok&&data){if(wait)wait.textContent=T("No connection. These are the old results.","Bağlantı yok. Bunlar eski sonuçlar.");return}
+  if(r.ok){data=r;keep(r)}else state=r.error==="action"?"old":"off";
   draw();
 }
 // "Grade 5 – Theme 1 – School Life" -> the theme and its grade
