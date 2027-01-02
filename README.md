@@ -10,7 +10,7 @@ Ana menüdeki kutuların İngilizce ve Türkçe açıklamaları `index.html` iç
 `veli/` klasörü veliler için tamamen Türkçe bilgi sayfasıdır: https://enbika.com/veli/
 
 ## 4. sınıf
-4. sınıfta yalnızca WordCraft vardır: 10 ünite, her ünitede 30 kelime (`index.html` içinde `GRADE 4 UNITS`, sesler `voice-words-g4u1.dat` … `voice-words-g4u10.dat`). Kitap gelecek yıl değişecek.
+4. sınıfta yalnızca Wordbika vardır: 10 ünite, her ünitede 30 kelime (`index.html` içinde `GRADE 4 UNITS`, sesler `voice-words-g4u1.dat` … `voice-words-g4u10.dat`). Kitap gelecek yıl değişecek.
 4. sınıf için "Class theme" seçmek isteyen öğretmenin tablosunda yeni `google-sheet/Code.gs` bulunmalıdır. Gerisi eski betikle de çalışır.
 
 ## Öğrenci girişi ve kayıt
@@ -33,7 +33,7 @@ Teacher page > "Print tests and words". Program `index.html` içinde `f_print` b
 `grammar/` klasöründe her konunun slaytı, videosu ve konu özeti vardır. Hangi temada hangi konuların olduğu `index.html` içindeki `GRAMMAR` listesindedir; konusu olmayan tema "soon" görünür, sonunda 1 olan konunun videosu henüz yoktur. Bu bölümde sonuç kaydedilmez. Videolardaki sesler yapay zekâ ile üretilmiştir.
 
 ## My path
-Koduyla giren öğrenci önce kendi yolunu görür: kelimeler, cümle kurma, yanlışlar, test. Testte 10 soruda 7 doğru o temayı bitirir; altında kalırsa önce yanlışlar ve zor kelimeler gelir. Bütün bölümler "All themes" altında durur; sınıfın temasından sonraki temalar orada kilitlidir. Her sınıfın teması Teacher page'de "Where are your classes now?" altından seçilir ve Google tablosunda "Class themes" sayfasında saklanır (yeni `google-sheet/Code.gs` gerekir).
+Koduyla giren öğrenci önce kendi yolunu görür: kelimeler, cümle kurma, yanlışlar, test. Testte 10 soruda 7 doğru o temayı bitirir; altında kalırsa önce yanlışlar ve zor kelimeler gelir. Bütün bölümler "All activities" altında durur; sınıfın temasından sonraki temalar orada kilitlidir. Her sınıfın teması Teacher page'de "Where are your classes now?" altından seçilir ve Google tablosunda "Class themes" sayfasında saklanır (yeni `google-sheet/Code.gs` gerekir).
 
 ## Telif
 © 2026 Ali Kaytan. Tüm hakları saklıdır.
