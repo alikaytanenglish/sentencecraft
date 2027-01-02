@@ -302,7 +302,7 @@ function rows_(cols) {
   return n > 0 ? s.getRange(2, 1, n, cols).getValues() : [];
 }
 
-// Top 10 of one unit in Home Practice: first name and the first letter of the surname
+// Top 10 of one unit in Senbika: first name and the first letter of the surname
 function top_(list, me, unit) {
   const best = {}, short = {};
   list.forEach(s => { const p = s.name.split(" "); short[s.id] = p.length > 1 ? p.slice(0, -1).join(" ") + " " + p[p.length - 1][0] + "." : s.name; });
