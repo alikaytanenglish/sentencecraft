@@ -241,7 +241,7 @@ T1:[
  why:"Mrs Koç thanks him because he volunteers.",say:"I can do it!"},
 {id:"T1-14",how:"📊 Read the table",src:table("",["","🚶 walk to school","📚 read in the library"],[["Efe","always","often"],["Lara","never","sometimes"],["Ada","never","always"],["Sarp","often","always"]]),
  q:"Who never walks to school but always reads in the library?",o:["Ada","Efe","Lara","Sarp"],
- why:"Lara never walks to school, too, but she only sometimes reads there.",say:"Ada never walks to school."},
+ why:"Only Ada has got “never” for walking and “always” for reading.",say:"Ada never walks to school."},
 {id:"T1-15",how:"⭐ Read the chart",src:table("Tuna at the library",["","How often?"],[["be quiet","⭐⭐⭐⭐"],["borrow books","⭐⭐⭐"],["use the computer","⭐"],["return books late","–"]])+lead("⭐⭐⭐⭐ always · ⭐⭐⭐ often · ⭐ sometimes · – never"),
  q:`Which sentence is ${NOT} correct for Tuna?`,o:["He never borrows books.","He is always quiet.","He sometimes uses the computer.","He never returns books late."],
  why:"Three stars mean “often”: he often borrows books.",say:"He often borrows books."},
@@ -444,7 +444,7 @@ n("T3-19","💬 Complete the dialogue",talk(["👦","Ozan","Good morning! It is 
 n("T3-20","🧠 Look at the mind map",mind("Personality","caring","organised","polite",G),
  `Which word does ${NOT} complete the map?`,["tall","patient","clever","helpful"],"“Tall” is about physical appearance.","She is caring, organised and polite."),
 n("T3-21","🧠 Look at the mind map",mind("Accessories","a necklace","a bracelet","a wallet",G),
- "Which word completes the map?",["a purse","a knee","a stomach","skin"],"The other words are body parts.","A purse is a small bag for money."),
+ "Which word completes the map?",["a purse","a knee","a stomach","skin"],"The other options are parts of the body.","A purse is a small bag for money."),
 n("T3-22","🙋 Choose the student",people(["👧","Ela","I have got big brown eyes."],["👦","Batu","I prefer jeans and trainers."],["👩","Nil","I am a bit lazy about my homework."],["🧑","Alp","I am the oldest child in my family."]),
  "Who talks about clothes?",["Batu","Ela","Nil","Alp"],"Jeans and trainers are clothes.","I prefer wearing jeans and trainers."),
 n("T3-23","💬 Complete the dialogue",talk(["👩‍⚕️","Nurse","What's the matter?"],["👦","Efe",G],["👩‍⚕️","Nurse","Your school bag is very heavy. Don't carry all your books."]),
@@ -1137,7 +1137,7 @@ t("T1-39","Deneylerde gözlük ve eldiven takarız, orada yemek yemeyiz.","Kanti
 t("T1-40","Liste çarşambadan önce, gösteri perşembe günü.","Gösteri perşembe günü. Liste ondan önce.","Salona perşembe günü gidiyorlar. Liste ondan önce.","Dans perşembe günü. Liste ondan önce.");
 // ---- Theme 2
 s("T2-01","What are you doing|help|Some of them are difficult","This is a daily routine. Ela asks about now.","Ela asks “What are you doing?”, not about his family.","This is a daily routine. Ela asks about now.");
-s("T2-02","?today|[read silently]|[work alone]","The ✓ for “work alone” is under “Usually”, not under “Today”.","The ✓ for “read silently” is under “Usually”, not under “Today”.","The ✓ for “revise in the evening” is under “Usually”, not under “Today”.");
+s("T2-02","?today|[read silently]|[work alone]","“Work alone” is under “Usually”, not under “Today”.","“Read silently” is under “Usually”, not under “Today”.","“Revise in the evening” is under “Usually”, not under “Today”.");
 s("T2-03","♻️|📔✍️|🛋️😴","The green arrows (♻️) mean recycling.","The notebook and the pen show writing a diary.","The sofa and the sleepy face show resting.");
 s("T2-04","2PEER","This is “revise” or “review”: I revise my lessons. A peer is a person.","The word here is “share” (number 3): We share our ideas.","This needs a verb, for example “rest”. A peer is a person.");
 s("T2-05","Read the text silently.|Rest for five minutes|with your group|one after another","This is correct. “Rest for five minutes” is a short break.","This is correct. They share answers with their group.","This is correct. “One after another” means in turns.");
@@ -4364,7 +4364,7 @@ q(21,hS,pp("👩 Asya: I walk in the forest at weekends.|🧑 Kerem: I see old s
 q(22,hN,pd("The Demir family is moving into a new house. They put a ✅ next to the things in the new house.|✅ sofa|⬜ fridge|✅ beds|✅ bookcase|⬜ wardrobe"),qC,"The fridge isn't in the new house.|The sofa isn't in the new house.|The wardrobe is in the new house.|The beds are in the old house.","✅ next to the things in the new house|fridge","The box next to “fridge” is empty.","The sofa has got a ✅. It is in the new house.|The box next to “wardrobe” is empty. It isn't there.|The beds have got a ✅. They are in the new house.","“fridge” kutusu boş.|Kanepenin yanında ✅ var. Yeni evde.|“wardrobe” kutusu boş. Orada değil.|Yatakların yanında ✅ var. Yeni evdeler.","The fridge isn't in the new house.");
 q(23,hD,dl("Janet: Welcome to our new flat! ___|Tom: Yes, please! I'd love to see all the rooms.|Janet: Great! Let's start with the kitchen."),"What does Janet say?","Do you want to take a tour?|Do you want to go home?|Do you live in a flat?|Do you like cooking?","I'd love to see all the rooms|Let's start with","On a house tour, you see all the rooms.","Tom wants to see the rooms. He doesn't want to go home.|Tom talks about Janet's flat, not about his home.|“I'd love to see all the rooms” isn't about cooking.","Ev turunda bütün odaları görürsün.|Tom odaları görmek istiyor. Eve gitmek istemiyor.|Tom kendi evinden değil, Janet'ın dairesinden söz ediyor.|“I'd love to see all the rooms” yemek yapmakla ilgili değil.","Do you want to take a tour?");
 q(24,hD,tk("👦 Emir: ___?|👧 Sude: No, there isn't, but there is one in the next street."),qD,"Is there a gym in your street?|Where is the gym?|Are there two gyms in your street?|Do you like the gym?","No, there isn't","“No, there isn't” is an answer to “Is there …?”.","“Where” needs a place, not “No”.|The answer to “Are there …?” is “No, there aren't”.|The answer to “Do you …?” is “No, I don't”.","“No, there isn't”, “Is there …?” sorusunun cevabıdır.|“Where” için “No” değil, bir yer gerekir.|“Are there …?” sorusunun cevabı “No, there aren't” olur.|“Do you …?” sorusunun cevabı “No, I don't” olur.","Is there a gym in your street?");
-q(25,hR,ch("Weekend in the city","Bora","Bora: Let's go to the science museum on Saturday.|Lara: It's closed on Saturdays. What about the open-air cinema?|Bora: It's too cold for that. How about the art gallery?|Lara: Great idea! It's warm there."),"Where do they go on Saturday?","to the art gallery|to the science museum|to the open-air cinema|to the street fair","the art gallery|Great idea!","Lara says “Great idea!” to the art gallery.","The museum is closed on Saturdays.|It is too cold for the open-air cinema.|They don't write about a street fair.","Lara, sanat galerisi için “Great idea!” diyor.|Müze cumartesi günleri kapalı.|Açık hava sineması için hava çok soğuk.|Sokak panayırı yazmıyorlar.","How about the art gallery?");
+q(25,hR,ch("Weekend in the city","Bora","Bora: Let's go to the science museum on Saturday.|Lara: It's closed on Saturdays. What about the open-air cinema?|Bora: It's too cold for that. How about the art gallery?|Lara: Great idea! It's warm there."),"Where do they go on Saturday?","to the art gallery|to the science museum|to the open-air cinema|to the street fair","the art gallery|Great idea!","Lara says “Great idea!” to the art gallery.","The museum is closed on Saturdays.|It is too cold for the open-air cinema.|They don't write about a street fair.","Lara, sanat galerisi için “Great idea!” diyor.|Müze cumartesi günleri kapalı.|Açık hava sineması için hava çok soğuk.|Sokak panayırından söz etmiyorlar.","How about the art gallery?");
 q(26,hH,mi("Furniture|a sofa|a wardrobe|an armchair|___"),"Which one completes the map?","a bookcase|a corridor|a castle|a spoon","Furniture","A bookcase is furniture. We put books in it.","A corridor is a part of the house, not furniture.|A castle is a historical building.|A spoon is small. We eat soup with it.","Kitaplık mobilyadır. İçine kitap koyarız.|Koridor mobilya değil, evin bir bölümüdür.|Kale tarihi bir yapıdır.|Kaşık küçüktür. Onunla çorba içeriz.","There is a sofa and an armchair in the sitting room.");
 q(27,"🔎 Find the lost thing",sp(1,"🧑 Mete: I can't find my glasses! They aren't in my bedroom. They aren't in the kitchen. Oh, I see them! They are on the armchair, next to the TV."),"Where are Mete's glasses?","in the sitting room|in the bedroom|in the kitchen|in the bathroom","on the armchair, next to the TV","The armchair and the TV are in the sitting room.","Mete says “They aren't in my bedroom”.|Mete says “They aren't in the kitchen”.|There isn't an armchair or a TV in a bathroom.","Koltuk ve televizyon oturma odasındadır.|Mete “They aren't in my bedroom” diyor.|Mete “They aren't in the kitchen” diyor.|Banyoda koltuk ve televizyon olmaz.","They are on the armchair, next to the TV.");
 q(28,hT,sp(0,"👧 Ceren: You can walk in my neighbourhood at any time. There aren't many cars, and the streets are clean. People say hello to each other. At night, you can hear only the birds and the sea."),"Which word is the best for Ceren's neighbourhood?","peaceful|crowded|dirty|noisy","aren't many cars|hear only the birds and the sea","“Peaceful” means quiet and calm.","“Crowded” means full of people and cars. There aren't many cars.|The streets are clean.|At night, you can hear only the birds and the sea.","“Peaceful” sakin ve huzurlu demek.|“Crowded” kalabalık demek. Çok araba yok.|Sokaklar temiz.|Gece yalnız kuşlar ve deniz duyuluyor.","My neighbourhood is very peaceful.");
@@ -4435,7 +4435,7 @@ q(8,hB,tb("Animals in numbers","Animal|Weight|Height;elephant|6,000 kg|3 m;giraf
 q(9,hF,nt("Amazing animals|A cheetah is (1)___ than a lion. It is the (2)___ animal on land."),qW,"(1) faster – (2) fastest|(1) fastest – (2) faster|(1) fast – (2) fastest|(1) faster – (2) fast","than|the (2)","before “than” → faster, after “the” → fastest","It is the other way round: faster than, the fastest.|Before “than” we need “faster”.|After “the” we need “fastest”.","“than” sözünden önce → faster, “the” sözünden sonra → fastest|Tam tersi: faster than, the fastest.|“Than” sözünden önce “faster” gerekir.|“The” sözünden sonra “fastest” gerekir.","A cheetah is faster than a lion.");
 q(10,hM,sp(3,"🧒 Batu: I want to see mammals, and I want to go there by boat.")+tb("Nature tours","Tour|What can you see?|How?;A|whales and seals|by boat;B|snakes and crocodiles|by boat;C|lions and zebras|by jeep;D|eagles and parrots|on foot"),"Which tour is the best for Batu?","Tour A|Tour B|Tour C|Tour D","mammals|by boat|[A]","Whales and seals are mammals, and the tour is by boat.","It is by boat, but snakes and crocodiles are reptiles.|Lions and zebras are mammals, but the tour is by jeep.|Eagles and parrots are birds, and the tour is on foot.","Balinalar ve foklar memelidir ve tur tekneyle.|Tekneyle ama yılan ve timsah sürüngendir.|Aslan ve zebra memelidir ama tur ciple.|Kartal ve papağan kuştur, tur da yürüyerek.","I want to see mammals.");
 q(11,hW,sp(0,"🦉 Owl: It is a bird, but it can't fly. It is black and white. It lives in cold places, and it is a very good swimmer."),"What is the owl talking about?","a penguin|a zebra|an eagle|a seagull","a bird, but it can't fly|cold places|good swimmer","Penguins are birds, but they can't fly.","A zebra is black and white, but it isn't a bird.|An eagle can fly very high.|A seagull can fly.","Penguenler kuştur ama uçamaz.|Zebra siyah beyazdır ama kuş değildir.|Kartal çok yüksekten uçabilir.|Martı uçabilir.","A penguin is a bird, but it can't fly.");
-q(12,hD,dl("Duru: Look at the wolf behind the wall! Can I go in and take a photo?|Park worker: ___|Duru: OK, I can take one from here."),"What does the park worker say?","No, wolves can be dangerous.|Yes, you can go in.|Wolves live in the forest.|Your photo is very nice.","Can I go in|from here","Duru stays outside, so the answer is no.","Then Duru goes in. But she takes a photo from here.|This is right, but it isn't an answer to “Can I go in?”.|There isn't a photo yet.","Duru dışarıda kalıyor, demek ki cevap hayır.|Öyle olsa Duru içeri girer. Ama fotoğrafı oradan çekiyor.|Bu doğru bir bilgi ama “Can I go in?” sorusunun cevabı değil.|Ortada daha fotoğraf yok.","Wolves can be dangerous.");
+q(12,hD,dl("Duru: Look at the wolf behind the wall! Can I go in and take a photo?|Park worker: ___|Duru: OK, I can take one from here."),"What does the park worker say?","No, wolves can be dangerous.|Yes, you can go in.|Wolves live in the forest.|Your photo is very nice.","Can I go in|from here","Duru stays outside, so the answer is no.","Then Duru goes in. But she takes a photo from here.|This is right, but it isn't an answer to “Can I go in?”.|There isn't a photo yet.","Duru dışarıda kalıyor, demek ki cevap hayır.|Öyle olsa Duru içeri girer. Ama fotoğrafı dışarıdan çekiyor.|Bu doğru bir bilgi ama “Can I go in?” sorusunun cevabı değil.|Ortada daha fotoğraf yok.","Wolves can be dangerous.");
 q(13,hI,tb("Types of animals","Animal|Type;whale|mammal;bee|insect;snake|reptile;eagle|mammal"),qL,"eagle|whale|bee|snake","[eagle]","An eagle has got feathers and wings. It is a bird.","This line is correct. A whale lives in the sea, but it is a mammal.|This line is correct. A bee is an insect.|This line is correct. A snake is a reptile.","Kartalın tüyleri ve kanatları vardır. Kuştur.|Bu satır doğru. Balina denizde yaşar ama memelidir.|Bu satır doğru. Arı böcektir.|Bu satır doğru. Yılan sürüngendir.","An eagle is a bird.");
 q(14,"🐾 Read and find the animal",bx("There are three animals on the farm: Pamuk, Boncuk and Karabaş. Pamuk is bigger than Boncuk. Karabaş is bigger than Pamuk."),"Which one is correct?","Boncuk is the smallest.|Pamuk is the biggest.|Karabaş is the smallest.|Boncuk is bigger than Karabaş.","Pamuk is bigger than Boncuk|Karabaş is bigger than Pamuk","Karabaş → Pamuk → Boncuk: from the biggest to the smallest.","Karabaş is bigger than Pamuk.|Karabaş is the biggest.|Boncuk is the smallest, so it isn't bigger than Karabaş.","Büyükten küçüğe: Karabaş, Pamuk, Boncuk.|Karabaş, Pamuk'tan büyük.|Karabaş en büyüğü.|Boncuk en küçüğü, yani Karabaş'tan büyük değil.","Which animal is the smallest?");
 q(15,hB,tb("New animals at the zoo","Name|Type|Favourite food;Mila|mammal|fish;Toto|reptile|fish;Kiki|bird|nuts;Boni|mammal|nuts"),"Which animal is a mammal and likes nuts?","Boni|Mila|Toto|Kiki","?a mammal|?likes nuts|[Boni]","Look at the last line: Boni, mammal, nuts.","Mila is a mammal, but she likes fish.|Toto is a reptile, and it likes fish.|Kiki likes nuts, but it is a bird.","Son satıra bak: Boni, mammal, nuts.|Mila memeli ama balık seviyor.|Toto sürüngen ve balık seviyor.|Kiki kuruyemiş seviyor ama kuş.","Which animal is a mammal?");
@@ -12827,7 +12827,7 @@ T3:[
 [65,"w","C","","My hair isn’t straight. It is ___.",["curly","blue","tall"]],
 [65,"w","C","","I don’t like tight clothes. I wear ___ clothes.",["comfortable","weak","polite"]],
 [65,"w","C","","It is easy to ___ friends when you are kind.",["make","do","give"]],
-[65,"w","C","","He is not tall and not short. He is medium ___.",["height","hair","size"]],
+[65,"w","C","","He is not tall and not short. He is medium ___.",["height","hair","face"]],
 [65,"w","C","","My ___ sits next to me in the classroom.",["deskmate","grandma","headmaster"]],
 [65,"g","W","","Melis ___ got curly brown hair.",["has","have","is"]],
 [65,"g","W","","Cem solves maths problems ___ than us.",["faster","fastest","fast"]],
@@ -12863,7 +12863,7 @@ T3:[
 [66,"r","A","","Do you prefer team sports or individual sports?",["I prefer team sports.","Yes, I do.","I am in Grade 6."]],
 [66,"r","A","","Why do you wear trainers for running?",["Because they are comfortable.","Because they are expensive.","Because I am tall."]],
 [66,"g","W","","Aisha is ___ patient than the other runners.",["more","most","the most"]],
-[66,"g","W","","Aylin is the most independent member ___ the club.",["in","than","at"]],
+[66,"g","W","","Aylin is the most independent girl ___ the club.",["in","than","on"]],
 [66,"g","W","","He is ___ caring person in the team.",["the most","more","most"]],
 [66,"g","W","","Carlos is ___ than the others. He solves problems quickly.",["cleverer","cleverest","the cleverest"]],
 [66,"g","O","","",[["she","is","more focused","than","most athletes"]]],
@@ -13451,7 +13451,7 @@ T6:[
 [103,"r","R","Chef Defne has a small food stall at the pop-up market. She learned to cook in Belgium and France. People love her crunchy potatoes with spicy sauce. A customer said, “This is the best street food in the city!”","Where did she learn to cook?",["in Belgium and France","in Spain and Italy","in India"]],
 [103,"r","R","Chef Defne has a small food stall at the pop-up market. She learned to cook in Belgium and France. People love her crunchy potatoes with spicy sauce. A customer said, “This is the best street food in the city!”","What is the sauce like?",["spicy","sweet","sour"]],
 [103,"r","F","Chef Defne has a small food stall at the pop-up market. She learned to cook in Belgium and France. People love her crunchy potatoes with spicy sauce. A customer said, “This is the best street food in the city!”","The customer liked the food.",["True","False"]],
-[103,"r","F","Chef Defne has a small food stall at the pop-up market. She learned to cook in Belgium and France. People love her crunchy potatoes with spicy sauce. A customer said, “This is the best street food in the city!”","Defne cooks fish at her stall.",["False","True"]],
+[103,"r","F","Chef Defne has a small food stall at the pop-up market. She learned to cook in Belgium and France. People love her crunchy potatoes with spicy sauce. A customer said, “This is the best street food in the city!”","Defne learned to cook in Spain.",["False","True"]],
 [102,"r","P","@t Dishes at the food festival; Dumplings=China, spicy; Waffles=Belgium, sweet; Meatballs with sauce=Sweden, salty; Lemon chicken=Spain, sour","Which dish is from Sweden?",["meatballs with sauce","waffles","dumplings"]],
 [102,"r","P","@t Dishes at the food festival; Dumplings=China, spicy; Waffles=Belgium, sweet; Meatballs with sauce=Sweden, salty; Lemon chicken=Spain, sour","You like sweet food. What can you try?",["waffles","lemon chicken","dumplings"]],
 [102,"r","P","@t Dishes at the food festival; Dumplings=China, spicy; Waffles=Belgium, sweet; Meatballs with sauce=Sweden, salty; Lemon chicken=Spain, sour","What do the dumplings taste like?",["They are spicy.","They are sweet.","They are sour."]],
@@ -14330,7 +14330,7 @@ G5T1:[
 [39,"r","F","@d Yağmur: Excuse me, I am looking for the music room.; Tom: It is on the first floor, next to the library.; Yağmur: Thank you. Is Ms Lee there?; Tom: Yes, she is. The music club starts in five minutes.","The music club starts in an hour.",["False","True"]],
 [39,"r","D","@d Mr Hill: Welcome to the science club! Let’s get started.; Sara: Can I touch this bottle, Mr Hill?; Mr Hill: No, you mustn’t. Put on your gloves and goggles first.; Sara: OK. Safety is important!","Where are they?",["in the science lab","in the canteen","in the sports field"]],
 [39,"r","D","@d Mr Hill: Welcome to the science club! Let’s get started.; Sara: Can I touch this bottle, Mr Hill?; Mr Hill: No, you mustn’t. Put on your gloves and goggles first.; Sara: OK. Safety is important!","What must Sara do first?",["put on her gloves and goggles","wash the bottle","open the window"]],
-[39,"r","F","@d Mr Hill: Welcome to the science club! Let’s get started.; Sara: Can I touch this bottle, Mr Hill?; Mr Hill: No, you mustn’t. Put on your gloves and goggles first.; Sara: OK. Safety is important!","Mr Hill is the science teacher.",["True","False"]],
+[39,"r","F","@d Mr Hill: Welcome to the science club! Let’s get started.; Sara: Can I touch this bottle, Mr Hill?; Mr Hill: No, you mustn’t. Put on your gloves and goggles first.; Sara: OK. Safety is important!","Sara can touch the bottle now.",["False","True"]],
 [39,"w","C","","You must wear ___ in the lab. They keep your eyes safe.",["goggles","heels","flags"]],
 [39,"w","C","","There is a poster about the clubs on the ___.",["noticeboard","fountain","uniform"]],
 [39,"w","C","","Please line ___ in front of the door, children.",["up","on","for"]],
@@ -14376,7 +14376,7 @@ G5T2:[
 [45,"w","C","","Monday is a ___.",["weekday","weekend","month"]],
 [45,"w","C","","My favourite school ___ is Science.",["subject","seat","sheet"]],
 [45,"w","C","","The lessons start at half past eight and ___ at three o’clock.",["finish","start","bring"]],
-[45,"w","C","","I eat my sandwich in the lunch ___.",["break","day","hall"]],
+[45,"w","C","","The lunch ___ starts at twelve o’clock.",["break","day","hall"]],
 [45,"g","W","","What time ___ the Art lesson start?",["does","do","is"]],
 [45,"g","W","","What time ___ the lessons finish?",["do","does","are"]],
 [45,"g","W","","The Music lesson ___ at half past ten.",["starts","start","starting"]],
@@ -14605,7 +14605,7 @@ G5T3:[
 [62,"w","C","","He hates fish. He ___ eats fish.",["never","always","usually"]],
 [62,"w","C","","She wears a hat two or three times a month. She ___ wears a hat.",["sometimes","never","always"]],
 [62,"g","W","","This is my sister. ___ name is Defne.",["Her","His","Their"]],
-[62,"g","W","","My brother loves ___ new watch.",["his","her","its"]],
+[62,"g","W","","My brother has got a new watch. ___ watch is blue.",["His","Her","Its"]],
 [62,"g","W","","We put on ___ coats and go out.",["our","their","its"]],
 [62,"g","W","","The dog is playing with ___ ball.",["its","their","our"]],
 [62,"g","W","","Ali and Naz are washing ___ hands.",["their","his","our"]],
@@ -14692,7 +14692,7 @@ G5T3:[
 [67,"r","F","@d Lena: This skirt is very nice. Can I try it on?; Shop assistant: Of course. What size are you?; Lena: I am small.; Shop assistant: Here you are. The mirror is over there.","Lena is at home.",["False","True"]],
 [67,"w","C","","My wardrobe is full. I must sort ___ my old clothes.",["out","off","of"]],
 [67,"w","C","","He always shows ___ his expensive watch.",["off","out","of"]],
-[67,"w","C","","Can you pop ___ this afternoon? We can play chess.",["round","off","out"]],
+[67,"w","C","","Can you pop ___ to my house this afternoon? We can play chess.",["round","off","out"]],
 [67,"w","C","","Don’t make ___ of his hat. It isn’t kind.",["fun","show","soft"]],
 [67,"w","C","","I need a new coat. Let’s go ___!",["shopping","shop","shops"]],
 [68,"w","M","","to visit a friend for a short time",["to pop round","to show off","to make fun of"]],
@@ -14756,7 +14756,7 @@ G5T4:[
 [74,"w","C","","She plays the ___ at the school concert.",["guitar","camera","tent"]],
 [74,"w","C","","Your room is a mess. Please tidy it ___.",["up","of","on"]],
 [74,"r","P","@t What are they doing?; Selim=flying a kite; Ayla and Can=having a picnic; Rob=feeding the ducks; Mum=resting","What is Rob doing?",["He is feeding the ducks.","He is flying a kite.","He is resting."]],
-[74,"r","P","@t What are they doing?; Selim=flying a kite; Ayla and Can=having a picnic; Rob=feeding the ducks; Mum=resting","Who are having a picnic?",["Ayla and Can","Selim and Rob","Mum and Rob"]],
+[74,"r","P","@t What are they doing?; Selim=flying a kite; Ayla and Can=having a picnic; Rob=feeding the ducks; Mum=resting","Who is having a picnic?",["Ayla and Can","Selim and Rob","Mum and Rob"]],
 [74,"r","P","@t What are they doing?; Selim=flying a kite; Ayla and Can=having a picnic; Rob=feeding the ducks; Mum=resting","What is Mum doing?",["She is resting.","She is cooking.","She is having a picnic."]],
 [74,"r","F","@t What are they doing?; Selim=flying a kite; Ayla and Can=having a picnic; Rob=feeding the ducks; Mum=resting","Selim is flying a kite.",["True","False"]],
 [74,"r","F","@t What are they doing?; Selim=flying a kite; Ayla and Can=having a picnic; Rob=feeding the ducks; Mum=resting","Ayla is feeding the ducks.",["False","True"]],
@@ -15407,7 +15407,7 @@ G5T8:[
 [129,"r","A","","Where are you going to go this summer?",["I’m going to go to the seaside.","I go to school every day.","I am going home by bus now."]],
 [129,"r","A","","What are you going to do by the lake?",["We’re going to have a picnic.","It is a beautiful lake.","Yes, we are."]],
 [129,"r","A","","How is the weather there?",["It is warm and sunny.","It is a big hotel.","It is on Monday."]],
-[129,"g","W","","We are going to ___ the view from the tower.",["watch","watches","watching"]],
+[129,"g","W","","We are going to ___ the boats from the tower.",["watch","watches","watching"]],
 [129,"g","W","","They ___ going to have a picnic by the lake.",["are","is","do"]],
 [129,"g","O","","",[["we","are","going to","explore","the valley"]]],
 [129,"g","O","","",[["she","is","going to","make","a sandcastle"]]],
