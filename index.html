@@ -121,6 +121,10 @@ button,input{line-height:1.3}
 @media (min-width:641px) and (max-height:800px){#menu:has(.path){gap:8px;padding-top:6px}#menu:has(.path) #logo{width:26vh}.path{padding:8px 18px 14px}.path ol{margin:5px 0 8px}.path li{padding-block:2px}.modes.doors.doors button{padding-block:4px}.modes.doors .pic{width:38px;height:38px}}
 #menu .copy{margin:-6px 0 -10px;font-size:.8rem;font-weight:600;line-height:1.2;color:#fff;text-shadow:0 1px 2px #16255c}
 @media (min-width:700px){#menu{position:relative}#menu .copy{position:absolute;left:0;right:0;bottom:4px;margin:0}}
+#menu .who{margin:-4px 0;gap:4px 12px}.who button{min-height:44px;font-size:1.15rem!important}.who button small,.nocode small{font-size:.9em;color:#b23a00}
+@media (min-width:501px) and (max-height:830px){#menu:has(.hero) #logo{width:40vh}#menu:has(.hero) .hero{padding-block:3px;font-size:1.4rem}}
+.nocode button{min-height:44px}#menu .lost{margin:0;max-width:620px;font-size:1.1rem;font-weight:600;line-height:1.35;text-shadow:0 1px 3px #16255c}.lost small{display:block;font-size:1em}
+.eye{position:relative;display:inline-flex;max-width:100%}.eye input{padding-right:60px;box-sizing:border-box}#menu .eye button{all:unset;position:absolute;right:8px;top:0;bottom:0;width:46px;display:grid;place-items:center;cursor:pointer;color:#16255c}.eye svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}#menu .eye button:focus-visible{outline:3px solid #ff9a1f;border-radius:10px}.eye .off path:last-child{display:none}
 .mini button{min-width:0;font-size:1rem;padding:4px 16px;background:#fffdf5;box-shadow:0 3px 0 #16255c}
 #menu .note{max-width:620px;margin:0;font-size:1.25rem;background:#fffdf5;color:#16255c;border:3px solid #16255c;border-radius:14px;padding:6px 16px}#menu .note.bad{background:#ffd9d3}
 .topics{display:grid;gap:18px;width:min(760px,100%)}
@@ -17182,7 +17186,7 @@ function screen(){
   const t=own(h),code=menu.querySelector("input"),note=menu.querySelector(".note"),en=t.replace(/^[^A-Za-z]+/,"");
   if(code&&code.type==="password")return null;   // the teacher code
   const wrong=note&&SAY.find(x=>x[0].test(note.textContent)),back=[...menu.querySelectorAll("button")].some(b=>/Back/.test(b.textContent))&&"*← Back*: geri dön.";
-  if(code)return code.getAttribute("aria-label")==="Code"?{en,tr:/Quiz/.test(t)?"Öğretmeninden kısa sınav":"Kodunu yaz",l:[wrong&&wrong[1],"Öğretmeninin sana verdiği kodu kutuya yaz. Boşluk bırakma.","Kodunu bilmiyorsan öğretmenine sor.","*Enter ▶*: gir.",back].filter(Boolean)}
+  if(code)return code.getAttribute("aria-label")==="Code"?{en,tr:/Quiz/.test(t)?"Öğretmeninden kısa sınav":"Kodunu yaz",l:[wrong&&wrong[1],"Öğretmeninin sana verdiği kodu kutuya yaz. Boşluk bırakma.","Kodunu bilmiyorsan öğretmenine sor.",menu.querySelector(".nocode")&&"*No code? Try the game*: kodun yoksa oyunu dene. Sonuçların kaydedilmez.","*Enter ▶*: gir.",back].filter(Boolean)}
     :{en,tr:/Quiz/.test(t)?"Öğretmeninden kısa sınav":"Adın ne?",l:["Adını kutuya yaz.","*Join ▶* ya da *Start ▶*: başla.",back].filter(Boolean)};
   if(/Quiz/.test(t))return{en,tr:"Öğretmeninden kısa sınav",l:["*questions*: soru sayısı.","*Start ▶*: başla.","*I am another student*: adı görünen öğrenci sen değilsen buna bas."]};
   if(/No connection/.test(t))return{en,tr:"Bağlantı yok",l:["Kodunu kontrol etmek için internet gerekir.","*↻ Try again*: yeniden dene.",back]};
@@ -17530,8 +17534,15 @@ const all=()=>{
   const t=tiles(),g=myGrade(),part={"Home Practice":"home","Rule the World":"home","Practice Test":"test"};   // a grade without these parts does not see their cards
   [...t.children].forEach(b=>{const m=part[b.querySelector("b").textContent];if(m&&g&&!POOLS[poolKey(m,g)].length)b.remove()});
   show(el("h2","All themes"),t,backTo(main))};
-function main(){asked++;flush();cur=null;forget("sc_cur");show($("logoT").content.cloneNode(true),...(onPath()?pathCard():[...(user||TRIAL?[]:[pathDoor()]),el("h2","Choose a mode"),tiles()]),
-  mini(...(TRIAL?[el("span","Trial version · results are not saved")]:user?[el("span",user.name+(user.cls?" · "+user.cls:"")),el("button","Sign out",signOut)]:[]),el("button","About Enbika",()=>{location.href="tanitim/"+(TRIAL?"?deneme":"")}),TRIAL?el("button","Print tests and words",()=>play("print")):el("button","Teacher page",teacherPage)),COPY())}   // tanitim/ = the introduction page for students, parents and teachers
+function main(){asked++;flush();cur=null;forget("sc_cur");show($("logoT").content.cloneNode(true),who(),...(onPath()?pathCard():[...(user||TRIAL?[]:[pathDoor()]),el("h2","Choose a mode"),tiles()]),
+  mini(...(TRIAL?[el("span","Trial version · results are not saved")]:user?[el("button","Sign out",signOut)]:[]),el("button","About Enbika",()=>{location.href="tanitim/"+(TRIAL?"?deneme":"")}),TRIAL?el("button","Print tests and words",()=>play("print")):el("button","Teacher page",teacherPage)),COPY())}   // tanitim/ = the introduction page for students, parents and teachers
+// under the logo: "Sign in", or who is signed in on this device. "Not you?" stays there all the time, because the next child can sit down at the same open page.
+function who(){
+  const d=TRIAL?mini(two(el("button","",()=>{location.href=location.pathname}),"I have a code"," · Kodum var"))
+    :user?mini(el("span",user.name+(user.cls?" · "+user.cls:"")),two(el("button","",()=>{signOut();askSign()}),"Not you?"," · Sen değil misin?"))
+    :mini(two(el("button","",askSign),"Sign in"," · Giriş yap"));
+  d.classList.add("who");return d;
+}
 // the copyright line under the main menu
 const COPY=()=>{const p=el("p","© 2026 Ali Kaytan. All rights reserved. Textbook material belongs to its owners.");p.className="copy";return p};
 function askName(mode){
@@ -17720,13 +17731,13 @@ async function enter(mode){
   askCode(LOCKED[mode]?LOCKED[mode]+" is for the teacher":"What is your code?",LOCKED[mode]?"Write the teacher code.":"Write the code that your teacher gave you.",LOCKED[mode]?"password":"text",async code=>{
     const r=await api({a:"login",code});
     if(r.error==="setup")return"The student list is not ready. Tell your teacher.";
-    if(!r.ok)return"This code is not right. Look at it again. Check the small and capital letters, too.";
+    if(!r.ok)return"This code is not right. Look at it again.";
     if(LOCKED[mode]&&r.role!=="teacher")return"This is a student code. Only the teacher can open this part.";
     signIn(r,code);go(mode);
-  });
+  },false,true);
 }
 // check(code) returns the message to show, or nothing when the code is right
-function askCode(title,text,type,check,only){   // only: no way back to the menu
+function askCode(title,text,type,check,only,help){   // only: no way back to the menu; help: what to do without a code
   const i=el("input"),msg=note(text),ok=el("button","Enter ▶");
   i.type=type;i.placeholder="Your code";i.maxLength=40;i.autocomplete="off";i.autocapitalize="none";i.spellcheck=false;i.setAttribute("autocorrect","off");i.setAttribute("aria-label","Code");msg.setAttribute("role","status");
   const send=async()=>{
@@ -17738,7 +17749,31 @@ function askCode(title,text,type,check,only){   // only: no way back to the menu
     ok.disabled=false;msg.textContent=wrong;msg.classList.add("bad");i.select();
   };
   ok.onclick=send;i.onkeydown=e=>{if(e.key==="Enter")send()};
-  show(el("h1",title),msg,i,ok,...(only?[]:[backTo(main)]));i.focus();
+  const more=[];
+  if(help){
+    const d=mini(two(el("button","",()=>{location.href=location.pathname+"?deneme"}),"No code? Try the game"," · Kodum yok, denemek istiyorum"));d.classList.add("nocode");more.push(d);
+    if(type==="text"){const p=two(el("p"),"Lost your code? Ask your English teacher.","Kodunu kaybettiysen İngilizce öğretmenine sor.");p.className="lost";more.push(p)}
+  }
+  show(el("h1",title),msg,help&&type==="text"?eye(i):i,ok,...more,...(only?[]:[backTo(main)]));i.focus();
+}
+// Teachers write their code in the same box, so it can be hidden on the board
+function eye(i){
+  const d=el("div"),b=el("button","",()=>{const off=i.type==="text";i.type=off?"password":"text";draw();i.focus()}),draw=()=>{const off=i.type!=="text";b.className=off?"":"off";b.setAttribute("aria-label",off?"Show the code":"Hide the code");b.title=off?"Show the code":"Hide the code"};
+  b.type="button";b.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16c6-11 20-11 26 0-6 11-20 11-26 0z"/><circle cx="16" cy="16" r="4.5"/><path d="M5 27 27 5"/></svg>';
+  d.className="eye";d.append(i,b);draw();return d;
+}
+// "Sign in": one box for students and teachers, the code says who it is. A student's results come together with the code, so My path opens at once.
+function askSign(){
+  status();   // wakes the script up while the code is written
+  askCode("What is your code?","Write the code that your teacher gave you. Teachers use the same box.","text",async code=>{
+    let r=await api({a:"mine",code});
+    if(r.ok){signIn({role:"student",...r},code);mineKeep(r);return main()}
+    const list=r.error;
+    if(list!=="code"&&list!=="setup"&&list!=="action")throw 0;
+    if(list==="action"||code.length>=8)r=await api({a:"login",code});   // a teacher code has 8 letters or more; "action" = an older script without "mine"
+    if(r.ok){signIn(r,code);return main()}
+    return list==="setup"?"The student list is not ready. Tell your teacher.":"This code is not right. Look at it again.";
+  },false,true);
 }
 function signIn(r,code){
   user={role:r.role,name:r.name,cls:r.cls||""};if(r.key)user.key=r.key;if(r.tid)user.tid=r.tid;   // key: opens only the teacher's place in the book
@@ -17977,13 +18012,18 @@ const sayLine=t=>{const p=el("p",t);p.className="say";p.setAttribute("role","sta
 const field=(label,e)=>{const l=el("label",label+" ");l.append(e);return l};
 function deskOpen(title,o,then){deskShow(top3(title,el("button","⌂ Menu",deskClose)),sayLine(""));$("desk").querySelector(".top3 button").insertAdjacentElement("beforebegin",el("button","↻ Try again",()=>deskOpen(title,o,then)));deskSend(o,then)}
 
+// The codes are hidden until the teacher asks for them: the Teacher page can be open on the board.
+let codesOn=false;
+const secret=code=>{const s=el("span",codesOn?code:"••••••");s.code=code;return s};
+const codeKey=()=>{const b=el("button",codesOn?"Hide codes":"Show codes",()=>{codesOn=!codesOn;b.textContent=codesOn?"Hide codes":"Show codes";$("desk").querySelectorAll("td.code span").forEach(s=>{s.textContent=codesOn?s.code:"••••••"})});return b};
 function deskStaff(r,text=""){
+  if(!r)codesOn=false;
   if(!r)return deskOpen("Teachers",{a:"teachers",op:"list"},deskStaff);
   const i=el("input"),go=()=>{const name=i.value.trim();if(!name)return i.focus();deskSend({a:"teachers",op:"add",name},x=>deskStaff(x,name+" is added. Give the code only to this teacher."))};
   i.maxLength=40;i.placeholder="Name of the teacher";i.setAttribute("aria-label","Name of the teacher");i.onkeydown=e=>{if(e.key==="Enter")go()};
-  deskShow(top3("Teachers",el("button","← Teacher page",deskLoad),el("button","⌂ Menu",deskClose)),
+  deskShow(top3("Teachers",el("button","← Teacher page",deskLoad),...(r.teachers.length?[codeKey()]:[]),el("button","⌂ Menu",deskClose)),
     mini(i,el("button","＋ Add",go)),sayLine(text),
-    r.teachers.length?grid(["Teacher","Code","Students","",""],r.teachers.map(([id,name,code,n])=>({mark:["","code"],cells:[name,code,n,
+    r.teachers.length?grid(["Teacher","Code","Students","",""],r.teachers.map(([id,name,code,n])=>({mark:["","code"],cells:[name,secret(code),n,
       el("button","New code",()=>{if(confirm("Make a new code for "+name+"?\n\nThe old code stops working. The students and results stay."))deskSend({a:"teachers",op:"code",id},x=>deskStaff(x,name+" has a new code."))}),
       el("button","Delete",()=>{if(confirm("Delete "+name+"?\n\n"+n+" student(s) and all their results are deleted too. You cannot undo this."))deskSend({a:"teachers",op:"del",id},x=>deskStaff(x,name+" is deleted."))})]}))):el("p","No other teachers yet."),
     note("The teacher opens "+SITE+", taps “Teacher page” and writes this code. There the teacher adds the classes, and the students get their codes. Every teacher sees only their own students. You do not see their students here."));
@@ -18000,6 +18040,7 @@ function shortNames(text){
   return out.map(x=>x.slice(0,30));
 }
 function deskClasses(r,text=""){
+  if(!r)codesOn=false;
   if(!r)return deskOpen("My classes",{a:"classes",op:"list"},deskClasses);
   const by={};r.students.forEach(s=>(by[s[2]]=by[s[2]]||[]).push(s));
   const names=Object.keys(by).sort((a,b)=>a.localeCompare(b,"tr",{numeric:true}));names.forEach(c=>by[c].sort((a,b)=>a[1].localeCompare(b[1],"tr")));
@@ -18021,10 +18062,10 @@ function deskClasses(r,text=""){
   const add=el("details");add.open=!names.length;add.className="add";
   add.append(el("summary","＋ Add a class or new students"),mini(field("Grade",grade),field("Class",section)),el("p","Students: one name in a line. You can paste a list."),box,see,save,
     note("Only the first name and the first letter of the surname are saved. You can write nicknames too. Do not write school numbers."));
-  deskShow(top3("My classes",el("button","← Results",deskLoad),el("button","⌂ Menu",deskClose)),sayLine(text),add,
+  deskShow(top3("My classes",el("button","← Results",deskLoad),...(names.length?[codeKey()]:[]),el("button","⌂ Menu",deskClose)),sayLine(text),add,
     ...names.flatMap(c=>[top3(`${c} · ${by[c].length} student(s)`,el("button","Print the codes",()=>deskSlips(c,by[c],r)),
         el("button","Delete the class",()=>{if(confirm(`Delete ${c}?\n\n${by[c].length} student(s) and all their results are deleted. You cannot undo this.`))act({op:"del",ids:by[c].map(s=>s[0])},c+" is deleted.")})),
-      grid(["Student","Code","","",""],by[c].map(([id,name,,code])=>({mark:["","code"],cells:[name,code,
+      grid(["Student","Code","","",""],by[c].map(([id,name,,code])=>({mark:["","code"],cells:[name,secret(code),
         el("button","Change the name",()=>{const n=prompt("New name:",name),s=n&&shortNames(n.replace(/\n/g," "))[0];if(s&&s!==name)act({op:"name",id,name:s},name+" → "+s)}),
         el("button","New code",()=>{if(confirm(`Make a new code for ${name}?\n\nThe old code stops working. The results stay.`))act({op:"code",id},name+" has a new code.")}),
         el("button","Delete",()=>{if(confirm(`Delete ${name} and all the results?\n\nYou cannot undo this.`))act({op:"del",ids:[id]},name+" is deleted.")})]})))]));
@@ -18209,15 +18250,7 @@ function pathCard(){
   pic(box);return[title,box,doors];
 }
 // nobody has signed in yet: the code opens the path
-const pathDoor=()=>{const b=two(el("button","",()=>{
-  status();   // wakes the script up while the code is written
-  askCode("What is your code?","Write the code that your teacher gave you.","text",async code=>{
-    const r=await api({a:"mine",code});
-    if(r.error==="setup")return"The student list is not ready. Tell your teacher.";
-    if(r.error==="code")return"This code is not right. Look at it again. Check the small and capital letters, too.";
-    if(!r.ok)throw 0;
-    signIn({role:"student",...r},code);mineKeep(r);main();
-  })}),"▶ My path","Adım adım çalış");b.className="hero";return b};
+const pathDoor=()=>{const b=two(el("button","",askSign),"▶ My path","Adım adım çalış");b.className="hero";return b};
 $("next").textContent="My path ▶";$("next").onclick=()=>main();
 // "Grade 5 – Theme 1 – School Life" -> the theme and its grade
 const unitOf=name=>{for(const[g]of GRADES){const p=unitsOf(g).find(x=>(x.sheet||x.name)===name);if(p)return{g,p}}return null};
