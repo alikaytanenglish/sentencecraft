@@ -16734,10 +16734,9 @@ function words(key,fix){
   return stop(q.replace("___",x).split(" "));
 }
 const stop=w=>{w=w.filter(Boolean);if(!/[.?!]$/.test(w[w.length-1]))w[w.length-1]+=question(w.join(" "))?"?":".";return w};
-// at most five bricks on a finished floor, so that a long sentence still fits on a phone
-function bricks(w){w=[...w];while(w.length>5||(w.length>3&&w.join(" ").length>30)){let k=0,n=99;for(let i=0;i<w.length-1;i++)if(w[i].length+w[i+1].length<n){n=w[i].length+w[i+1].length;k=i}w.splice(k,2,w[k]+" "+w[k+1])}return w}
 const colour=id=>COLOURS[(+/\d+$/.exec(id)[0]-1)%8];
-function floor(w,c){const e=mk("div","tw-floor",...bricks(w).map(x=>mk("span","",x)));e.style.setProperty("--tc",c);return e}
+// a finished floor is one piece with the whole sentence; only the sentence that is being built has separate words
+function floor(w,c){const e=mk("div","tw-floor",mk("span","",w.join(" ")));e.style.setProperty("--tc",c);return e}
 // the letters get smaller until the sentence fits on its floor
 function fit(root){root.querySelectorAll(".tw-floor").forEach(e=>{e.style.fontSize="";e.classList.remove("tight");const out=()=>e.scrollWidth>e.clientWidth+1;let s=parseFloat(getComputedStyle(e).fontSize);while(s>13&&out())e.style.fontSize=(s-=.5)+"px";if(out())e.classList.add("tight");while(s>9&&out())e.style.fontSize=(s-=.5)+"px"})}
 const hero=()=>{try{const h=localStorage.getItem("sc_tower_hero");return HEROES.includes(h)?h:HEROES[0]}catch(e){return HEROES[0]}};
@@ -16828,9 +16827,9 @@ function play(done,id,miss){
     if(it.type==="order"){
       const answers=it.d.split("|"),q=question(answers[0])||isQ(answers[0]),first=answers[0].split(" ").map(clean),bank=mk("div","bank"),space=mk("i","tw-space"),check=mk("button","go","Check");
       let w=mix(first);if(w.join(" ")===first.join(" "))w.reverse();
-      const ready=()=>{check.disabled=bank.children.length>0;space.hidden=!bank.children.length};
+      const ready=()=>{check.disabled=bank.children.length>0;space.hidden=!bank.children.length;line.classList.toggle("empty",!line.querySelector("button"))};
       w.forEach(x=>{const b=brick(x,()=>{const was=b.getBoundingClientRect();if(b.parentNode===bank)line.insertBefore(b,space);else bank.append(b);ready();FX.move(b,was)});bank.append(b)});
-      line.append(space,mk("span","end",q?"?":"."));say("order",q?"Make a question":"Put in order");
+      const help=mk("span","tw-help",mk("b","","Tap the words in order"),mk("small","","Kelimelere sırayla dokun"));help.lastChild.lang="tr";line.append(help,space,mk("span","end",q?"?":"."));say("order",q?"Make a question":"Put in order");
       check.type="button";check.onclick=()=>{const made=[...line.querySelectorAll("button")].map(x=>x.textContent).join(" ").toLowerCase(),hit=answers.find(a=>clean(a).toLowerCase()===made);
         mark(!!hit,clean(hit||answers[0])+(q?"?":"."),q?"Question: question word / helping verb first.":"Check: who + verb + the rest.")};
       ready();panel.push(bank,check);
@@ -16863,7 +16862,7 @@ function play(done,id,miss){
       S.streak=0;S.wrong.push(answer);S.missed.push(it);tone([220,160],"sawtooth",.28);ui.card.classList.add("bad");
       if(!S.only&&!S.q.slice(S.n+1).includes(it))S.q.push(it);   // the floor is still empty: the same sentence comes again at the end
       [...line.children].forEach((b,i)=>move(b,[{transform:"none"},{transform:`translate(${(i%2?1:-1)*(8+i*3)}px,${6+i%3*6}px) rotate(${(i%2?1:-1)*(7+i*2)}deg)`}],{duration:300,easing:"ease-in",fill:"forwards"}));
-      const f=floor(w,"#fff");ui.panel.replaceChildren(mk("h1","no","❌ Not yet"),mk("p","tw-hint","Correct answer:"),f,mk("p","tw-hint",hint||""),...(guess?[mk("p","tw-hint","🐢 Too fast! Read the correct answer first.")]:[]),listen,next);fit(ui.panel);
+      const f=floor(w,"#fff3b8");ui.panel.replaceChildren(mk("h1","no","❌ Not yet"),mk("p","tw-hint","Correct answer:"),f,mk("p","tw-hint",hint||""),...(guess?[mk("p","tw-hint","🐢 Too fast! Read the correct answer first.")]:[]),listen,next);fit(ui.panel);
       if(guess){next.disabled=true;setTimeout(()=>{next.disabled=false},3500)}
     }
     FX.in(ui.panel,{y:14,ms:260});if(!muted)speak(say||answer,650);
@@ -16908,13 +16907,14 @@ body.tw-on .tw-card{background:none;border:0;box-shadow:none;border-radius:0;pad
 body.tw-on .tw-card .bk-b.on{top:10px!important}body.tw-on .tw-card .tr-b.tr-b.tr-b{top:10px!important}
 .tw-card .how.how.how{background:none;border:0;box-shadow:none;color:#fff;text-transform:none;letter-spacing:0;font-size:1.75rem;line-height:1.15;margin:10px 0 0;padding:0 16px}
 .tw-site{flex:1 1 0;min-height:0;width:min(640px,100% - 32px);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;padding-bottom:0;overflow:visible}
-.tw-now,.tw-stack{width:100%;display:flex;flex-direction:column;gap:2px}.tw-stack{min-height:0}.tw-now{margin-top:-2px}
-.tw-now .tw-line{--ink:#16255c;min-height:62px;margin:0;padding:0;gap:3px 0;justify-content:flex-start;align-items:stretch;background:#fff3b8;border:3px dashed #16255c;border-radius:10px}
-.tw-line .tw-brick.tw-brick{flex:1 1 auto;display:grid;place-items:center;min-height:56px;margin:0;padding:0 .55em;font-size:1.35rem;font-weight:700;line-height:1;background:var(--tc);border:3px solid #16255c;border-radius:9px!important;box-shadow:none;rotate:none}
+.tw-now,.tw-stack{width:100%;display:flex;flex-direction:column;gap:2px}.tw-stack{min-height:0}.tw-now{margin-bottom:12px}.good .tw-now{margin-bottom:0}
+.tw-now .tw-line{--ink:#16255c;min-height:62px;margin:0;padding:0;gap:3px 0;justify-content:flex-start;align-items:stretch;background:#fffdf5;border:3px dashed #16255c;border-radius:10px}
+.tw-line .tw-brick.tw-brick{flex:1 1 auto;display:grid;place-items:center;min-height:56px;margin:0;padding:0 .55em;font-size:1.35rem;font-weight:700;line-height:1;background:#ffd447;border:3px solid #16255c;border-radius:9px!important;box-shadow:none;rotate:none}
+.tw-help{display:none}.empty .tw-help{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.2;color:#16255c}.tw-help b{font-size:1.2rem;font-weight:800}.tw-help small{font-size:1rem;font-weight:700;color:#7a2c00}.empty .tw-space{display:none}
 .tw-line .tw-space{flex:2 1 64px;min-height:50px}.tw-line .tw-space[hidden]{display:none}.tw-now .tw-line .end{flex:none;display:grid;place-items:center;padding:0 12px 0 6px;color:#16255c}.tw-now .tw-line .tw-gap{flex:1 1 84px;min-height:50px;margin:3px;border:3px dashed #16255c;border-radius:9px;background:#fff}
 .tw-now .tw-floor{height:60px;font-size:23px}
 .tw-panel{flex:none;box-sizing:border-box;width:100%;min-height:min(46dvh,350px);background:#fff;border-top:3px solid #16255c;padding:20px 16px 26px;display:flex;flex-direction:column;align-items:center;gap:12px;color:#16255c}
-.tw-panel .bank{display:flex;flex-wrap:wrap;gap:14px 10px;justify-content:center;max-width:640px;min-height:60px}.tw-panel .bank button{margin:0;min-height:54px;min-width:54px;padding:0 18px;font-size:1.35rem;font-weight:700;background:var(--tc);border-radius:10px;box-shadow:0 5px 0 #16255c;rotate:none!important}
+.tw-panel .bank{display:flex;flex-wrap:wrap;gap:14px 10px;justify-content:center;max-width:640px;min-height:60px}.tw-panel .bank button{margin:0;min-height:54px;min-width:54px;padding:0 18px;font-size:1.35rem;font-weight:700;background:#fff;border-radius:10px;box-shadow:0 4px 0 #b9c6e8,0 7px 0 #16255c;rotate:none!important}
 .tw-panel .bank button:active{transform:translateY(4px);box-shadow:0 1px 0 #16255c}
 .tw-panel .go{margin:auto 0 0;width:min(440px,100%);min-height:62px;font-size:1.6rem;background:#ffd447;border-radius:18px;box-shadow:0 5px 0 #d99a00,0 8px 0 #16255c}.tw-panel .go:disabled{opacity:.45}
 .tw-panel h1{margin:0;font-size:2rem;line-height:1.1}.tw-hint{margin:0;font-size:1.15rem;font-weight:700;line-height:1.3;text-align:center}.tw-panel .tw-floor{width:min(640px,100%);align-self:center;height:54px;font-size:22px}
