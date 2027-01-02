@@ -36,7 +36,7 @@ Teacher page > "Print tests and words". Program `index.html` içinde `f_print` b
 Koduyla giren öğrenci önce kendi yolunu görür: kelimeler, cümle kurma, yanlışlar, test. Testte 10 soruda 7 doğru o temayı bitirir; altında kalırsa önce yanlışlar ve zor kelimeler gelir. Bütün bölümler "All themes" altında durur; sınıfın temasından sonraki temalar orada kilitlidir. Her sınıfın teması Teacher page'de "Where are your classes now?" altından seçilir ve Google tablosunda "Class themes" sayfasında saklanır (yeni `google-sheet/Code.gs` gerekir).
 
 ## Kule denemesi
-`…/?kule` adresi yeni görünümü ("cümlelerden kule") 6. sınıf Theme 3'te, uydurma bir öğrenciyle açar. Hiçbir menüde bağlantısı yoktur, hiçbir şey kaydedip göndermez; sonuçları cihazda `kule_` ile başlayan ayrı adlarda durur. Kod: `index.html` içindeki `tower` bloğu.
+`…/?kule` adresi deneme bağlantısı (`?deneme`) gibi açılır: kod istemez, sonuç kaydetmez. İki farkı vardır: Home Practice'te her doğru cevap kartın yanında (telefonda altında) kuleye bir kat ekler, arka planlar gradyan yerine düz renkli gökyüzüdür. Top 10'daki adlar uydurmadır. Hiçbir menüde bağlantısı yoktur. Kod: `index.html` içindeki `tower` bloğu.
 
 ## Telif
 © 2026 Ali Kaytan. Tüm hakları saklıdır.

@@ -16715,221 +16715,64 @@ window.placeBack=place;place();
 })();
 </script>
 <script id="tower">
-// ===== TOWER (trial, only with …/?kule): every sentence that the student builds becomes a floor. =====
-// The main page uses it for the first screen (TOWER.main), Home Practice for the questions (TOWER.play; play() adds this block after the Home page).
-// The floors are not stored: they come from the keys of the right answers in the student's results, so the tower is the same on every device.
+// ===== TOWER (trial, only with …/?kule): Home Practice stays as it is; every right answer also becomes a floor of a tower next to the card.
+// On a wide screen the tower stands on the left of the card, on a phone below it. A new game starts a new tower. =====
 const TOWER=(()=>{
-const COLOURS=["#8fd0ff","#ffa198","#b5ec8c","#cdb0ff","#ffb765","#74e3d2","#ffaee0","#fff3c4"],HEROES=["🦁","🐤","🐬","🦅","🦊","🐱","🦕","🦉"],NEED=10;
+const COLOUR_={order:"#8fd0ff",pick:"#ffd447",tf:"#b5ec8c",read:"#ffb3c8",bug:"#ffa9a0",quiz:"#cdb0ff"};   // the colours of the yellow/blue/… titles of the questions
 const mk=(tag,cls,...k)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.append(...k);return e};
-const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,move=(e,frames,o)=>e.animate&&!calm?e.animate(frames,o):null;
-const clean=t=>t.split("_").join(" ");
-const question=t=>/^(What|Where|When|Who|Who's|Whose|Which|Why|How|Is|Are|Am|Do(?! not)|Does|Did|Have|Has|Can|Will|Was|Were|Would|Could|Should|Shall|May)([ _]|$)/.test(t);
-// key of an answer -> the words of its sentence ("has_got" is one brick); null when the question is not one sentence
-function words(key,fix){
-  const i=key.indexOf(":"),type=key.slice(0,i),text=key.slice(i+1);
-  if(type==="order"){const a=text.split("|")[0];return stop(a.split(" ").map(clean))}
-  const[q,x]=text.split("|");
-  if(type==="bug"){const good=fix&&fix(q,x);return good?stop(q.replace(new RegExp("\\b"+x+"\\b"),good).split(" ")):null}
-  if(type!=="pick"||!/^[^\n]*___[^\n]*$/.test(q)||/[.?!…].*[.?!]/.test(q)||/[–…:(]/.test(q)||q.length>46||x.length>20)return null;
-  return stop(q.replace("___",x).split(" "));
-}
-const stop=w=>{w=w.filter(Boolean);if(!/[.?!]$/.test(w[w.length-1]))w[w.length-1]+=question(w.join(" "))?"?":".";return w};
-const colour=id=>COLOURS[(+/\d+$/.exec(id)[0]-1)%8];
-// a finished floor is one piece with the whole sentence; only the sentence that is being built has separate words
-function floor(w,c){const e=mk("div","tw-floor",mk("span","",w.join(" ")));e.style.setProperty("--tc",c);return e}
-// the letters get smaller until the sentence fits on its floor
-function fit(root){root.querySelectorAll(".tw-floor").forEach(e=>{e.style.fontSize="";e.classList.remove("tight");const out=()=>e.scrollWidth>e.clientWidth+1;let s=parseFloat(getComputedStyle(e).fontSize);while(s>13&&out())e.style.fontSize=(s-=.5)+"px";if(out())e.classList.add("tight");while(s>9&&out())e.style.fontSize=(s-=.5)+"px"})}
-const hero=()=>{try{const h=localStorage.getItem("sc_tower_hero");return HEROES.includes(h)?h:HEROES[0]}catch(e){return HEROES[0]}};
-function animal(tap){
-  const b=mk(tap?"button":"div","tw-hero",picture(hero()));if(!tap)return b;
-  b.type="button";b.setAttribute("aria-label","Change your animal");
-  b.onclick=()=>{const h=HEROES[(HEROES.indexOf(hero())+1)%HEROES.length];try{localStorage.setItem("sc_tower_hero",h)}catch(e){}b.replaceChildren(picture(h));hop(b)};return b;
-}
-const hop=(e,o={})=>move(e,[{transform:"none"},{transform:"translateY(-26px) scale(.96,1.06)",offset:.4},{transform:"none",offset:.75},{transform:"scale(1.08,.9)",offset:.86},{transform:"none"}],{duration:620,easing:"ease-out",...o});
-// the sky: night above, day below
-function sky(ground){
-  const w=innerWidth,h=innerHeight,r=(i=>()=>(i=(i*16807)%2147483647)/2147483647)(11),box=mk("div","tw-sky");box.setAttribute("aria-hidden","true");
-  const wave=(y,a,c)=>`<path d="M0 ${y}Q${w/4} ${y-a} ${w/2} ${y}T${w} ${y}V${h}H0Z" fill="${c}"/>`,cloud=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="#fff"><circle cx="20" cy="24" r="16"/><circle cx="44" cy="16" r="20"/><circle cx="68" cy="26" r="14"/><rect x="6" y="24" width="76" height="16" rx="8"/></g>`;
-  let s=`<rect width="${w}" height="${h}" fill="#111c52"/>`;for(let i=0;i<Math.min(90,w/10);i++)s+=`<circle cx="${r()*(ground&&w<700?w*.5:w)}" cy="${66+r()*h*.2}" r="${1+r()*1.6}" fill="#fff"/>`;
-  s+=wave(h*.28,20,"#2448a8")+wave(h*.44,18,"#3a80d8")+wave(h*.62,16,"#a9dbff")+cloud(w*.03,h*.5,.8)+cloud(w*.78,h*.68,.9)+(w>900?cloud(w*.17,h*.72,1.5)+cloud(w*.86,h*.5,1.3):"");
-  if(ground)s+=`<path d="M0 ${h-ground}Q${w*.3} ${h-ground-44} ${w*.62} ${h-ground}T${w} ${h-ground-14}V${h}H0Z" fill="#4fa845"/><path d="M0 ${h-ground+14}H${w}V${h}H0Z" fill="#6cbf57"/>`;
-  box.innerHTML=`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${s}</svg>`;return box;
-}
-const style=()=>{if(document.getElementById("towercss"))return;const s=mk("style");s.id="towercss";s.textContent=CSS_;document.head.append(s)};
-
-// The points of a theme come from the saved results: 10 for every right answer. A wrong one takes nothing away, because the sentence comes again.
-const RIGHT_=10,total=l=>l.reduce((n,r)=>n+RIGHT_*r,0);
-
-// ---- FIRST SCREEN. o = {s: pathState(), data, floors(id) -> lists of words, name, colour…, go, all, progress, again, fresh}
-function main(o){
-  style();
-  const s=o.s,id=s.u.p.id,c=colour(id),mine=o.floors(id),step=s.now,title=x=>x.replace(/^(\w+ \d+) – /,"$1 "),box=mk("div","tower"+(s.passed?" won":"")),tower=mk("div","tw-tower");
-  const two=(e,en,tr)=>{const t=mk("small","",tr);t.lang="tr";e.append(mk("b","",en),t);return e};
-  // what is still to do stands on top of the tower as an empty floor; the next one is yellow
-  if(!s.passed)[...s.steps.entries()].filter(([,x])=>!x.ok).reverse().forEach(([i,x])=>{
-    const n=x.en==="Make sentences"?`${Math.min(mine.length,NEED)} / ${NEED}`:x.en==="Learn the words"||x.en==="Practise your mistakes"?x.n:"";
-    const e=two(mk("div","tw-slot"+(i===step?" now":"")),x.en,x.tr);if(n)e.append(mk("em","",n));if(i===step)e.setAttribute("aria-current","step");tower.append(e)});
-  const show=mine.slice(-NEED);let more=mine.length-show.length;const rest=solid("","",c),count=()=>{rest.firstChild.textContent=`+ ${more} more ${more===1?"floor":"floors"}`;rest.hidden=!more};
-  [...show].reverse().forEach(w=>tower.append(floor(w,c)));
-  tower.append(rest);count();
-  if(s.steps[0].ok||s.passed)tower.append(solid(`${/^\w+ \d+/.exec(s.u.p.name)[0]}: words`,"✓",c));
-  [...o.before].reverse().forEach(p=>{const e=solid(title(p.name),"✓",colour(p.id));e.classList.add("done");tower.append(e)});
-  function solid(text,mark,col){const e=mk("div","tw-solid",mk("span","",text),mk("i","",mark));e.style.setProperty("--tc",col);return e}
-  const h=animal(true),first=tower.firstElementChild;
-  // the themes above this one
-  const road=mk("ol","tw-road",...[...o.after].reverse().map(p=>mk("li","",p.name.replace(/^.* – /,""))));
-  const head=mk("header","tw-head",mk("h1","",s.passed?`${/^\w+ \d+/.exec(s.u.p.name)[0]} is finished!`:"My tower"),mk("span","",o.name,mk("b","tw-pts",`⭐ ${o.points}`,mk("i",""," points"))));
-  const say=s.low!==null&&!s.passed?two(mk("p","tw-say"),`Last test: ${s.low} of 10. You need 7.`,"Son testin. 7 doğru gerekiyor."):s.passed?two(mk("p","tw-say"),o.after.length?"Great! The next theme opens with your class.":"Great! You are at the top.",o.after.length?"Harika! Sonraki tema sınıfınla birlikte açılır.":"Harika! En tepedesin."):"";
-  const go=s.passed?two(mk("button","tw-go"),"Add more floors","Kuleni yükselt"):two(mk("button","tw-go"),step===s.steps.findIndex(x=>x.en==="Make sentences")?"Build the next floor":s.next.en,step===s.steps.findIndex(x=>x.en==="Make sentences")?"Sıradaki katı kur":s.next.tr);
-  go.type="button";go.onclick=s.passed?o.more:o.go;
-  const link=(t,f)=>{const b=mk("button","",t);b.type="button";b.onclick=f;return b};
-  const wrap=mk("div","tw-wrap",tower);tower.prepend(mk("div","tw-perch",h));
-  box.append(sky(150),head,road,say,wrap,mk("div","tw-ground",go,mk("div","tw-links",link("All themes",o.all),link("My progress",o.progress),link("Start again",o.again))));
-  // the whole tower and the button stay on one screen: first the names above, then the oldest floors make room
-  const room=()=>{const l=()=>tower.querySelectorAll(".tw-floor");while(box.scrollHeight>innerHeight/(parseFloat(getComputedStyle(box).zoom)||1)+1&&l().length>3){[...l()].pop().remove();more++;count()}
-    while(road.children.length>1&&road.scrollHeight>road.clientHeight+1)road.children[1].remove();if(road.clientHeight<24)road.replaceChildren()};
-  requestAnimationFrame(()=>{room();fit(box);const fresh=o.fresh?[...tower.querySelectorAll(".tw-floor")].slice(0,o.fresh).reverse():[];
-    fresh.forEach((e,i)=>move(e,[{transform:"translateY(-60px)",opacity:0},{transform:"none",opacity:1,offset:.7},{transform:"translateY(-5px)",offset:.85},{transform:"none"}],{duration:420,delay:250+i*90,fill:"backwards",easing:"ease-in"}));
-    if(fresh.length||s.passed)hop(h,{delay:300+fresh.length*90,iterations:s.passed?3:1})});
-  return[box];
-}
-
-// ---- QUESTIONS in Home Practice. done = the floors that stand already, miss = the keys of the sentences that went wrong: they come first
-function play(done,id,miss,pts){
-  style();
-  const c=colour(id),fix=(q,x)=>{const b=BUG.find(d=>d[0]===q&&d[1]===x);return b&&b[2]},built=done.slice();let goal=0,ui=null,start_=0;
-  const score=ok=>{if(!ok)return;pts+=RIGHT_;if(ui){ui.pts.textContent="⭐ "+pts;move(ui.pts,[{transform:"scale(1.3)"},{transform:"none"}],{duration:300})}};
-  const brick=(t,fn)=>{const b=mk("button","tw-brick",t);b.type="button";b.onclick=fn;return b};
-  top_=()=>{const bar=el("div","","bar"),t=el("span","");t.id="t";bar.append(el("span",`${S.n+1} of ${S.q.length}`),t);t.hidden=true;return[bar]};
-  home=()=>start();
-  start=()=>{
-    loadPack(THEME.slice(6));
-    const seen=seenList(),make=(l,type)=>mix(l).map(d=>({type,d,key:type+":"+(Array.isArray(d)?d[0]+"|"+d[1]:d)})).filter(x=>words(x.key,fix)).map(x=>(x.age=seen[x.key]?seen[x.key]+Math.random()*9:0,x)).sort((a,b)=>a.age-b.age);
-    // a sentence that is not in the tower yet; when all of them are there, they come again
-    const have=new Set(built.map(w=>w.join(" "))),lists=[make(ORDER,"order"),make(PICK,"pick"),make(BUG,"bug")],q=[];
-    const take=(...l)=>{for(const old of[false,true])for(const list of l){const i=list.findIndex(x=>old||!have.has(words(x.key,fix).join(" ")));if(i>=0){const x=list.splice(i,1)[0];have.add(words(x.key,fix).join(" "));return x}}};
-    goal=built.length<NEED?NEED:built.length+5;
-    lists.forEach(l=>{for(let i=l.length-1;i>=0;i--)if(miss.includes(l[i].key)&&q.length<goal-built.length){const x=l.splice(i,1)[0];have.add(words(x.key,fix).join(" "));q.push(x)}});miss=[];
-    for(let i=q.length;i<goal-built.length;i++){const k=i%5;const[o,p,b]=lists;q.push(k===2?take(p,o,b):k===4?take(b,o,p):take(o,p,b))}
-    run({q:q.filter(Boolean)});
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+// the background: flat waves, clouds and grass instead of the colour gradient. It stands still behind everything and is drawn again when the screen turns
+function sky(){
+  document.head.append(mk("style","",`html{background:#111c52!important}html body:not(.play):not(#_){background:none!important}html body>.tw-sky{position:fixed;inset:0;z-index:-1;pointer-events:none}.tw-sky svg{display:block}html body #menu{background:none!important}`));
+  let old=null,was="";
+  const draw=()=>{
+    const w=innerWidth,h=Math.max(innerHeight,300);if(!innerWidth||was===w+"x"+h)return;was=w+"x"+h;
+    const r=(i=>()=>(i=(i*16807)%2147483647)/2147483647)(11),box=mk("div","tw-sky");box.setAttribute("aria-hidden","true");
+    const wave=(y,a,c)=>`<path d="M0 ${y}Q${w/4} ${y-a} ${w/2} ${y}T${w} ${y}V${h}H0Z" fill="${c}"/>`,cloud=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="#fff"><circle cx="20" cy="24" r="16"/><circle cx="44" cy="16" r="20"/><circle cx="68" cy="26" r="14"/><rect x="6" y="24" width="76" height="16" rx="8"/></g>`;
+    let s=`<rect width="${w}" height="${h}" fill="#111c52"/>`;for(let i=0;i<Math.min(80,w/10);i++)s+=`<circle cx="${r()*w}" cy="${r()*h*.24}" r="${.8+r()*1.3}" fill="#fff"/>`;
+    s+=wave(h*.28,18,"#2448a8")+wave(h*.5,18,"#3a80d8")+wave(h*.72,16,"#4f97e6")+cloud(w*.02,h*.56,.8)+cloud(w*.8,h*.66,.9)+(w>900?cloud(w*.86,h*.42,1.4):"");
+    s+=`<path d="M0 ${h-34}Q${w*.3} ${h-62} ${w*.62} ${h-34}T${w} ${h-44}V${h}H0Z" fill="#4fa845"/><path d="M0 ${h-22}H${w}V${h}H0Z" fill="#6cbf57"/>`;
+    box.innerHTML=`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${s}</svg>`;if(old)old.replaceWith(box);else document.body.prepend(box);old=box;
   };
-  run=more=>{clearInterval(timer);S={n:0,score:0,streak:0,time:180,wrong:[],missed:[],wait:false,quiz:true,...more};start_=built.length;ui=null;ask()};
-  const ask1=ask,mark1=mark,end1=end;
-  ask=()=>{const it=S.q[S.n];if(!it)return end();if(words(it.key,fix))return draw(it);ui=null;document.body.classList.remove("tw-on");ask1()};
-  function frame(){
-    document.body.classList.add("tw-on");document.body.querySelector(".tw-sky")?.remove();document.body.prepend(sky(0));
-    ui={pts:mk("span","tw-pts","⭐ "+pts),count:mk("span","tw-count"),how:mk("div","how order"),hero:animal(false),now:mk("div","tw-now"),stack:mk("div","tw-stack"),panel:mk("div","tw-panel")};
-    ui.card=mk("div","card tw-card",ui.pts,ui.count,ui.how,mk("div","tw-site",ui.hero,ui.now,ui.stack),ui.panel);A.className="";A.replaceChildren(ui.card);
+  draw();addEventListener("resize",draw);
+}
+function play(){
+  document.head.append(mk("style","",CSS_));
+  const box=mk("div","tw"),base=mk("div","tw-base");box.setAttribute("aria-hidden","true");let built=[],on=false;document.body.append(box);
+  const main=document.querySelector("main");
+  // what stands on the floor: the finished sentence, also for the questions with options
+  const text=(it,answer,say)=>{
+    let t=it.type==="pick"&&/True or False/.test(it.d[5]||"")?it.d[0].split("\n").pop()+(it.d[1]==="True"?" ✓":" ✗"):say||answer;if(t.length>60&&answer.includes("→ "))t=answer.split("→ ").pop();   // a long text is not a floor: only the right option
+    t=t.split("\n").pop().trim();return t.length>70?t.slice(0,67)+"…":t};
+  const kind=it=>it.type!=="pick"?it.type:/True or False/.test(it.d[5]||"")?"tf":it.d[0].includes("\n")?"read":"pick";
+  const fit=e=>{let s=parseFloat(getComputedStyle(e).fontSize);while(s>10&&e.scrollWidth>e.clientWidth+1)e.style.fontSize=(s-=.5)+"px"};
+  function draw(fall){
+    const last=main.lastElementChild;box.hidden=!on||!last;if(box.hidden)return;
+    const r=main.getBoundingClientRect(),W=innerWidth,H=innerHeight,side=r.left>=230,big=side&&H>=900,h=big?44:side?36:28;
+    const width=side?Math.min(big?460:400,r.left-36):Math.min(W-100,520),room=H-16-(side?70:last.getBoundingClientRect().bottom+16);
+    box.className="tw"+(side?" side":"")+(big?" big":"");box.style.width=width+"px";box.style.left=(side?(r.left-width)/2:W<620?14:(W-width)/2)+"px";box.style.setProperty("--h",h+"px");
+    base.textContent=built.length?`My tower: ${built.length} ${built.length===1?"floor":"floors"}`:"Your tower starts here";base.classList.toggle("empty",!built.length);
+    const n=Math.max(0,Math.floor((room-30)/(h-3)));if(room<28){box.hidden=true;return}
+    box.replaceChildren(...(n?built.slice(-n).reverse():[]).map(f=>{const e=mk("div","tw-floor",f.text);e.style.background=f.colour;return e}),base);
+    const list=box.querySelectorAll(".tw-floor");list.forEach(fit);
+    if(fall&&list[0]&&list[0].animate&&!calm)list[0].animate([{transform:"translateY(-90px)",opacity:0},{transform:"none",opacity:1,offset:.6},{transform:"translateY(-7px)",offset:.78},{transform:"none"}],{duration:560,easing:"ease-in"});
   }
-  const height=()=>{ui.stack.replaceChildren(...built.slice(-3).reverse().map(w=>floor(w,c)));fit(ui.stack)};
-  function draw(it){
-    if(!ui||!ui.card.isConnected)frame();
-    S.shown=Date.now();S.wait=false;remember(it.key);window.tapLock=Date.now()+350;
-    ui.count.textContent=S.only?`${S.n+1} of ${S.q.length}`:`Sentence ${built.length+1} of ${goal}`;
-    const line=mk("div","line tw-line"),panel=[];line.style.setProperty("--tc",c);ui.panel.style.setProperty("--tc",c);ui.card.classList.remove("good","bad");ui.now.replaceChildren(line);height();
-    const say=(cls,text)=>{ui.how.className="how "+cls;ui.how.textContent=text;if(!ui.how.isConnected)ui.count.after(ui.how)};
-    if(it.type==="order"){
-      const answers=it.d.split("|"),q=question(answers[0])||isQ(answers[0]),first=answers[0].split(" ").map(clean),bank=mk("div","bank"),space=mk("i","tw-space"),check=mk("button","go","Check");
-      let w=mix(first);if(w.join(" ")===first.join(" "))w.reverse();
-      const ready=()=>{check.disabled=bank.children.length>0;space.hidden=!bank.children.length;line.classList.toggle("empty",!line.querySelector("button"))};
-      w.forEach(x=>{const b=brick(x,()=>{const was=b.getBoundingClientRect();if(b.parentNode===bank)line.insertBefore(b,space);else bank.append(b);ready();FX.move(b,was)});bank.append(b)});
-      const help=mk("span","tw-help",mk("b","","Tap the words in order"),mk("small","","Kelimelere sırayla dokun"));help.lastChild.lang="tr";line.append(help,space,mk("span","end",q?"?":"."));say("order",q?"Make a question":"Put in order");
-      check.type="button";check.onclick=()=>{const made=[...line.querySelectorAll("button")].map(x=>x.textContent).join(" ").toLowerCase(),hit=answers.find(a=>clean(a).toLowerCase()===made);
-        mark(!!hit,clean(hit||answers[0])+(q?"?":"."),q?"Question: question word / helping verb first.":"Check: who + verb + the rest.")};
-      ready();panel.push(bank,check);
-    }else if(it.type==="pick"){
-      const[text,right,x,y,hint]=it.d,[a,b]=text.split("___"),done_=pickAnswer([text],right,false),gap=mk("i","tw-gap");
-      if(a.trim())line.append(...a.trim().split(" ").map(t=>mk("span","tw-brick",t)));line.append(gap);if(/\w/.test(b))line.append(...b.trim().split(" ").map(t=>mk("span","tw-brick",t)));
-      say("pick","Choose the word");
-      panel.push(mk("div","bank",...mix([right,x,y].filter(Boolean)).map(w=>brick(w,()=>mark(w===right,done_.text,hint,done_.say,done_.hl,done_.show)))));
-    }else{
-      const[text,bad,good]=it.d;say("bug","Tap the mistake");
-      line.append(...text.split(" ").map(w=>brick(w,()=>mark(bad.split(" ").includes(w),words(it.key,fix).join(" "),"Correct form: "+good))),mk("span","end",isQ(text)?"?":"."));
-      panel.push(mk("p","tw-hint","One brick is wrong."));
-    }
-    ui.panel.replaceChildren(...panel);FX.in(ui.panel,{x:30,y:0,ms:260});
-  }
-  mark=(ok,answer,hint,say,hl,show)=>{
-    const it=S.q[S.n],w=words(it.key,fix);if(!w||!ui){if(!S.wait)score(ok);return mark1(ok,answer,hint,say,hl,show)}
-    if(S.wait)return;S.wait=true;score(ok);
-    const guess=!ok&&Date.now()-S.shown<(it.type==="order"?4000:2000),next=mk("button","go","Next ▶"),line=ui.now.firstChild;next.type="button";
-    next.onclick=()=>{hush();S.n++;ask()};
-    const listen=mk("button","","🔊 Listen");listen.type="button";listen.onclick=()=>speak(say||answer);
-    ui.how.remove();
-    const made=it.type==="order"&&ok?stop([...line.querySelectorAll("button")].map(b=>b.textContent)):w;   // another correct order stays as the student built it
-    if(ok){
-      S.streak++;S.score+=RIGHT_;tone([523,659,784,1047],"triangle",.18);built.push(made);ui.card.classList.add("good");
-      const f=floor(made,c);ui.now.replaceChildren(f);fit(ui.now);
-      move(f,[{transform:"translateY(-34px)"},{transform:"none",offset:.55},{transform:"translateY(-7px)",offset:.75},{transform:"none"}],{duration:440,easing:"ease-in"});hop(ui.hero,{delay:120});
-      ui.panel.replaceChildren(mk("h1","ok","✅ Great!"),mk("p","tw-hint",`+${RIGHT_} ⭐ · `+(S.only?"Mistake repaired.":built.length>=goal?"Your last floor for today!":`${built.length} ${built.length===1?"floor":"floors"}`)),...(S.streak>2?[mk("p","tw-hint",`🔥 ${S.streak} in a row!`)]:[]),listen,next);
-    }else{
-      S.streak=0;S.wrong.push(answer);S.missed.push(it);tone([220,160],"sawtooth",.28);ui.card.classList.add("bad");
-      if(!S.only&&!S.q.slice(S.n+1).includes(it))S.q.push(it);   // the floor is still empty: the same sentence comes again at the end
-      [...line.children].forEach((b,i)=>move(b,[{transform:"none"},{transform:`translate(${(i%2?1:-1)*(8+i*3)}px,${6+i%3*6}px) rotate(${(i%2?1:-1)*(7+i*2)}deg)`}],{duration:300,easing:"ease-in",fill:"forwards"}));
-      const f=floor(w,"#fff3b8");ui.panel.replaceChildren(mk("h1","no","❌ Not yet"),mk("p","tw-hint","Correct answer:"),f,mk("p","tw-hint",hint||""),...(guess?[mk("p","tw-hint","🐢 Too fast! Read the correct answer first.")]:[]),listen,next);fit(ui.panel);
-      if(guess){next.disabled=true;setTimeout(()=>{next.disabled=false},3500)}
-    }
-    FX.in(ui.panel,{y:14,ms:260});if(!muted)speak(say||answer,650);
-  };
-  // the last floor: back to the tower on the first screen
-  end=()=>{if(!S.only)S.score=pts;clearInterval(timer);hush();document.body.classList.remove("tw-on");A.replaceChildren();setTimeout(()=>window.towerDone&&window.towerDone(S.only?0:built.length-start_))};
-  window.stepBack=()=>null;   // every floor is saved at once, so "Back" asks nothing
-  addEventListener("resize",()=>{if(!ui||!ui.card.isConnected)return;document.body.querySelector(".tw-sky")?.replaceWith(sky(0));fit(ui.card)});
+  const mark0=mark,run0=run,home0=home;
+  mark=(ok,answer,hint,say,...k)=>{const free=!S.wait,it=S.q[S.n];mark0(ok,answer,hint,say,...k);if(free&&ok){built.push({text:text(it,answer,say),colour:COLOUR_[kind(it)]||"#fff"});draw(true)}};
+  run=more=>{built=[];on=true;run0(more)};
+  home=()=>{on=false;home0();draw()};
+  const again=()=>requestAnimationFrame(()=>draw());
+  new MutationObserver(again).observe(main,{childList:true});if(window.ResizeObserver)new ResizeObserver(()=>{if(!box.getAnimations||!box.querySelector(".tw-floor")?.getAnimations().length)draw()}).observe(main);addEventListener("resize",again);addEventListener("scroll",again,{passive:true});
 }
 const CSS_=`
-.tw-sky{position:fixed;inset:0;z-index:0;pointer-events:none}.tw-sky svg{display:block}
-.tw-floor{display:flex;align-self:stretch;height:46px;min-width:0;font-size:19px;font-weight:700;line-height:1;color:#16255c;overflow:hidden}
-.tw-floor span{flex:1 1 auto;display:grid;place-items:center;padding:0 .4em;background:var(--tc);border:3px solid #16255c;border-radius:8px;white-space:nowrap}.tw-floor.tight span{padding:0 .12em;border-width:2px}
-.tw-hero{flex:none;width:72px;height:72px}.tw-hero .pic{display:block;width:100%;height:100%;line-height:0}.tw-hero svg{width:100%;height:100%;overflow:visible;display:block}
-/* first screen */
-#menu:has(.tower){padding:0;background:#111c52;display:block}
-.tower{width:100%;max-width:100vw;overflow-x:clip;position:relative;box-sizing:border-box;min-height:100dvh;display:flex;flex-direction:column;align-items:center;color:#16255c;padding:16px 20px 0}
-.tower>*:not(.tw-sky){position:relative;z-index:1}
-.tw-head{width:min(600px,100%);display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:#fff}.tw-head span{font-weight:700;font-size:1.05rem;white-space:nowrap}
-#menu .tw-head h1{all:unset;display:block;font-size:1.75rem;font-weight:800;line-height:1.1}
-.won .tw-head{flex-direction:column;align-items:center}#menu .won .tw-head h1{font-size:2.2rem;text-align:center}
-.tw-road{list-style:none;margin:14px 0 0;padding:0;width:min(600px,100%);flex:1 1 0;min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-start;gap:0;color:#fff;font-weight:700;font-size:1rem}
-.tw-road li{position:relative;flex:none;padding:0 30px 10px 0;line-height:24px}.tw-road li:before{content:"";position:absolute;right:0;top:3px;box-sizing:border-box;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #16255c;z-index:1}
-.tw-road li:after{content:"";position:absolute;right:7.5px;top:20px;bottom:-4px;border-left:3px dashed #fff}.tw-road li:last-child:after{display:none}
-#menu .tw-say{margin:8px 0;padding:8px 14px;background:#fff;border:3px solid #16255c;border-radius:14px;font-size:1.05rem;font-weight:700;line-height:1.25;text-align:center}.tw-say b{font-weight:800}.tw-say small{display:block;font-size:.95rem;font-weight:700;color:#7a2c00}
-.tw-wrap{min-width:0;max-width:100%;width:min(600px,100%);padding-right:84px;box-sizing:border-box}.won .tw-wrap{padding:0 24px}
-.tw-tower{min-width:0;position:relative;display:flex;flex-direction:column;gap:2px}
-.tw-perch{position:absolute;left:100%;top:-10px;padding-left:8px}.won .tw-perch{position:static;align-self:center;padding:0 0 2px}
-#menu button.tw-hero{all:unset;box-sizing:border-box;width:72px;height:72px;cursor:pointer;display:block;-webkit-tap-highlight-color:transparent}#menu button.tw-hero:focus-visible{outline:3px solid #ff9a1f;border-radius:50%}
-.tower .tw-floor{height:34px;font-size:16px}.tower .tw-floor span{border-radius:6px}
-.tw-slot,.tw-solid{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:8px;border:3px solid #16255c;border-radius:8px;padding:3px 12px;line-height:1.15;font-weight:800}
-.tw-slot{border-style:dashed;background:#dbe6fa;display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:6px 12px;text-align:left}.tw-slot b{font-size:1.1rem}.tw-slot small{grid-column:1;font-size:.9rem;font-weight:700;color:#7a2c00}.tw-slot em{grid-area:1/2/3/3;align-self:center;font-style:normal;white-space:nowrap}.tw-slot.now{background:#fff3b8}
-.tw-solid{background:var(--tc);min-height:32px;font-size:1rem}.tw-solid i{font-style:normal}.tw-solid.done{margin:0 -7px;min-height:38px}
-.tw-ground{width:min(600px,100%);padding:12px 0 14px;display:flex;flex-direction:column;align-items:center;gap:16px}
-#menu .tw-go{width:min(440px,100%);margin:0;padding:8px 16px;background:#ffd447;border:3px solid #16255c;border-radius:18px;box-shadow:0 5px 0 #d99a00,0 8px 0 #16255c;color:#16255c;line-height:1.15}#menu .tw-go:active{transform:translateY(5px);box-shadow:0 1px 0 #d99a00,0 3px 0 #16255c}
-.tw-go b{display:block;font-size:1.6rem;font-weight:800}.tw-go small{font-size:1.02rem;font-weight:700;color:#7a2c00}
-.tw-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px}#menu .tw-links button{all:unset;cursor:pointer;min-height:44px;padding:0 8px;display:grid;place-items:center;font-size:1.02rem;font-weight:800;color:#0e2a10;text-decoration:underline;text-underline-offset:.2em}#menu .tw-links button:focus-visible{outline:3px solid #16255c;border-radius:8px}
-/* questions */
-body.tw-on{overflow-x:clip;padding:0!important;background:#111c52;min-height:100dvh}body.tw-on main{position:relative;z-index:1;max-width:none}
-body.tw-on .tw-card{background:none;border:0;box-shadow:none;border-radius:0;padding:0;margin:0 auto;height:100dvh;min-height:520px;display:flex;flex-direction:column;align-items:center}
-.tw-pts{display:inline-block;background:#fff;color:#16255c;border:3px solid #16255c;border-radius:999px;padding:2px 10px;font-weight:800;font-size:1.05rem;line-height:1.3;white-space:nowrap}.tw-card .tw-pts{position:absolute;left:10px;top:58px;z-index:2}.tw-head>span{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.tw-head .tw-pts i{font-style:normal;white-space:pre}#menu .tw-head h1{white-space:nowrap}@media(max-height:700px){.tw-head .tw-pts i{display:none}.tw-head>span{flex-direction:row;align-items:center;gap:8px}}.won .tw-head>span{flex-direction:row;align-items:center;gap:10px;margin-top:4px}
-.tw-count{padding:14px 0 0;min-height:44px;color:#fff;font-weight:700;font-size:1.1rem;line-height:1.2}
-body.tw-on .tw-card .bk-b.on{top:10px!important}body.tw-on .tw-card .tr-b.tr-b.tr-b{top:10px!important}
-.tw-card .how.how.how{background:none;border:0;box-shadow:none;color:#fff;text-transform:none;letter-spacing:0;font-size:1.75rem;line-height:1.15;margin:10px 0 0;padding:0 16px}
-.tw-site{flex:1 1 0;min-height:0;width:min(640px,100% - 32px);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;padding-bottom:0;overflow:visible}
-.tw-now,.tw-stack{width:100%;display:flex;flex-direction:column;gap:2px}.tw-stack{min-height:0}.tw-now{margin-bottom:12px}.good .tw-now{margin-bottom:0}
-.tw-now .tw-line{--ink:#16255c;min-height:62px;margin:0;padding:0;gap:3px 0;justify-content:flex-start;align-items:stretch;background:#fffdf5;border:3px dashed #16255c;border-radius:10px}
-.tw-line .tw-brick.tw-brick{flex:1 1 auto;display:grid;place-items:center;min-height:56px;margin:0;padding:0 .55em;font-size:1.35rem;font-weight:700;line-height:1;background:#ffd447;border:3px solid #16255c;border-radius:9px!important;box-shadow:none;rotate:none}
-.tw-help{display:none}.empty .tw-help{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.2;color:#16255c}.tw-help b{font-size:1.2rem;font-weight:800}.tw-help small{font-size:1rem;font-weight:700;color:#7a2c00}.empty .tw-space{display:none}
-.tw-line .tw-space{flex:2 1 64px;min-height:50px}.tw-line .tw-space[hidden]{display:none}.tw-now .tw-line .end{flex:none;display:grid;place-items:center;padding:0 12px 0 6px;color:#16255c}.tw-now .tw-line .tw-gap{flex:1 1 84px;min-height:50px;margin:3px;border:3px dashed #16255c;border-radius:9px;background:#fff}
-.tw-now .tw-floor{height:60px;font-size:23px}
-.tw-panel{flex:none;box-sizing:border-box;width:100%;min-height:min(46dvh,350px);background:#fff;border-top:3px solid #16255c;padding:20px 16px 26px;display:flex;flex-direction:column;align-items:center;gap:12px;color:#16255c}
-.tw-panel .bank{display:flex;flex-wrap:wrap;gap:14px 10px;justify-content:center;max-width:640px;min-height:60px}.tw-panel .bank button{margin:0;min-height:54px;min-width:54px;padding:0 18px;font-size:1.35rem;font-weight:700;background:#fff;border-radius:10px;box-shadow:0 4px 0 #b9c6e8,0 7px 0 #16255c;rotate:none!important}
-.tw-panel .bank button:active{transform:translateY(4px);box-shadow:0 1px 0 #16255c}
-.tw-panel .go{margin:auto 0 0;width:min(440px,100%);min-height:62px;font-size:1.6rem;background:#ffd447;border-radius:18px;box-shadow:0 5px 0 #d99a00,0 8px 0 #16255c}.tw-panel .go:disabled{opacity:.45}
-.tw-panel h1{margin:0;font-size:2rem;line-height:1.1}.tw-hint{margin:0;font-size:1.15rem;font-weight:700;line-height:1.3;text-align:center}.tw-panel .tw-floor{width:min(640px,100%);align-self:center;height:54px;font-size:22px}
-.tw-panel>button:not(.go){margin:0;min-height:46px;font-size:1.15rem}
-body.tw-on #snd{position:fixed;right:10px;bottom:auto;top:54px;z-index:2}
-@media(max-height:700px){.bad .tw-hero{display:none}.bad .tw-line{max-height:112px;overflow:hidden}#menu .tw-say{margin:2px 0 6px;padding:4px 12px}.tw-slot{padding:2px 12px}.tw-ground{padding:10px 0 4px;gap:10px}.tw-hero{width:54px;height:54px}.tw-stack .tw-floor:nth-child(n+3){display:none}.tw-card .how.how.how{font-size:1.4rem;margin-top:4px}.tw-panel{gap:8px;padding:12px 16px 20px}}
-@media(min-width:900px) and (min-height:650px){.tower .tw-floor{height:38px;font-size:19px}.tw-wrap,.tw-head,.tw-road{width:640px}.tw-site{width:760px}.tw-stack .tw-floor{height:54px;font-size:24px}.tw-hero,#menu button.tw-hero{width:92px;height:92px}.tw-wrap{padding-right:0}}
-@media(min-width:1700px) and (min-height:900px){.tower{zoom:1.35;min-height:calc(100dvh/1.35)}.tower .tw-sky{zoom:.7407}.tw-card .tw-pts{top:66px}.tw-card{zoom:1.35;height:calc(100dvh/1.35)!important}}
+.tw{position:fixed;bottom:14px;z-index:0;pointer-events:none;display:flex;flex-direction:column;gap:0;color:#16255c}.tw[hidden]{display:none}
+.tw-floor{height:var(--h);margin-bottom:-3px;box-sizing:border-box;display:block;line-height:calc(var(--h) - 6px);padding:0 8px;border:3px solid #16255c;border-radius:8px;font-weight:800;font-size:15px;text-align:center;white-space:nowrap;overflow:hidden}
+.tw.side .tw-floor{font-size:18px}.tw.big .tw-floor{font-size:22px}
+.tw-base{align-self:center;margin-top:3px;height:28px;box-sizing:border-box;line-height:22px;padding:0 14px;background:#fff;border:3px solid #16255c;border-radius:8px;font-weight:800;font-size:14px;white-space:nowrap}.tw-base.empty{border-style:dashed}
+.tw.side .tw-base{font-size:16px}
+main{position:relative;z-index:1}
 `;
-return{main,play,words,colour,total,NEED};
+return{play,sky};
 })();
 </script>
 <script id="trhelp">
@@ -17748,20 +17591,7 @@ const all=()=>{
   const t=tiles(),g=myGrade(),part={"Home Practice":"home","Rule the World":"home","Practice Test":"test"};   // a grade without these parts does not see their cards
   [...t.children].forEach(b=>{const m=part[b.querySelector("b").textContent];if(m&&g&&!POOLS[poolKey(m,g)].length)b.remove()});
   show(el("h2","All themes"),t,backTo(main))};
-// the floors of a theme: the sentences that the student built, from the right answers in the results
-let bugs_=null;
-const bugFix=(q,x)=>{if(!bugs_){const h=decode("f_home"),line=(k,n)=>JSON.parse(new RegExp("^"+k+" "+n+"=(.*?);?$","m").exec(h)[1]);bugs_=[...line("let","BUG"),...POOLS.home.filter(p=>p.id!=="T3").flatMap(p=>line("const",p.id+"BANK").b)]}const b=bugs_.find(d=>d[0]===q&&d[1]===x);return b&&b[2]};
-const floorsOf=(id,data)=>{const have=new Set();return[...data.answers].sort((a,b)=>a[0]-b[0]).flatMap(([,mode,unit,,l])=>{const u=mode==="home"&&unitOf(unit);return u&&u.p.id===id?l.filter(a=>a[2]===1).map(a=>TOWER.words(a[0],bugFix)):[]}).filter(w=>w&&!have.has(w.join(" "))&&have.add(w.join(" ")))};
-// the points of a theme: all the right answers in Home Practice, also those of a round that was left in the middle
-const pointsOf=(id,data)=>TOWER.total(data.rows.filter(r=>{const u=r[2]==="home"&&unitOf(r[3]);return u&&u.p.id===id}).map(r=>+r[6]||0));
-let towerFresh=0;
-function tower(){
-  const data=mineData(),s=pathState(data),l=POOLS.home,i=l.indexOf(s.u.p),fresh=towerFresh;towerFresh=0;
-  scrollTo(0,0);show(...TOWER.main({s,name:user.name+" · "+user.cls,floors:id=>floorsOf(id,data),points:pointsOf(s.u.p.id,data),before:l.slice(0,i),after:l.slice(i+1),fresh,go:()=>s.next.act(main),more:()=>play("home",s.u.p,null,main),all,progress:()=>progress(),
-    again:()=>{if(!confirm("Start the trial again?\n\nThe tower goes back to the first day."))return;Object.keys(localStorage).filter(k=>/^kule_|^sc_home_seen_3$/.test(k)).forEach(k=>localStorage.removeItem(k));location.reload()}}));
-}
-addEventListener("resize",()=>{if(KULE&&$("menu").querySelector(".tower"))tower()});
-function main(){asked++;flush();cur=null;forget("sc_cur");if(KULE)return tower();show($("logoT").content.cloneNode(true),...(onPath()?pathCard():[...(user||TRIAL?[]:[pathDoor()]),el("h2","Choose a mode"),tiles()]),
+function main(){asked++;flush();cur=null;forget("sc_cur");show($("logoT").content.cloneNode(true),...(onPath()?pathCard():[...(user||TRIAL?[]:[pathDoor()]),el("h2","Choose a mode"),tiles()]),
   mini(...(TRIAL?[el("span","Trial version · results are not saved")]:user?[el("span",user.name+(user.cls?" · "+user.cls:"")),el("button","Sign out",signOut)]:[]),el("button","About Enbika",()=>{location.href="tanitim/"+(TRIAL?"?deneme":"")}),TRIAL?el("button","Print tests and words",()=>play("print")):el("button","Teacher page",teacherPage)),COPY())}   // tanitim/ = the introduction page for students, parents and teachers
 // the copyright line under the main menu
 const COPY=()=>{const p=el("p","© 2026 Ali Kaytan. All rights reserved. Textbook material belongs to its owners.");p.className="copy";return p};
@@ -17821,7 +17651,7 @@ function play(mode,pool,keys,up=QUIZ?quizStart:main){   // keys: Home Practice w
     const w=f.contentWindow,d=f.contentDocument;
     const name=pool&&(pool.sheet||pool.name);
     if(pool&&mode!=="grammar")track(d,mode,name);w.onAnswer=answered;w.onStop=()=>flush(null,true);
-    if(mode==="home"){w.setTheme(pool.id);ownBest(w);watchHome(w,d);const end=w.end;w.end=()=>{end();const only=w.eval("S.only");finished(name,only?"Mistakes":"",{score:w.eval("S.score"),part:only?"Mistakes":"",mistakes:w.eval("S.wrong").join(" | ")});if(only||KULE)return;if(!user||user.role==="student")board(d,name)};if(keys)w.practiseKeys(keys)}
+    if(mode==="home"){w.setTheme(pool.id);ownBest(w);watchHome(w,d);const end=w.end;w.end=()=>{end();const only=w.eval("S.only");finished(name,only?"Mistakes":"",{score:w.eval("S.score"),part:only?"Mistakes":"",mistakes:w.eval("S.wrong").join(" | ")});if(only)return;if(!user||user.role==="student"||KULE)board(d,name,w.eval("S.score"))};if(keys)w.practiseKeys(keys)}
     // a test is saved under its own name, so it never mixes with the Home Practice ranking
     if(mode==="test")w.onTest=t=>{t.answers.forEach(x=>answered(...x));finished(name,"Practice Test",t)};
     if(mode==="quiz"&&user)w.onQuiz=t=>finished(name,"Quiz",t);   // only a student who signed in with a code; a written name is never sent
@@ -17835,9 +17665,8 @@ function play(mode,pool,keys,up=QUIZ?quizStart:main){   // keys: Home Practice w
       w.onWorld=t=>finished("","",t);
     }
     // the big button on the result of a test: the next theme, or the next step of this one
-    if(mode==="test"&&KULE)w.nextStep=()=>({text:"See your tower ▶",go:()=>main()});else if(mode==="test"&&onPath())w.nextStep=()=>{const s=pathState(mineData()),on=s&&!s.end&&s.next;
+    if(mode==="test"&&onPath())w.nextStep=()=>{const s=pathState(mineData()),on=s&&!s.end&&s.next;
       return{text:!on?"My path ▶":s.u.p.id===pool.id?s.next.en+" ▶":"Next: "+s.u.p.name+" ▶",go:()=>{flush();newFrame();$("back").hidden=true;on?s.next.act(main):main()}}};
-    w.towerDone=n=>{towerFresh=n;main()};
     d.addEventListener("click",()=>setTimeout(()=>{if(w.liveGame&&w.liveGame())$("next").hidden=true},50));   // a new game started on the result screen
     w.onBack=back;w.onDepth=n=>{if(w===$("game").contentWindow&&!$("back").hidden)steps(base+n)};
     if(w.testDone)w.onTest(w.testDone);
@@ -17857,8 +17686,8 @@ function play(mode,pool,keys,up=QUIZ?quizStart:main){   // keys: Home Practice w
     test:()=>`const PLAYER=${JSON.stringify(player).replace(/</g,"\\u003c")},TEST_ID=${JSON.stringify(pool.id)},THEME_NAME=${JSON.stringify(pool.name)};`+$("f_sol").textContent+(pool.id[0]==="G"?$(pool.id.startsWith("G5")?"f_test5":"f_lgs").textContent:"")+$("f_test").textContent}[mode==="quiz"?"lesson":mode];
   const add=code=>"<script>"+code+"<\/script>";
   const teams=()=>add($("icons").textContent+"watchTeams();"),step=add($("f_back").textContent);
-  f.srcdoc=mode==="print"?printDoc():mode==="world"?worldDoc(myGrade()?[myGrade()]:openGrades("home").map(x=>x[0])):mode==="class"?decode("f_class")+teams()+step:decode("f_home")+add($("f_quiz").textContent)+(extra?add(extra()):"")
-    +(mode==="home"&&pool.id[0]==="G"?add(`const UNIT_NAME=${JSON.stringify(pool.name)};`+(pool.id.startsWith("G5")?$("f_test5").textContent+$("f_g5").textContent:$("f_sol").textContent+$("f_lgs").textContent+$("f_home8").textContent)):"")+(mode==="home"?teams():"")+(mode==="box"||mode==="lesson"?"":add($("trhelp").textContent))+(KULE&&mode==="home"&&/^T\d$/.test(pool.id)?add($("tower").textContent+`TOWER.play(${JSON.stringify(floorsOf(pool.id,mineData())).replace(/</g,"\\u003c")},${JSON.stringify(pool.id)},${JSON.stringify((missed(mineData()).by.get(pool.id)||{keys:[]}).keys).replace(/</g,"\\u003c")},${pointsOf(pool.id,mineData())});`):"")+step;
+  f.srcdoc=mode==="print"?printDoc():mode==="world"?worldDoc(myGrade()?[myGrade()]:openGrades("home").map(x=>x[0])):mode==="class"?decode("f_class")+teams()+(KULE?add($("tower").textContent+"TOWER.sky();"):"")+step:decode("f_home")+add($("f_quiz").textContent)+(extra?add(extra()):"")
+    +(mode==="home"&&pool.id[0]==="G"?add(`const UNIT_NAME=${JSON.stringify(pool.name)};`+(pool.id.startsWith("G5")?$("f_test5").textContent+$("f_g5").textContent:$("f_sol").textContent+$("f_lgs").textContent+$("f_home8").textContent)):"")+(mode==="home"?teams():"")+(mode==="box"||mode==="lesson"?"":add($("trhelp").textContent))+(KULE&&mode!=="print"?add($("tower").textContent+"TOWER.sky();"+(mode==="home"?"TOWER.play();":"")):"")+step;
 }
 // PRINT (block f_print): paper tests and word sheets for the teacher. The question blocks run on an empty page here, without the Home page.
 function printDoc(){
@@ -17888,11 +17717,8 @@ function worldDoc(grades){
     +add(text("icons"))+add("const QUESTIONS="+js(Q)+",GRADES="+js(Object.fromEntries(grades.map(n=>[n,lists[n].slice(0,openThemes(lists[n])).map(p=>[p.id,p.name.replace(/^\w+ (\d+) – /,"$1 ")])])))+";")+add(code)+add(text("trhelp"))+add(text("f_back"))+"</body></html>";
 }
 // results are kept on the device and re-sent later if there is no internet
-// TRIAL OF THE TOWER: …/?kule opens Theme 3 of Grade 6 for a made-up student (block tower). Nothing is sent, and its results stand under names of their own,
-// so the results of a real student on the same device are never touched.
-const KULE=new URLSearchParams(location.search).has("kule"),own_=k=>KULE?"kule_"+k:k;
-const read=k=>{k=own_(k);try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};
-const write=(k,v)=>{k=own_(k);try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};
+const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let sending=false;
 async function send(){
   if(!SCORE_URL||sending)return;sending=true;
@@ -17905,29 +17731,29 @@ async function send(){
 let sent=Promise.resolve();
 function record(r){write("sc_queue",[...read("sc_queue"),r].slice(-50));sent=send()}
 // top 10, shown under the result screen
-async function board(d,pool){
+async function board(d,pool,mine){
   const card=d.querySelector("#app .card"),box=d.createElement("div");
   const line=(tag,text)=>{const e=d.createElement(tag);e.textContent=text;box.append(e);return e};
   card.insertBefore(box,card.lastChild);
   line("h2","🏅 Top 10");const wait=line("p","Loading…");
   try{
     await sent;
-    const list=user?(await api({a:"top",code:user.code,unit:pool})).top:await(await fetch(SCORE_URL+"?pool="+encodeURIComponent(pool))).json();
+    const list=KULE?[["Asya T.",164],["Kerem B.",131],["Nehir S.",112],["Toprak A.",96],["Duru M.",74],["Poyraz E.",58],["Ela G.",41],["Lina Y.",27],["You",mine]].sort((a,b)=>b[1]-a[1]).map(([name,score])=>({name,score,me:name==="You"})):user?(await api({a:"top",code:user.code,unit:pool})).top:await(await fetch(SCORE_URL+"?pool="+encodeURIComponent(pool))).json();
     if(!list)throw 0;wait.remove();
     list.forEach((x,i)=>{const e=line("p",`${["🥇","🥈","🥉"][i]||i+1+"."} ${x.name} – ${x.score}`);
       e.style.margin="2px";e.style.fontSize="1.2rem";
       if(user?x.me:x.name.toLowerCase()===player.toLowerCase())e.style.background="#ffe08a"});
+    if(KULE)line("p","Trial: the other names are made up.");
     if(!list.length)wait.textContent="No scores yet.";
   }catch(e){wait.textContent="The ranking needs internet."}
 }
 // ---- STUDENT CODES. The names, codes and results live in the teacher's Google Sheet (google-sheet/Code.gs), never in this file.
 // Students open Home Practice, Practice Test and WordCraft with their own code; Class Game and Mystery Boxes need the teacher code.
 // Until the sheet is ready (new script + student list) the game asks for a name, as before.
-const load1=k=>{k=own_(k);try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
-const forget=k=>{k=own_(k);try{localStorage.removeItem(k)}catch(e){}};
+const load1=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const forget=k=>{try{localStorage.removeItem(k)}catch(e){}};
 const rid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const api=async(o,keepalive=false)=>{
-  if(KULE)return o.a==="log"?{ok:true}:{error:"off"};
   const once=async()=>{const r=await fetch(SCORE_URL,{method:"POST",body:JSON.stringify(o),keepalive,signal:AbortSignal.timeout(30000)});return r.json()};
   // Google's script can fail or sleep at the first call of the day: what only reads is asked a second time
   return["login","mine","top","report","answers"].includes(o.a)&&navigator.onLine!==false?once().catch(()=>new Promise(r=>setTimeout(r,800)).then(once)):once();
@@ -17935,8 +17761,10 @@ const api=async(o,keepalive=false)=>{
 // TRIAL LINK for teachers of other schools and their students: …/tikabo/?deneme
 // No code, no names, every grade and every part open. The guest works like a teacher who is trying the game, so nothing is recorded or sent;
 // there is no Teacher page (printing is in the menu instead), and a student who is signed in on this device stays signed in at the normal address.
-const TRIAL=new URLSearchParams(location.search).has("deneme"),QUIZ=new URLSearchParams(location.search).has("quiz")?location.search:"";
-let user=TRIAL?{role:"teacher",name:"Guest",cls:""}:KULE?{role:"student",name:"Ece",cls:"6A",code:"kule",now:"T3"}:load1("sc_user");   // {role,name,cls,code}; the teacher code itself is never kept on the device
+// TRIAL OF THE TOWER: …/?kule is the trial link with the new background and the tower in Home Practice (block tower). Nothing is saved for the teacher.
+const KULE=new URLSearchParams(location.search).has("kule");
+const TRIAL=KULE||new URLSearchParams(location.search).has("deneme"),QUIZ=new URLSearchParams(location.search).has("quiz")?location.search:"";
+let user=TRIAL?{role:"teacher",name:"Guest",cls:""}:load1("sc_user");   // {role,name,cls,code}; the teacher code itself is never kept on the device
 if(user)player=user.name;
 let gate=null;
 const status=()=>gate||(gate=fetch(SCORE_URL+"?v=1",{signal:AbortSignal.timeout(30000)}).then(r=>r.json()).then(x=>x.v&&x.login?"login":"old").catch(()=>{gate=null;return"offline"}));
@@ -17985,12 +17813,9 @@ function signOut(){flush();cur=null;forget("sc_cur");user=null;player="";forget(
 // a code that the teacher changed stops working on every device; a new class or name in the list arrives here too
 // The results of this student on this device: the answer of the Google Sheet, and the work that was finished after it. So My path goes on at once, also without internet.
 let mineNow=null;   // {code,at,data}
-// the made-up student has finished Themes 1 and 2 and knows the words of Theme 3
-if(KULE&&!load1("sc_mine")){const t=Date.now()-3*864e5,row=(i,mode,id,part,score,right,wrong)=>[t+i*6e4,"me",mode,POOLS.home.find(p=>p.id===id).sheet||POOLS.home.find(p=>p.id===id).name,part,score,right,wrong,0,600,"k"+i,"k"+i];
-  write("sc_mine",{code:"kule",at:Date.now(),data:{ok:true,name:"Ece",cls:"6A",rows:[row(1,"test","T1","Practice Test",73,8,2),row(2,"test","T2","Practice Test",87,9,1),row(3,"words","T3","Test",80,16,4)],answers:[]}})}
 function mineBox(){if(!mineNow)mineNow=load1("sc_mine");return mineNow&&user&&mineNow.code===user.code&&mineNow.data?mineNow:null}
 const mineData=()=>{const b=mineBox();return b&&b.data};
-const mineOld=()=>{const b=mineBox();return!KULE&&(!b||!(Date.now()-b.at<18e5))};   // asked again after half an hour
+const mineOld=()=>{const b=mineBox();return!b||!(Date.now()-b.at<18e5)};   // asked again after half an hour
 const atMain=()=>$("back").hidden&&!$("menu").hidden&&!!$("menu").querySelector("#logo");
 // the first screen asks for the results when they are old, and that answer says the same
 if(user&&user.role==="student"&&!(mineOld()&&onPath()&&!QUIZ&&!new URLSearchParams(location.search).has("progress")))api({a:"login",code:user.code}).then((was=>r=>{
@@ -18054,7 +17879,7 @@ function finished(name,part,t){
   if(user){   // a teacher's own tries are not recorded
     const game=cur&&["home","test","words"].includes(cur.mode);
     flush({score:t.score,part:t.part||""});
-    if(game&&onPath()&&!KULE)$("next").hidden=false;
+    if(game&&onPath())$("next").hidden=false;
     return}
   record({name:player,pool:name+(part?" – "+part:""),score:t.score,mistakes:t.mistakes,date:new Date().toISOString()});
 }
@@ -18336,7 +18161,7 @@ async function progress(parent,first){   // first: the results that came togethe
 }
 function mineDrop(){mineNow=null;forget("sc_mine")}
 function mineSave(){
-  try{localStorage.setItem(own_("sc_mine"),JSON.stringify(mineNow))}
+  try{localStorage.setItem("sc_mine",JSON.stringify(mineNow))}
   catch(e){forget("sc_mine");write("sc_mine",{...mineNow,at:0,data:{...mineNow.data,answers:mineNow.data.answers.slice(-40)}})}   // the device is full: the newest answers are enough until the next visit
 }
 function mineKeep(r){
@@ -18387,7 +18212,7 @@ function pathTheme(data,u,list,by){
   const tests=is("test",()=>true),best=Math.max(0,...tests.map(w=>w.right)),passed=best>=PASS,lastTest=tests[tests.length-1];
   const home=is("home",w=>w.part===""&&w.right+w.wrong>=5),worked=Math.max(0,...[...home,...tests].map(w=>w.t)),bad=by.get(u.p.id);
   const tries=is("home",w=>w.part==="Mistakes"&&w.t>=worked),again=tries.some(w=>w.right&&w.right>=w.wrong)||tries.length>2;   // half of them right; after three tries the path goes on
-  const good=mine.filter(w=>w.mode==="home"&&w.part==="").reduce((n,w)=>n+w.right,0),built=(KULE?floorsOf(u.p.id,data).length:good)>=RIGHT;
+  const good=mine.filter(w=>w.mode==="home"&&w.part==="").reduce((n,w)=>n+w.right,0),built=good>=RIGHT;
   const steps=[
     {en:"Learn the words",tr:"Kelimeleri öğren",ok:!todo.length||know,n:know?"✓":`${sets.length-todo.length} / ${sets.length}`,act:open("words",{learn:todo[0]}),words:open("words",{test:true})},
     {en:"Make sentences",tr:`Cümle kur: ${RIGHT} doğru cevap`,ok:built,n:built?"":`${good} / ${RIGHT}`,act:open("home")},
@@ -18485,5 +18310,6 @@ function mineShow(data,T,head){
     ...(miss.length?[...(again.length?[mini(...again.slice(0,6).map(e=>el("button",`🔁 ${e.p.name} (${e.keys.length})`,()=>go("home",e,e.keys))))]:[]),el("p",T("When you answer a question correctly, it leaves this list.","Bir soru doğru cevaplanınca bu listeden çıkar.")),box]:[el("p",T("No mistakes now.","Şu anda yanlış yok."))]),
     note(T("Only you and your teacher can see this page. Keep your code secret.","Bu sayfayı yalnızca kodu bilen kişi ve öğretmen görür. Kodu başkasına vermeyin.")));
 }
+if(KULE)TOWER.sky();
 QUIZ?quizStart():new URLSearchParams(location.search).has("progress")&&!TRIAL?progress(true):main();
 </script></body></html>
