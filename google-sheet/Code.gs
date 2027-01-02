@@ -215,10 +215,10 @@ function doPost(e) {
   const r = JSON.parse(e.postData.contents);
   if (!r.a) return ContentService.createTextOutput("ok");   // a page from before the student codes: nothing is saved
   if (r.a === "place") return json_(place_(r));
-  if (r.a === "report" || r.a === "answers" || r.a === "classes" || r.a === "teachers" || r.a === "path") {
+  if (r.a === "report" || r.a === "answers" || r.a === "topics" || r.a === "classes" || r.a === "teachers" || r.a === "path") {
     const t = teacher_(r.code);
     if (!t) { Utilities.sleep(1000); return json_({ error: "code" }); }
-    return json_(r.a === "report" ? report_(t) : r.a === "answers" ? answers_(t, clean_(r.id)) : r.a === "path" ? setPath_(t, r) : r.a === "classes" ? classes_(t, r) : staff_(t, r));
+    return json_(r.a === "report" ? report_(t) : r.a === "answers" ? answers_(t, clean_(r.id)) : r.a === "topics" ? topics_(t, r) : r.a === "path" ? setPath_(t, r) : r.a === "classes" ? classes_(t, r) : staff_(t, r));
   }
   if (r.a === "login") {
     const t = teacher_(r.code);
@@ -324,6 +324,20 @@ function work_(list, all) {
 
 function answers_(t, id) {
   return mine_(t).some(s => s.id === id) ? { ok: true, answers: given_(id) } : { error: "student" };
+}
+// What the classes miss most: the answers of all students of this teacher in these units since "from" (at most 31 days). Only the question and right or wrong.
+function topics_(t, r) {
+  const ids = {}, units = {}, from = Math.max(Number(r.from) || 0, Date.now() - 31 * 864e5), out = [];
+  mine_(t).forEach(s => { ids[s.id] = 1; });
+  (Array.isArray(r.units) ? r.units.slice(0, 10) : []).forEach(u => { units[clean_(u)] = 1; });
+  const hit = rows_(6).map((x, i) => ids[x[3]] && units[x[5]] && new Date(x[0]).getTime() >= from && ["home", "test", "words"].indexOf(x[4]) >= 0 ? i + 2 : 0).filter(Boolean);
+  if (!hit.length) return { ok: true, answers: out };
+  log_().getRange(hit[0], 1, hit[hit.length - 1] - hit[0] + 1, 15).getValues().forEach((x, i) => {
+    if (hit.indexOf(hit[0] + i) < 0) return;
+    let a = []; try { a = JSON.parse(x[14]); } catch (e) {}
+    out.push([x[3], new Date(x[0]).getTime(), x[4], x[5], x[13], a.map(y => [y[0], "", y[2]])]);
+  });
+  return { ok: true, answers: out };
 }
 // every answer of one student
 function given_(id, all) {

@@ -127,6 +127,7 @@ button,input{line-height:1.3}
 .eye{position:relative;display:inline-flex;max-width:100%}.eye input{padding-right:60px;box-sizing:border-box}#menu .eye button{all:unset;position:absolute;right:8px;top:0;bottom:0;width:46px;display:grid;place-items:center;cursor:pointer;color:#16255c}.eye svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}#menu .eye button:focus-visible{outline:3px solid #ff9a1f;border-radius:10px}.eye .off path:last-child{display:none}
 .mini button{min-width:0;font-size:1rem;padding:4px 16px;background:#fffdf5;box-shadow:0 3px 0 #16255c}
 #menu .note{max-width:620px;margin:0;font-size:1.25rem;background:#fffdf5;color:#16255c;border:3px solid #16255c;border-radius:14px;padding:6px 16px}#menu .note.bad{background:#ffd9d3}
+.topics.one{width:min(560px,100%)!important;grid-template-columns:1fr!important}.study p small{display:block;color:#b23a00}#menu .study .row{flex-direction:row!important}
 .topics{display:grid;gap:18px;width:min(760px,100%)}
 .topic{box-sizing:border-box;background:#fffdf5;color:#16255c;border:3px solid #16255c;border-radius:22px;box-shadow:0 7px 0 #16255c;padding:10px 20px 20px}
 #menu .topic h2{margin:0;color:#16255c;font-size:1.7rem;line-height:1.25;-webkit-text-stroke:0;text-shadow:none}#menu .topic h2:before,#menu .topic h2:after{display:none}.topic p{margin:0 0 10px;font-size:1.15rem;font-weight:600}
@@ -4613,6 +4614,7 @@ function finish(timeUp){
       ...(pass||MIX?[]:[el("p",`You need ${Math.ceil(.7*all)} of ${all} to finish the theme.`)]),
       ...(MIX&&right<all?[el("p","Study again: "+[...new Set(T.items.filter(x=>x.pick!==0).map(x=>+x.id[3]))].sort().map(u=>"Unit "+u).join(", "))]:[]),
       next?btn(next.text,"go",next.go):"",
+      (!MIX&&window.studyTip&&window.studyTip())||"",   // advice from the mistakes (main page)
       el("p",wrong?"Tap a red number. Read why your answer is wrong.":"Tap a number to see the answer:"),nav(mark_,i=>{at=i;review()}),more,btn("↻ New test",next?"":"go",intro)))};
   result();tone([523,523,784,659,784,1047],"square",.2);
 }
@@ -17601,7 +17603,7 @@ function play(mode,pool,keys,up=QUIZ?quizStart:main){   // keys: Home Practice w
     const w=f.contentWindow,d=f.contentDocument;
     const name=pool&&(pool.sheet||pool.name);
     if(pool&&mode!=="grammar")track(d,mode,name);w.onAnswer=answered;w.onStop=()=>flush(null,true);
-    if(mode==="home"){w.setTheme(pool.id);ownBest(w);watchHome(w,d);const end=w.end;w.end=()=>{end();const only=w.eval("S.only");finished(name,only?"Mistakes":"",{score:w.eval("S.score"),part:only?"Mistakes":"",mistakes:w.eval("S.wrong").join(" | ")});if(only)return;if(!user||user.role==="student")board(d,name)};if(keys)w.practiseKeys(keys)}
+    if(mode==="home"){w.setTheme(pool.id);ownBest(w);watchHome(w,d);const end=w.end;w.end=()=>{end();const only=w.eval("S.only");finished(name,only?"Mistakes":"",{score:w.eval("S.score"),part:only?"Mistakes":"",mistakes:w.eval("S.wrong").join(" | ")});if(only)return;{const t=onPath()&&tipRow(w),c=d.querySelector("#app .card");if(t&&c)c.insertBefore(t,c.lastChild)}if(!user||user.role==="student")board(d,name)};if(keys)w.practiseKeys(keys)}
     // a test is saved under its own name, so it never mixes with the Home Practice ranking
     if(mode==="test")w.onTest=t=>{t.answers.forEach(x=>answered(...x));finished(name,"Practice Test",t)};
     if(mode==="quiz"&&user)w.onQuiz=t=>finished(name,"Quiz",t);   // only a student who signed in with a code; a written name is never sent
@@ -17615,6 +17617,7 @@ function play(mode,pool,keys,up=QUIZ?quizStart:main){   // keys: Home Practice w
       w.onWorld=t=>finished("","",t);
     }
     // the big button on the result of a test: the next theme, or the next step of this one
+    if(mode==="test"&&onPath())w.studyTip=()=>tipRow(w);
     if(mode==="test"&&onPath())w.nextStep=()=>{const s=pathState(mineData()),on=s&&!s.end&&s.next;
       return{text:!on?"My path ▶":s.u.p.id===pool.id?s.next.en+" ▶":"Next: "+s.u.p.name+" ▶",go:()=>{flush();newFrame();$("back").hidden=true;on?s.next.act(main):main()}}};
     d.addEventListener("click",()=>setTimeout(()=>{if(w.liveGame&&w.liveGame())$("next").hidden=true},50));   // a new game started on the result screen
@@ -17705,7 +17708,7 @@ const rid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const api=async(o,keepalive=false)=>{
   const once=async()=>{const r=await fetch(SCORE_URL,{method:"POST",body:JSON.stringify(o),keepalive,signal:AbortSignal.timeout(30000)});return r.json()};
   // Google's script can fail or sleep at the first call of the day: what only reads is asked a second time
-  return["login","mine","top","report","answers"].includes(o.a)&&navigator.onLine!==false?once().catch(()=>new Promise(r=>setTimeout(r,800)).then(once)):once();
+  return["login","mine","top","report","answers","topics"].includes(o.a)&&navigator.onLine!==false?once().catch(()=>new Promise(r=>setTimeout(r,800)).then(once)):once();
 };
 // TRIAL LINK for teachers of other schools and their students: …/tikabo/?deneme
 // No code, no names, every grade and every part open. The guest works like a teacher who is trying the game, so nothing is recorded or sent;
@@ -17950,6 +17953,7 @@ function deskList(y=0){
   deskShow(top3("Teacher page"+(data.classes?" · "+data.name:""),...(data.classes?[el("button","My classes and codes",()=>deskClasses())]:[]),...(data.staff?[el("button","Teachers",()=>deskStaff())]:[]),el("button","Print tests and words",()=>{const p=desk;deskHide();play("print",null,null,()=>{desk=p;deskList()})}),el("button","↻ Refresh",deskLoad),el("button","⌂ Menu",deskClose)),
     mini(pickBox("Class",[["","All"],...classes.map(c=>[c,c])],cls,v=>{desk.cls=v;deskList(scrollY)})),
     ...classNow(),
+    ...classTopics(),
     ...topWeek(all),
     el("h3","All students"),mini(pickBox("Time",[[1,"Today"],[7,"Last 7 days"],[30,"Last 30 days"],[0,"All time"]],days,v=>{desk.days=+v;deskList(scrollY)})),
     el("p",`${active} of ${rows.length} students worked in this time. Tap a name to see the answers.`),
@@ -17969,6 +17973,28 @@ function classNow(){
     if(r.ok){p.data.path=r.path;say.textContent=unit?`Saved. ${c} works on ${s.selectedOptions[0].text} now.`:`Saved. ${c} has no theme. Every student goes on from the own last theme.`}
     else{s.value=p.data.path[c]||"";say.textContent=(r.error==="data"&&gradeOf(c)==="4"?"The Google script does not know Grade 4 yet. Paste the new script (google-sheet/Code.gs).":DESK_ERROR[r.error])||"No connection. Try again.";say.classList.add("no")}});return box};
   return[el("h3","Where are your classes now?"),mini(...list.map(one)),say,note("My path of the students begins with this theme, and then goes back to the earlier themes that are not finished. It never goes further than your class. In “All themes” the later themes are locked. If no theme is chosen, all themes are open.")];
+}
+// What the classes miss most (trial: Grade 6, Themes 1-3; the topics are the same as in the advice for the students). Loaded only when the teacher wants it.
+function classTopics(){
+  const p=desk,mine=p.data.students.filter(s=>gradeOf(s[2])==="6"&&(!p.cls||s[2]===p.cls));if(!mine.length)return[];
+  const say=el("p",p.topicSay||""),b=el("button",p.topics?"↻ Look again":"Show the topics",async()=>{
+    b.disabled=true;say.textContent="Loading…";
+    const r=await api({a:"topics",code:p.code,units:POOLS.home.slice(0,3).map(x=>x.sheet||x.name),from:Date.now()-14*DAY}).catch(()=>({}));if(desk!==p)return;
+    if(r.ok){p.topics=r.answers;p.topicSay=""}else p.topicSay=r.error==="action"?"The Google script does not know this part yet. Paste the new script (google-sheet/Code.gs).":DESK_ERROR[r.error]||"No connection. Try again.";
+    if(b.isConnected)deskList(scrollY)});
+  say.setAttribute("role","status");
+  const out=[el("h3","What do your classes miss most?"),mini(b),say,note("Grade 6, Themes 1-3, the last 14 days. A student counts when two or more questions of the topic are wrong now, and not fewer than the right ones.")];
+  if(!p.topics)return out;
+  const open_=dir=>()=>{const q=desk;deskHide();play("grammar",{...POOLS.home[0],src:`grammar/${dir}/slides.html`},null,()=>{desk=q;deskList()})};
+  [...new Set(mine.map(s=>s[2]))].sort((a,b)=>a.localeCompare(b,"tr",{numeric:true})).forEach(c=>{
+    const L={},W={};
+    mine.filter(s=>s[2]===c).forEach(([id])=>{const{lessons,words}=topicsOf({answers:p.topics.filter(x=>x[0]===id).map(x=>x.slice(1))});
+      Object.entries(lessons).forEach(([dir,o])=>{const x=L[dir]=L[dir]||{n:0,all:0};x.all++;if(o.wrong.length>1&&o.wrong.length>=o.right)x.n++});
+      Object.values(words).forEach(o=>Object.entries(o).forEach(([w,x])=>{if(!x.ok)W[w]=(W[w]||0)+1}))});
+    const top=Object.entries(L).filter(x=>x[1].n).sort((a,b)=>b[1].n-a[1].n||a[1].all-b[1].all).slice(0,3),hard=Object.entries(W).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,6);
+    out.push(el("h4",c),top.length?grid(["Topic (tap for the slides)","Students who need it"],top.map(([dir,x])=>({open:open_(dir),cells:[lessonOf(dir).name+" · "+lessonOf(dir).about,`${x.n} of ${x.all} who answered`]}))):el("p","No topic stands out."),
+      ...(hard.length?[el("p","Words: "+hard.map(([w,n])=>`${w} (${n})`).join(", "))]:[]))});
+  return out;
 }
 const top3=(title,...b)=>{const d=el("div");d.className="top3";d.append(el("h2",title),...b);b.forEach(x=>{if(x.textContent[0]==="←")x.className="bk"});return d};
 async function deskLoad(){
@@ -18176,7 +18202,7 @@ function missed(data){
     const x=qs.get(k)||{};Object.assign(x,{q,mode,unit,t,ok,u,key:u&&id?"quiz:"+key.replace(/^quiz:/,""):key});if(ok!==1){x.given=given;x.good=good}qs.set(k,x)})});
   const miss=[...qs.values()].filter(x=>x.ok!==1&&!(x.mode==="world"&&x.ok<0)).sort((a,b)=>b.t-a.t);
   miss.forEach(x=>{if(x.u){const e=by.get(x.u.p.id)||{...x.u,keys:[]};e.keys.push(x.key);by.set(x.u.p.id,e)}});
-  return{miss,by};
+  return{miss,by,all:[...qs.values()]};
 }
 // ---- MY PATH: one theme, step by step: words, sentences, the own mistakes, a test. With 7 of 10 in the test the theme is finished;
 // with less, the mistakes and the hard words come first and then a new test. Everything is read from the results, so the path is the same on every device.
@@ -18222,6 +18248,86 @@ function pathState(data){
   return{...(open_||themes[0]),finished:themes.filter(t=>t.passed).length,total:order.length,end:!open_,
     due,next:open_?open_.next:bad?{en:"Practise your mistakes",tr:"Yanlışlarını yeniden çöz",act:up=>{deskHide();play("home",bad.p,bad.keys,up)}}:due?{en:"Review your words",tr:"Kelimelerini tekrar et",act:due.act}:{en:"Take a new test",tr:"Yeni bir test çöz · "+fresh.name,act:up=>{deskHide();play("test",POOLS[poolKey("test",g)].find(x=>x.id===fresh.id),null,up)}}};
 }
+// ---- STUDY ADVICE (trial: Grade 6, Themes 1-3): what the mistakes of the last two weeks have in common -> one Grammar lesson and/or the words in WordCraft.
+// TOPICS comes from /mnt/project-files/tavsiye/kaynak (build.js): the questions that test ONE topic or ONE word, tagged by hand and checked a second time.
+// Reading, tables and mixed questions have no topic. A question is a hash of its key: when the question changes, the topic is gone and there is no wrong advice.
+const TOPICS={
+ lessons:{
+  "g6t1-a-an-the":"1wq1b2b 93nu4l 16vji9c vj97j3 7m681u 18baxgw yt86xz tleky7 kbwg75 1yss6gp 1obbnh4 1wu1a2w odnrua ut6v72 d3pkkv 1gg785r n2dpeg",
+  "g6t1-there-is":"imwm70 mb3iaq 1oqquk2 103qz3i 1esm1dq",
+  "g6t1-always-never":"1fmrjnl yf6lr3 1311gd2 1coggws j69h6l 1uzroug 1iq1113 p04i7b",
+  "g6t1-i-or-me":"1gm9epq 1qhoieh sovpfu q3i2dt 1lqh3e1 ltefv4 9l52dr 1k01n5z g2235c 1pnkhr6 utxcrq 2t3lk b3bwdc 1c1pv3z 27ax4y c0m7tc 1smj0da 176amnk 13dchr4 12vzgp8 8fwjsi 9mir2m 1jp6bd5 1paryh3 156jxra 1sj52x3 1mo2aqp 1lw5j3t l40qvg 1x9267r 1ybq6zg 1ejw94f",
+  "g6t1-wh-words":"2zybus 14kkbga 1tn4iyt 9cmvr4 1lmah90 u95soe il1vwm 3cwhw1 1p6l259 huvu87 18ureh1 2wobff 59fima ze0b93 1hvumy2",
+  "g6t1-imperatives":"k5g3zn 1e66eht",
+  "g6t2-now-every-day":"1bnf3tm 1rs3gdy bot8zd e8jhka 6nopj9 pmpr0b cft6eh xfxkpm 5w2ylb 1v7nlhz 18hw22l 16di1qu 1p83vc4 ffegvw 182ub2v iauzft 1uv1ae2 cgq18j 1dq0lsq 1g5bwjx xb8oco ozlvbx sh5c65 5a6zdb 1a0rckd bb1kqv wxup5l 15fw9gr 16tu9xm 15zsbcq",
+  "g6t2-question-tags":"fu2nsr 1qk8hri l9uqnv 1gr699z 50q9c2 1slx26q 14cimxi 1un2uyz p4ktna 1ipj7f1 15pvv5q 6hunuf 1l77pj3",
+  "g6t2-my-your":"1hq0lnq kq4o7d 1t0jekg 11zedcn 1p8j72e 1paipvu 1jybo5x n1gddz 8ect6i 16nz5nn 161eh0r atyjdc 1c5ijb1 itjdpn 193vcsk uht93f 15zvgup",
+  "g6t2-how-often":"avm80q 4of4xx 11i0mk 1qbfamq 35r9tk 3he86k 137waf0",
+  "g6t3-have-got":"1nnt0d6 1cawc64 1eu3vor 1mq6xbv zcxs14 149srs0 1mkoxye 2mm5jw 42gm2m 13fqn17 1jxvo3m 12t1osr h4xns4",
+  "g6t3-whose":"dslfjq 1q16zj5 13dzw2k 18klm3m 4pqlvd 1rgayty 19zppsz b1oqgq 10le1wu zmng5l o0rohd 187u2hq 13pq78y r8u1pk 921qsw 17hlibo a7fusm 1pss2n4 dsz9yh ewuj8e",
+  "g6t3-comparative":"ycqazg g4xvt7 1wt78gg 12bmta7 i3d9mb 1l8moki ry6v70 a16l5d 19lgl5z 2fez0t 1wxhw6n 1tk9bfk rqp871 1es2ber 1cgtspc t5vk02 kqoqkl 1ppaouz 10hr95b hpiyxi reqro9 cey3zn",
+  "g6t3-superlative":"19njkbf ok4u0i 733elu 14ek6mv lr6y3m 1ibdyy0 99wulu 11x0qr7 1cbutxi 16mg5ws 120kktf h298bb 1bilkpu 1c2y5rc ip1k8t lf2d2"
+ },
+ words:{
+  T1:{"assembly":"18l8eo0 poj3pc bprk40","pass":"1hmbhf1 18zbehh","fail":"37do0t 1hf9gwu","ceremony":"1nu0t6x","celebrate":"1ra6joq","parade":"1uc3p7g 1toakd1","follow":"14p5t0c 6nbd6o 12946kw","try":"1qo0977","helpful":"1rcv109 55ktg6 1dg45ch","leader":"119hyg2 dkpaau","guide":"celpey","greet":"1ivg4js","pack":"6y96q8","enter":"1redvr1","support":"l7wyol 18sid6t","volunteer":"7b3x06 wdygqn","interview":"16gdts6","speech":"1oqjtgt","national anthem":"tq2ria","manner":"1gy75wz 1vbl4eb","instruction":"q59hcm","permission":"o6b622","term":"1jeaop9","carefully":"10we5z6 1ehd8w7","cheerfully":"1x73izq","regularly":"1uwm51v uius98","soon":"1m5phb6 18apc1b","later":"1nuf6dt","willingly":"1ewc06l","keen":"ohiuyn","successful":"1idboav","festival":"gim0ke","flag":"1d85p8w cjqd6x","headmaster":"c206o1","canteen":"13e58w3"},
+  T2:{"peer":"1iqzb7e","effective":"rkou5w","read aloud":"zjv6xj bpgpmf 1126czn","read silently":"me2lv6","together":"1s02znp guikzk","habit":"12mz8dx","diary":"vtvby2 12ntxj3","method":"1egndvt hxgu3v","pair":"7cw11r","repeat":"zsll87","rest":"1fomfrp","revise":"1fh5dcx","count":"8zfcis 1h7aqvo","share":"tssnaa im1d1k","search":"pgarqf","remember":"1yickuy","practise":"cpwq0u","continue":"1gbj4y3","focus":"102ivb9","easily":"1py8d6q","firstly":"1aqxi8n","in turns":"29a0gh","brush":"1t5b82u","in pairs":"epf2js uz4p8k","each other":"1m2fiyr","regular":"1hmxk68"},
+  T3:{"heart":"l6eruy","ankle":"2blbmt 1fudmb3","knee":"t3nvkw","stomach":"soeg7o","skin":"16oqkx4","purse":"q6ubif","wallet":"gztkxv guuwl6","kit":"10000gm","necklace":"1nfos3y","bracelet":"j702to 1jlb8ch","trainers":"19cynv9","swimsuit":"1xmyyxl","pocket":"196hbm8","jewellery":"1p5bbya","tights":"kfaaah","patient":"1jwj38y 14oe3nd cz0gvk","organised":"12mq3db","social":"vnf6sj","serious":"3pc617","independent":"1lwknx2","focused":"ydkpke","brilliant":"j8ohml","polite":"1281cyq","caring":"1kkhsd7 diwirj","crazy":"1bzr5ex","clever":"ras1lb","tidy":"1hday1r","lazy":"1f3o1pg","rude":"8y0ag9","full of beans":"13g9azq dt2fgg","keep your cool":"3vxwei e3215f","seem":"176f1c9"}
+ }
+};
+const hashOf=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.codePointAt(0),16777619)>>>0;return h.toString(36)};
+const TOPIC=new Map();
+Object.entries(TOPICS.lessons).forEach(([lesson,l])=>l.split(" ").forEach(h=>TOPIC.set(h,{lesson})));
+Object.entries(TOPICS.words).forEach(([id,o])=>Object.entries(o).forEach(([word,l])=>l.split(" ").forEach(h=>TOPIC.set(h,{word,id}))));
+const TIP=3;   // one or two wrong answers can be a slip
+const lessonOf=dir=>{for(const id in GRAMMAR){const x=GRAMMAR[id].find(l=>l[0]===dir);if(x)return{id,dir,name:x[1],about:x[2],video:!x[3]}}};
+// the last answer to every question with a topic: lessons {dir:{right,wrong:[questions]}}, words {theme:{word:{t,ok}}}. Blank answers say nothing.
+function topicsOf(data){
+  const from=Date.now()-14*DAY,lessons={},words={};
+  const word=(id,w,t,ok)=>{const o=words[id]=words[id]||{};if(!o[w]||o[w].t<=t)o[w]={t,ok}};
+  missed(data).all.filter(x=>x.t>=from&&x.ok>=0).forEach(x=>{
+    if(x.mode==="words"){const u=unitOf(x.unit);if(u&&TOPICS.words[u.p.id])word(u.p.id,x.key.replace(/:\w+$/,""),x.t,x.ok);return}
+    const k=x.u&&TOPIC.get(hashOf(x.key));if(!k)return;
+    if(k.word)return word(k.id,k.word,x.t,x.ok);
+    const o=lessons[k.lesson]=lessons[k.lesson]||{right:0,wrong:[]};x.ok?o.right++:o.wrong.push(x)});
+  return{lessons,words};
+}
+// {lesson, words} or null. A lesson: at least TIP questions wrong now, and not fewer than the right ones. Only open themes; the theme of the class first.
+function advice(data){
+  if(!data||myGrade()!=="6")return null;
+  const{lessons,words}=topicsOf(data),open_=POOLS.home.slice(0,openThemes(POOLS.home)).map(p=>p.id),first=(a,b)=>(b.id===user.now)-(a.id===user.now)||b.n-a.n;
+  const L=Object.entries(lessons).map(([dir,o])=>({...lessonOf(dir),wrong:o.wrong,n:o.wrong.length,right:o.right})).filter(x=>x.n>=TIP&&x.n>=x.right&&open_.includes(x.id)).sort(first)[0];
+  const W=Object.entries(words).map(([id,o])=>{const list=Object.keys(o).filter(w=>!o[w].ok);return{id,list:list.slice(0,12),n:list.length}}).filter(x=>x.n>=TIP&&open_.includes(x.id)).sort(first)[0];
+  return L||W?{lesson:L,words:W}:null;
+}
+// the questions of a topic: first the wrong ones, then others of the same theme, 6 in all
+let homeKeys=null;
+function practiceOf(a){
+  if(!homeKeys){const h=decode("f_home"),line=(k,n)=>JSON.parse(new RegExp("^"+k+" "+n+"=(.*?);?$","m").exec(h)[1]),key=(t,d)=>t+":"+(Array.isArray(d)?d[0]+"|"+d[1]:d);homeKeys={};
+    ["T1","T2","T3"].forEach(id=>{const b=id==="T3"?{o:line("let","ORDER"),p:line("let","PICK"),b:line("let","BUG")}:line("const",id+"BANK");homeKeys[id]=[...b.p.map(d=>key("pick",d)),...b.b.map(d=>key("bug",d)),...b.o.map(d=>key("order",d))]})}
+  const count_={};a.wrong.forEach(x=>{count_[x.u.p.id]=(count_[x.u.p.id]||0)+1});
+  const id=Object.keys(count_).sort((x,y)=>count_[y]-count_[x])[0],mine=a.wrong.filter(x=>x.u.p.id===id).map(x=>x.key).slice(0,6);
+  const more=(homeKeys[id]||[]).filter(k=>!mine.includes(k)&&(TOPIC.get(hashOf(k))||{}).lesson===a.dir).sort(()=>Math.random()-.5);
+  return{pool:POOLS.home.find(p=>p.id===id),keys:[...mine,...more].slice(0,6)};
+}
+// the screen of one lesson: watch, then practise
+function study(a){
+  const up=()=>study(a),p=POOLS.home.find(x=>x.id===a.id),file=x=>()=>play("grammar",{...p,src:`grammar/${a.dir}/${x}.html`},null,up),step=(n,en,tr,...b)=>{const d=el("div"),t=two(el("p"),n+". "+en,tr),r=row(...b);d.append(t,r);return d};
+  const box=el("div"),list=el("div"),q=practiceOf(a);box.className="topic study";list.className="topics one";
+  box.append(el("h2",a.name),el("p",a.about),
+    step(1,"See the lesson","Önce derse bak",...(a.video?[el("button","▶ Video",file("video"))]:[]),el("button","Slides",file("slides"))),
+    step(2,`Answer ${q.keys.length} questions`,"Sonra soruları çöz",el("button","✏️ Practise",()=>play("home",q.pool,q.keys,up))));
+  list.append(box);show(el("h1","Study this"),note(p.name),list,backTo(main));
+}
+// at most two buttons [English, Turkish, what it opens]
+const tips=data=>{const a=advice(data);if(!a)return[];
+  return[...(a.lesson?[["🧩 Study: "+a.lesson.name,"Bu konuya çalış",()=>study(a.lesson)]]:[]),
+    ...(a.words?[[`🔤 Study ${a.words.list.length} words`,"Bu kelimelere çalış",()=>play("words",POOLS.words6.find(x=>x.id===a.words.id),{again:a.words.list},main)]]:[])]};
+// the same buttons on the result screen of a game (w = the window of the game)
+const tipRow=w=>{const l=tips(mineData());if(!l.length)return"";
+  const d=w.document.createElement("div");d.className="tips";d.style.cssText="display:flex;flex-wrap:wrap;gap:.6em;justify-content:center;margin:.3em 0";
+  l.forEach(([en,tr,go])=>{const b=w.document.createElement("button"),s=w.document.createElement("small");b.textContent=en;s.textContent=tr;s.lang="tr";s.style.cssText="display:block;font-size:.75em;color:#b23a00";
+    b.style.cssText="background:#fff;font-size:1.15rem;line-height:1.2;padding:.35em .9em";b.append(s);b.onclick=()=>{flush();cur=null;forget("sc_cur");newFrame();$("next").hidden=$("back").hidden=true;go()};d.append(b)});
+  return d};
 const pathKey=()=>{const s=pathState(mineData());return s&&[s.u.p.id,s.finished,s.total,s.end,s.steps.map(x=>[x.en,x.ok,x.n])]};
 const two=(e,en,tr)=>{const s=el("small",tr);s.lang="tr";e.append(en,s);return e};
 let pathSeen=null;   // what was ready the last time, so that a new tick can jump
@@ -18246,6 +18352,7 @@ function pathCard(){
   else if(s.low!==null)box.append(two(el("p"),`Your last test: ${s.low} / 10. You need ${PASS}. `+(ready_?"You practised. Now try again!":"First practise, then try again."),`Son testin: 10 soruda ${s.low} doğru. ${PASS} doğru gerekiyor. `+(ready_?"Çalıştın, şimdi yeniden dene!":"Önce çalış, sonra yeniden dene.")));
   box.append(ol,go);
   if(!s.end&&s.now===0){const b=two(el("button","",()=>s.steps[0].words(main)),"I know these words → Word Test "," · Biliyorum, teste geç");b.className="easy";box.append(b)}
+  if(s.end||s.now>0)tips(mineData()).slice(0,1).forEach(([en,tr,act])=>{const b=two(el("button","",act),en," · "+tr);b.className="easy";box.append(b)});
   if(s.due&&!s.end){const{n,p,act}=s.due,b=two(el("button","",()=>act(main)),`🔁 Review ${n} ${n===1?"word":"words"} today`,` · ${n} kelimeyi bugün tekrar et${p===s.u.p?"":" · "+p.name}`);b.className="easy";box.append(b)}
   pic(box);return[title,box,doors];
 }
@@ -18263,7 +18370,8 @@ function mineShow(data,T,head){
   const P=pathState(data),last=P||!list.length?null:[...list].reverse().map(x=>unitOf(x.unit)).find(Boolean);   // without a clear class there is no path
   const[say,label,act]=P?[T(P.next.en,P.next.tr)+" · "+P.u.p.name,T("▶ Continue","▶ Devam et"),()=>P.next.act(()=>progress())]
     :[T("Learn the words of the theme that you have at school now.","Okulda işlediğiniz temanın kelimeleriyle başla."),"WordCraft",()=>go("words",last)];
-  const todo=el("div"),days=el("ul");todo.className="todo";todo.append(el("p",T("Next: ","Sırada: ")+say),el("button",label,act));days.className="week";
+  const todo=el("div"),days=el("ul");todo.className="todo";todo.append(el("p",T("Next: ","Sırada: ")+say),el("button",label,act));
+  const tip=tips(data),study_=el("div");study_.className="todo";study_.append(el("p",T("From your mistakes: ","Yanlışlarına göre: ")),...tip.map(([en,,go_])=>el("button",en,()=>{deskHide();go_()})));days.className="week";
   for(let i=6;i>=0;i--){const m=mins(parts.filter(x=>trDay(x.t)===today-i)),d=el("li",new Date((today-i)*DAY).toLocaleDateString(T("en-GB","tr-TR"),{weekday:"short",timeZone:"UTC"}));d.append(el("b",m||"–"));if(m)d.className="on";d.setAttribute("aria-label",d.firstChild.data+": "+m+T(" minutes"," dakika"));days.append(d)}
   const groups=new Map();list.filter(w=>w.done).forEach(w=>{const k=where(w)+(w.part?" · "+w.part:"");groups.has(k)?groups.get(k).push(w):groups.set(k,[w])});
   const scores=[...groups].map(([k,l])=>{const r=l.map(w=>w.result);return{t:l[l.length-1].t,cells:[k,r.length,per(r[0]),per(r[r.length-1]),per(Math.max(...r))]}}).sort((a,b)=>b.t-a.t);
@@ -18271,7 +18379,7 @@ function mineShow(data,T,head){
   const more=k=>{box.replaceChildren(...miss.slice(0,k).map(x=>{const d=el("li");d.append(el("p",x.q),el("p",T("Your answer: ","Verilen cevap: ")+(x.given||T("(blank)","(boş)"))),el("p",T("Right answer: ","Doğru cevap: ")+x.good),el("small",where(x)));d.children[1].className="no";d.children[2].className="ok";return d}));
     if(miss.length>k){const d=el("li");d.append(el("button",T(`Show more (${miss.length-k})`,`Devamını göster (${miss.length-k})`),()=>more(k+20)));box.append(d)}};
   more(10);
-  deskShow(head,el("p",data.name+(data.cls?" · "+data.cls:"")),todo,
+  deskShow(head,el("p",data.name+(data.cls?" · "+data.cls:"")),todo,...(tip.length?[study_]:[]),
     el("h3",T("The last 7 days: minutes","Son 7 gün: dakika")),days,
     el("p",week.length?T(`${mins(week)} min, ${n} questions, ${per(pct(right,n))} correct.`,`${mins(week)} dakika, ${n} soru, doğru oranı ${per(pct(right,n))}.`):T("No work in the last 7 days.","Son 7 günde çalışma yok.")),
     el("h3",T("Results","Sonuçlar")),scores.length?grid([T("Work","Çalışma"),T("Tries","Deneme"),T("First","İlk"),T("Latest","Son"),T("Best","En iyi")],scores):el("p",T("Nothing finished yet.","Henüz biten çalışma yok.")),
