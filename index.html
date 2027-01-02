@@ -16757,6 +16757,9 @@ function sky(ground){
 }
 const style=()=>{if(document.getElementById("towercss"))return;const s=mk("style");s.id="towercss";s.textContent=CSS_;document.head.append(s)};
 
+// The points of a theme come from the saved results: 10 for every right answer. A wrong one takes nothing away, because the sentence comes again.
+const RIGHT_=10,total=l=>l.reduce((n,r)=>n+RIGHT_*r,0);
+
 // ---- FIRST SCREEN. o = {s: pathState(), data, floors(id) -> lists of words, name, colour…, go, all, progress, again, fresh}
 function main(o){
   style();
@@ -16775,7 +16778,7 @@ function main(o){
   const h=animal(true),first=tower.firstElementChild;
   // the themes above this one
   const road=mk("ol","tw-road",...[...o.after].reverse().map(p=>mk("li","",p.name.replace(/^.* – /,""))));
-  const head=mk("header","tw-head",mk("h1","",s.passed?`${/^\w+ \d+/.exec(s.u.p.name)[0]} is finished!`:"My tower"),mk("span","",o.name));
+  const head=mk("header","tw-head",mk("h1","",s.passed?`${/^\w+ \d+/.exec(s.u.p.name)[0]} is finished!`:"My tower"),mk("span","",o.name,mk("b","tw-pts",`⭐ ${o.points}`,mk("i",""," points"))));
   const say=s.low!==null&&!s.passed?two(mk("p","tw-say"),`Last test: ${s.low} of 10. You need 7.`,"Son testin. 7 doğru gerekiyor."):s.passed?two(mk("p","tw-say"),o.after.length?"Great! The next theme opens with your class.":"Great! You are at the top.",o.after.length?"Harika! Sonraki tema sınıfınla birlikte açılır.":"Harika! En tepedesin."):"";
   const go=s.passed?two(mk("button","tw-go"),"Add more floors","Kuleni yükselt"):two(mk("button","tw-go"),step===s.steps.findIndex(x=>x.en==="Make sentences")?"Build the next floor":s.next.en,step===s.steps.findIndex(x=>x.en==="Make sentences")?"Sıradaki katı kur":s.next.tr);
   go.type="button";go.onclick=s.passed?o.more:o.go;
@@ -16792,9 +16795,10 @@ function main(o){
 }
 
 // ---- QUESTIONS in Home Practice. done = the floors that stand already, miss = the keys of the sentences that went wrong: they come first
-function play(done,id,miss){
+function play(done,id,miss,pts){
   style();
   const c=colour(id),fix=(q,x)=>{const b=BUG.find(d=>d[0]===q&&d[1]===x);return b&&b[2]},built=done.slice();let goal=0,ui=null,start_=0;
+  const score=ok=>{if(!ok)return;pts+=RIGHT_;if(ui){ui.pts.textContent="⭐ "+pts;move(ui.pts,[{transform:"scale(1.3)"},{transform:"none"}],{duration:300})}};
   const brick=(t,fn)=>{const b=mk("button","tw-brick",t);b.type="button";b.onclick=fn;return b};
   top_=()=>{const bar=el("div","","bar"),t=el("span","");t.id="t";bar.append(el("span",`${S.n+1} of ${S.q.length}`),t);t.hidden=true;return[bar]};
   home=()=>start();
@@ -16814,8 +16818,8 @@ function play(done,id,miss){
   ask=()=>{const it=S.q[S.n];if(!it)return end();if(words(it.key,fix))return draw(it);ui=null;document.body.classList.remove("tw-on");ask1()};
   function frame(){
     document.body.classList.add("tw-on");document.body.querySelector(".tw-sky")?.remove();document.body.prepend(sky(0));
-    ui={count:mk("span","tw-count"),how:mk("div","how order"),hero:animal(false),now:mk("div","tw-now"),stack:mk("div","tw-stack"),panel:mk("div","tw-panel")};
-    ui.card=mk("div","card tw-card",ui.count,ui.how,mk("div","tw-site",ui.hero,ui.now,ui.stack),ui.panel);A.className="";A.replaceChildren(ui.card);
+    ui={pts:mk("span","tw-pts","⭐ "+pts),count:mk("span","tw-count"),how:mk("div","how order"),hero:animal(false),now:mk("div","tw-now"),stack:mk("div","tw-stack"),panel:mk("div","tw-panel")};
+    ui.card=mk("div","card tw-card",ui.pts,ui.count,ui.how,mk("div","tw-site",ui.hero,ui.now,ui.stack),ui.panel);A.className="";A.replaceChildren(ui.card);
   }
   const height=()=>{ui.stack.replaceChildren(...built.slice(-3).reverse().map(w=>floor(w,c)));fit(ui.stack)};
   function draw(it){
@@ -16846,18 +16850,18 @@ function play(done,id,miss){
     ui.panel.replaceChildren(...panel);FX.in(ui.panel,{x:30,y:0,ms:260});
   }
   mark=(ok,answer,hint,say,hl,show)=>{
-    const it=S.q[S.n],w=words(it.key,fix);if(!w||!ui)return mark1(ok,answer,hint,say,hl,show);
-    if(S.wait)return;S.wait=true;
+    const it=S.q[S.n],w=words(it.key,fix);if(!w||!ui){if(!S.wait)score(ok);return mark1(ok,answer,hint,say,hl,show)}
+    if(S.wait)return;S.wait=true;score(ok);
     const guess=!ok&&Date.now()-S.shown<(it.type==="order"?4000:2000),next=mk("button","go","Next ▶"),line=ui.now.firstChild;next.type="button";
     next.onclick=()=>{hush();S.n++;ask()};
     const listen=mk("button","","🔊 Listen");listen.type="button";listen.onclick=()=>speak(say||answer);
     ui.how.remove();
     const made=it.type==="order"&&ok?stop([...line.querySelectorAll("button")].map(b=>b.textContent)):w;   // another correct order stays as the student built it
     if(ok){
-      S.streak++;S.score+=10;tone([523,659,784,1047],"triangle",.18);built.push(made);ui.card.classList.add("good");
+      S.streak++;S.score+=RIGHT_;tone([523,659,784,1047],"triangle",.18);built.push(made);ui.card.classList.add("good");
       const f=floor(made,c);ui.now.replaceChildren(f);fit(ui.now);
       move(f,[{transform:"translateY(-34px)"},{transform:"none",offset:.55},{transform:"translateY(-7px)",offset:.75},{transform:"none"}],{duration:440,easing:"ease-in"});hop(ui.hero,{delay:120});
-      ui.panel.replaceChildren(mk("h1","ok","✅ Great!"),mk("p","tw-hint",S.only?"Mistake repaired.":built.length>=goal?"Your last floor for today!":`${built.length} ${built.length===1?"floor":"floors"}`),listen,next);
+      ui.panel.replaceChildren(mk("h1","ok","✅ Great!"),mk("p","tw-hint",`+${RIGHT_} ⭐ · `+(S.only?"Mistake repaired.":built.length>=goal?"Your last floor for today!":`${built.length} ${built.length===1?"floor":"floors"}`)),...(S.streak>2?[mk("p","tw-hint",`🔥 ${S.streak} in a row!`)]:[]),listen,next);
     }else{
       S.streak=0;S.wrong.push(answer);S.missed.push(it);tone([220,160],"sawtooth",.28);ui.card.classList.add("bad");
       if(!S.only&&!S.q.slice(S.n+1).includes(it))S.q.push(it);   // the floor is still empty: the same sentence comes again at the end
@@ -16868,7 +16872,7 @@ function play(done,id,miss){
     FX.in(ui.panel,{y:14,ms:260});if(!muted)speak(say||answer,650);
   };
   // the last floor: back to the tower on the first screen
-  end=()=>{clearInterval(timer);hush();document.body.classList.remove("tw-on");A.replaceChildren();setTimeout(()=>window.towerDone&&window.towerDone(S.only?0:built.length-start_))};
+  end=()=>{if(!S.only)S.score=pts;clearInterval(timer);hush();document.body.classList.remove("tw-on");A.replaceChildren();setTimeout(()=>window.towerDone&&window.towerDone(S.only?0:built.length-start_))};
   window.stepBack=()=>null;   // every floor is saved at once, so "Back" asks nothing
   addEventListener("resize",()=>{if(!ui||!ui.card.isConnected)return;document.body.querySelector(".tw-sky")?.replaceWith(sky(0));fit(ui.card)});
 }
@@ -16903,6 +16907,7 @@ const CSS_=`
 /* questions */
 body.tw-on{overflow-x:clip;padding:0!important;background:#111c52;min-height:100dvh}body.tw-on main{position:relative;z-index:1;max-width:none}
 body.tw-on .tw-card{background:none;border:0;box-shadow:none;border-radius:0;padding:0;margin:0 auto;height:100dvh;min-height:520px;display:flex;flex-direction:column;align-items:center}
+.tw-pts{display:inline-block;background:#fff;color:#16255c;border:3px solid #16255c;border-radius:999px;padding:2px 10px;font-weight:800;font-size:1.05rem;line-height:1.3;white-space:nowrap}.tw-card .tw-pts{position:absolute;left:10px;top:58px;z-index:2}.tw-head>span{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.tw-head .tw-pts i{font-style:normal;white-space:pre}#menu .tw-head h1{white-space:nowrap}@media(max-height:700px){.tw-head .tw-pts i{display:none}.tw-head>span{flex-direction:row;align-items:center;gap:8px}}.won .tw-head>span{flex-direction:row;align-items:center;gap:10px;margin-top:4px}
 .tw-count{padding:14px 0 0;min-height:44px;color:#fff;font-weight:700;font-size:1.1rem;line-height:1.2}
 body.tw-on .tw-card .bk-b.on{top:10px!important}body.tw-on .tw-card .tr-b.tr-b.tr-b{top:10px!important}
 .tw-card .how.how.how{background:none;border:0;box-shadow:none;color:#fff;text-transform:none;letter-spacing:0;font-size:1.75rem;line-height:1.15;margin:10px 0 0;padding:0 16px}
@@ -16920,11 +16925,11 @@ body.tw-on .tw-card .bk-b.on{top:10px!important}body.tw-on .tw-card .tr-b.tr-b.t
 .tw-panel h1{margin:0;font-size:2rem;line-height:1.1}.tw-hint{margin:0;font-size:1.15rem;font-weight:700;line-height:1.3;text-align:center}.tw-panel .tw-floor{width:min(640px,100%);align-self:center;height:54px;font-size:22px}
 .tw-panel>button:not(.go){margin:0;min-height:46px;font-size:1.15rem}
 body.tw-on #snd{position:fixed;right:10px;bottom:auto;top:54px;z-index:2}
-@media(max-height:700px){#menu .tw-say{margin:2px 0 6px;padding:4px 12px}.tw-slot{padding:2px 12px}.tw-ground{padding:10px 0 4px;gap:10px}.tw-hero{width:54px;height:54px}.tw-stack .tw-floor:nth-child(n+3){display:none}.tw-card .how.how.how{font-size:1.4rem;margin-top:4px}.tw-panel{gap:8px;padding:12px 16px 20px}}
+@media(max-height:700px){.bad .tw-hero{display:none}.bad .tw-line{max-height:112px;overflow:hidden}#menu .tw-say{margin:2px 0 6px;padding:4px 12px}.tw-slot{padding:2px 12px}.tw-ground{padding:10px 0 4px;gap:10px}.tw-hero{width:54px;height:54px}.tw-stack .tw-floor:nth-child(n+3){display:none}.tw-card .how.how.how{font-size:1.4rem;margin-top:4px}.tw-panel{gap:8px;padding:12px 16px 20px}}
 @media(min-width:900px) and (min-height:650px){.tower .tw-floor{height:38px;font-size:19px}.tw-wrap,.tw-head,.tw-road{width:640px}.tw-site{width:760px}.tw-stack .tw-floor{height:54px;font-size:24px}.tw-hero,#menu button.tw-hero{width:92px;height:92px}.tw-wrap{padding-right:0}}
-@media(min-width:1700px) and (min-height:900px){.tower{zoom:1.35;min-height:calc(100dvh/1.35)}.tower .tw-sky{zoom:.7407}.tw-card{zoom:1.35;height:calc(100dvh/1.35)!important}}
+@media(min-width:1700px) and (min-height:900px){.tower{zoom:1.35;min-height:calc(100dvh/1.35)}.tower .tw-sky{zoom:.7407}.tw-card .tw-pts{top:66px}.tw-card{zoom:1.35;height:calc(100dvh/1.35)!important}}
 `;
-return{main,play,words,colour,NEED};
+return{main,play,words,colour,total,NEED};
 })();
 </script>
 <script id="trhelp">
@@ -17747,10 +17752,12 @@ const all=()=>{
 let bugs_=null;
 const bugFix=(q,x)=>{if(!bugs_){const h=decode("f_home"),line=(k,n)=>JSON.parse(new RegExp("^"+k+" "+n+"=(.*?);?$","m").exec(h)[1]);bugs_=[...line("let","BUG"),...POOLS.home.filter(p=>p.id!=="T3").flatMap(p=>line("const",p.id+"BANK").b)]}const b=bugs_.find(d=>d[0]===q&&d[1]===x);return b&&b[2]};
 const floorsOf=(id,data)=>{const have=new Set();return[...data.answers].sort((a,b)=>a[0]-b[0]).flatMap(([,mode,unit,,l])=>{const u=mode==="home"&&unitOf(unit);return u&&u.p.id===id?l.filter(a=>a[2]===1).map(a=>TOWER.words(a[0],bugFix)):[]}).filter(w=>w&&!have.has(w.join(" "))&&have.add(w.join(" ")))};
+// the points of a theme: all the right answers in Home Practice, also those of a round that was left in the middle
+const pointsOf=(id,data)=>TOWER.total(data.rows.filter(r=>{const u=r[2]==="home"&&unitOf(r[3]);return u&&u.p.id===id}).map(r=>+r[6]||0));
 let towerFresh=0;
 function tower(){
   const data=mineData(),s=pathState(data),l=POOLS.home,i=l.indexOf(s.u.p),fresh=towerFresh;towerFresh=0;
-  scrollTo(0,0);show(...TOWER.main({s,name:user.name+" · "+user.cls,floors:id=>floorsOf(id,data),before:l.slice(0,i),after:l.slice(i+1),fresh,go:()=>s.next.act(main),more:()=>play("home",s.u.p,null,main),all,progress:()=>progress(),
+  scrollTo(0,0);show(...TOWER.main({s,name:user.name+" · "+user.cls,floors:id=>floorsOf(id,data),points:pointsOf(s.u.p.id,data),before:l.slice(0,i),after:l.slice(i+1),fresh,go:()=>s.next.act(main),more:()=>play("home",s.u.p,null,main),all,progress:()=>progress(),
     again:()=>{if(!confirm("Start the trial again?\n\nThe tower goes back to the first day."))return;Object.keys(localStorage).filter(k=>/^kule_|^sc_home_seen_3$/.test(k)).forEach(k=>localStorage.removeItem(k));location.reload()}}));
 }
 addEventListener("resize",()=>{if(KULE&&$("menu").querySelector(".tower"))tower()});
@@ -17851,7 +17858,7 @@ function play(mode,pool,keys,up=QUIZ?quizStart:main){   // keys: Home Practice w
   const add=code=>"<script>"+code+"<\/script>";
   const teams=()=>add($("icons").textContent+"watchTeams();"),step=add($("f_back").textContent);
   f.srcdoc=mode==="print"?printDoc():mode==="world"?worldDoc(myGrade()?[myGrade()]:openGrades("home").map(x=>x[0])):mode==="class"?decode("f_class")+teams()+step:decode("f_home")+add($("f_quiz").textContent)+(extra?add(extra()):"")
-    +(mode==="home"&&pool.id[0]==="G"?add(`const UNIT_NAME=${JSON.stringify(pool.name)};`+(pool.id.startsWith("G5")?$("f_test5").textContent+$("f_g5").textContent:$("f_sol").textContent+$("f_lgs").textContent+$("f_home8").textContent)):"")+(mode==="home"?teams():"")+(mode==="box"||mode==="lesson"?"":add($("trhelp").textContent))+(KULE&&mode==="home"&&/^T\d$/.test(pool.id)?add($("tower").textContent+`TOWER.play(${JSON.stringify(floorsOf(pool.id,mineData())).replace(/</g,"\\u003c")},${JSON.stringify(pool.id)},${JSON.stringify((missed(mineData()).by.get(pool.id)||{keys:[]}).keys).replace(/</g,"\\u003c")});`):"")+step;
+    +(mode==="home"&&pool.id[0]==="G"?add(`const UNIT_NAME=${JSON.stringify(pool.name)};`+(pool.id.startsWith("G5")?$("f_test5").textContent+$("f_g5").textContent:$("f_sol").textContent+$("f_lgs").textContent+$("f_home8").textContent)):"")+(mode==="home"?teams():"")+(mode==="box"||mode==="lesson"?"":add($("trhelp").textContent))+(KULE&&mode==="home"&&/^T\d$/.test(pool.id)?add($("tower").textContent+`TOWER.play(${JSON.stringify(floorsOf(pool.id,mineData())).replace(/</g,"\\u003c")},${JSON.stringify(pool.id)},${JSON.stringify((missed(mineData()).by.get(pool.id)||{keys:[]}).keys).replace(/</g,"\\u003c")},${pointsOf(pool.id,mineData())});`):"")+step;
 }
 // PRINT (block f_print): paper tests and word sheets for the teacher. The question blocks run on an empty page here, without the Home page.
 function printDoc(){
