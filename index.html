@@ -141,7 +141,7 @@ button,input{line-height:1.3}
 /* teacher page */
 #desk{min-height:100%;max-width:1200px;margin:auto;padding:16px;background:#fffdf5;color:#16255c;font-weight:600;font-size:1.05rem}
 #desk button{min-width:0;font-size:1rem;padding:5px 16px;box-shadow:0 3px 0 #16255c}
-#desk .mini{justify-content:flex-start}#desk h2{font-size:1.9rem;margin:0;flex:1}#desk h3{font-size:1.4rem;margin:20px 0 6px}#desk p{margin:12px 0}#desk h3+.mini{margin-bottom:12px}#desk h4{font-size:1.25rem;margin:0 0 4px}.classes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:16px 20px}#desk .note{font-size:.95rem}
+#desk small[lang=tr]{display:block;color:#b23a00;font-size:max(.78em,.9rem);font-weight:700;line-height:1.3}#desk h3 small[lang=tr]{font-size:1rem}#desk .mini{justify-content:flex-start}#desk h2{font-size:1.9rem;margin:0;flex:1}#desk h3{font-size:1.4rem;margin:20px 0 6px}#desk p{margin:12px 0}#desk h3+.mini{margin-bottom:12px}#desk h4{font-size:1.25rem;margin:0 0 4px}.classes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:16px 20px}#desk .note{font-size:.95rem}
 #desk select{font:inherit;font-weight:800;color:inherit;border:3px solid #16255c;border-radius:12px;padding:4px 10px;background:#fff}
 .top3{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
 .wide{overflow-x:auto}#desk table{border-collapse:collapse;width:100%;background:#fff}#desk th,#desk td{border:2px solid #c9d3e6;padding:6px 10px;text-align:left;vertical-align:top;overflow-wrap:break-word;max-width:26rem}
@@ -4604,16 +4604,17 @@ function finish(timeUp){
   report({score,answers,mistakes:[`${right} correct, ${wrong} wrong, ${blank} blank, net ${net.toFixed(2)}, time ${clock(used)}`,...mistakes].join(" | ")});
   const box=(c,n,t)=>div("ex-num "+c,el("strong",String(n)),el("span",t)),all=T.items.length,pass=right>=.7*all;   // 7 of 10 finish a theme, as in "My path"
   // one big number for everybody; net and score for those who want them
+  const tr_=t=>{const e=document.createElement("small");e.lang="tr";e.className="ex-tr";e.textContent=t;return e};   // a small Turkish line
   const more=document.createElement("details");more.className="ex-more";more.ontoggle=()=>fit();
   more.append(el("summary","Net and score"),div("ex-nums",box("ok",right,"correct"),box("no",wrong,"wrong"),box("",blank,"blank"),box("net",net.toFixed(2),"net")),
-    el("p",`${right} correct − ${wrong} wrong ÷ 3 = ${net.toFixed(2)}`+(right<wrong/3?" (never below 0)":""),"ex-sum"),el("p",`Score: ${score} / 100`,"ex-sum"));
+    el("p",`${right} correct − ${wrong} wrong ÷ 3 = ${net.toFixed(2)}`+(right<wrong/3?" (never below 0)":""),"ex-sum"),el("p",`Score: ${score} / 100`,"ex-sum"),tr_("Net: doğru sayından yanlış sayının üçte biri çıkınca kalan sayı."));
   result=()=>{
     const next=!MIX&&window.nextStep&&window.nextStep();   // only for a student on "My path": the main page knows the next step
     screen("result",div("card",el("h1",pass?(MIX?"🏆 Well done!":"🏆 Theme finished!"):timeUp?"⏰ Time is up!":right>=.4*all?"👍 Good try!":"💪 Keep practising!"),el("p",PLAYER+" · "+THEME_NAME),
       div("ex-big "+(pass?"ok":""),el("strong",`${right} of ${all}`),el("span","correct answers")),
-      ...(pass||MIX?[]:[el("p",`You need ${Math.ceil(.7*all)} of ${all} to finish the theme.`)]),
+      ...(pass||MIX?[]:[(p=>{p.append(tr_(`Temayı bitirmek için ${all} soruda ${Math.ceil(.7*all)} doğru gerekiyor.`));return p})(el("p",`You need ${Math.ceil(.7*all)} of ${all} to finish the theme.`))]),
       ...(MIX&&right<all?[el("p","Study again: "+[...new Set(T.items.filter(x=>x.pick!==0).map(x=>+x.id[3]))].sort().map(u=>"Unit "+u).join(", "))]:[]),
-      next?btn(next.text,"go",next.go):"",
+      next?(b=>{b.append(tr_(next.tr));return b})(btn(next.text,"go",next.go)):"",
       (!MIX&&window.studyTip&&window.studyTip())||"",   // advice from the mistakes (main page)
       el("p",wrong?"Tap a red number. Read why your answer is wrong.":"Tap a number to see the answer:"),nav(mark_,i=>{at=i;review()}),more,btn("↻ New test",next?"":"go",intro)))};
   result();tone([523,523,784,659,784,1047],"square",.2);
@@ -4664,7 +4665,7 @@ main.ex{max-width:80rem;min-height:100dvh;margin:auto;padding:.9rem 1.2rem 4.4re
 .ex-intro .card,.ex-sure .card,.ex-result .card{max-width:52rem;gap:1.3rem}
 .ex-intro ul{list-style:none;margin:0;padding:0;font-size:1.7rem;font-weight:600}.ex-intro li{margin-bottom:.4rem}
 .ex-big{display:flex;flex-direction:column;align-items:center;line-height:1.1;font-size:1.5rem;font-weight:800}.ex-big strong{font-size:5rem;line-height:1}.ex-big.ok strong{color:#2f7d16}
-.ex-result .card{gap:1rem}.ex-more{width:100%;text-align:center}.ex-more summary{cursor:pointer;display:inline-block;padding:.5rem 1rem;font-size:1.4rem;font-weight:800;text-decoration:underline;text-underline-offset:.2em}.ex-more[open] summary{margin-bottom:.5rem}.ex-more .ex-sum{margin-top:.5rem;font-size:1.4rem}
+.ex-result .card{gap:1rem}.go .ex-tr{color:inherit}.ex-tr{display:block;color:#b23a00;font-size:max(.75em,1.05rem);font-weight:700;line-height:1.3}.ex-more{width:100%;text-align:center}.ex-more summary{cursor:pointer;display:inline-block;padding:.5rem 1rem;font-size:1.4rem;font-weight:800;text-decoration:underline;text-underline-offset:.2em}.ex-more[open] summary{margin-bottom:.5rem}.ex-more .ex-sum{margin-top:.5rem;font-size:1.4rem}
 .ex-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;width:100%}
 .ex-num{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:.5rem;display:flex;flex-direction:column;font-size:1.4rem;font-weight:800;line-height:1.2}
 .ex-num strong{font-size:2.8rem}.ex-num.net{background:#ffd447}
@@ -17436,6 +17437,70 @@ const GRAMMAR={
  G5T7:[["g5t7-can-fly","It can swim, it can’t fly","Can for ability",1],["g5t7-must","You must be quiet","Must and mustn’t",1],["g5t7-where","Where do animals live?","Questions with where",1],["g5t7-biggest","Big, bigger, the biggest","Comparatives and superlatives",1]],
  G5T8:[["g5t8-going-to","We are going to swim","Be going to: plans",1],["g5t8-are-you-going-to","Where are you going to stay?","Be going to: questions",1]]
 };
+// The topic of every lesson in Turkish, under the advice "Study: …". A new lesson needs a line here.
+const LESSON_TR={
+ "g6t1-a-an-the":"Tanımlıklar (bir elma, o elma)",
+ "g6t1-there-is":"Var, yok (bir bayrak var)",
+ "g6t1-always-never":"Sıklık zarfları (her zaman, asla)",
+ "g6t1-i-or-me":"Kişi zamirleri (ben, beni, bana)",
+ "g6t1-wh-words":"Soru kelimeleri (kim, ne, nerede)",
+ "g6t1-imperatives":"Emir cümleleri (aç, koşma)",
+ "g6t2-now-every-day":"Şimdiki ve geniş zaman (okuyor, okur)",
+ "g6t2-question-tags":"Eklenti soruları (hazırsın, değil mi?)",
+ "g6t2-my-your":"İyelik sıfatları (benim, senin, onun)",
+ "g6t2-how-often":"Ne sıklıkla? (haftada iki kez)",
+ "g6t2-word-order":"Cümlede sıra (nasıl, nerede, ne zaman)",
+ "g6t3-have-got":"Sahip olma (kardeşim var)",
+ "g6t3-whose":"Kimin? (Mert’in çantası)",
+ "g6t3-comparative":"Karşılaştırma (daha uzun, daha kibar)",
+ "g6t3-superlative":"En üstünlük (en uzun, en kibar)",
+ "g6t4-plans":"Kesin planlar (yarın gidiyoruz)",
+ "g6t4-timetable":"Tarifeler (tren dokuzda kalkar)",
+ "g6t4-when-while":"Zaman bağlaçları (-ince, -ken)",
+ "g6t4-which":"Hangi, hangisi? (kırmızı olan)",
+ "g6t4-myself":"Dönüşlü zamirler (kendim, kendin)",
+ "g6t5-was-were":"Geçmişte olmak (evdeydim, mutluydu)",
+ "g6t5-why-when":"Neden? Ne zaman? (çünkü, dün)",
+ "g6t5-like-want":"Sevmek, istemek (yüzmeyi, yüzmek)",
+ "g6t5-wasnt-it":"Eklenti soruları (güzeldi, değil mi?)",
+ "g6t5-place":"Yer edatları (içinde, yanında)",
+ "g6t5-time-travel":"Zaman ve ulaşım (altıda, arabayla)",
+ "g6t6-ed":"Geçmiş zaman: düzenli (pişirdik)",
+ "g6t6-did":"Geçmiş zamanda soru (tattın mı?)",
+ "g6t6-didnt-you":"Eklenti soruları (sevdin, değil mi?)",
+ "g6t7-went-saw":"Geçmiş zaman: düzensiz (gitti, gördü)",
+ "g6t7-didnt-we":"Eklenti soruları (gördük, değil mi?)",
+ "g6t7-must":"Zorunluluk (korumalıyız)",
+ "g6t8-going-to":"Gelecek: belirti var (yağacak)",
+ "g6t8-will":"Gelecek: tahmin (ne olacak?)",
+ "g6t8-wont-it":"Eklenti soruları (olacak, değil mi?)",
+ "g5t1-articles":"Tanımlıklar (bir kulüp, o kulüp)",
+ "g5t1-like-ing":"Sevmek (şarkı söylemeyi severim)",
+ "g5t1-line-up":"Emir cümleleri (ayağa kalk, lütfen)",
+ "g5t1-mustnt-cant":"Sınıf kuralları (burada koşamayız)",
+ "g5t2-he-studies":"Geniş zaman (çalışırım, çalışır)",
+ "g5t2-there-is":"Var, yok (kaç sıra var?)",
+ "g5t2-what-time":"Saatler (saat kaçta başlıyor?)",
+ "g5t3-do-you":"Geniş zamanda soru (giyer misin?)",
+ "g5t3-isnt-it":"Eklenti soruları (uzun, değil mi?)",
+ "g5t3-how-often":"Sıklık zarfları (her zaman, asla)",
+ "g5t4-usually-now":"Geniş ve şimdiki zaman (içer, içiyor)",
+ "g5t4-question-tags":"Eklenti soruları (eğlenceli, değil mi?)",
+ "g5t4-mine-hers":"İyelik zamirleri (benimki, onunki)",
+ "g5t5-bigger":"Karşılaştırma (daha büyük)",
+ "g5t5-elas-room":"İyelik eki (Ela’nın odası)",
+ "g5t5-is-there":"Var mı? (yakında park var mı?)",
+ "g5t6-can-i":"İzin ve rica (alabilir miyim?)",
+ "g5t6-has-got":"Sahip olma (makarnamız var)",
+ "g5t6-some-any":"Sayılan, sayılmayan (yumurta, süt)",
+ "g5t6-how-much":"Ne kadar? Kaç tane? (su, elma)",
+ "g5t7-can-fly":"Yetenek (yüzebilir, uçamaz)",
+ "g5t7-must":"Kurallar (sessiz olmalısın)",
+ "g5t7-where":"Nerede? (nerede yaşar?)",
+ "g5t7-biggest":"Karşılaştırma (daha büyük, en büyük)",
+ "g5t8-going-to":"Gelecek planlar (yüzeceğiz)",
+ "g5t8-are-you-going-to":"Planları sorma (nerede kalacaksın?)",
+};
 POOLS.grammar5=POOLS.home5.map(p=>({...p,soon:!GRAMMAR[p.id]}));POOLS.grammar=POOLS.home.map(p=>({...p,soon:!GRAMMAR[p.id]}));POOLS.grammar8=[];
 const GRADES=[["5","5️⃣ Grade 5"],["6","6️⃣ Grade 6"],["8","8️⃣ Grade 8"]];
 const poolKey=(mode,g)=>mode==="words"?"words"+g:g==="6"?mode:mode+g;   // Grade 6 of Home Practice and Practice Test: "home" and "test"
@@ -17619,7 +17684,7 @@ function play(mode,pool,keys,up=QUIZ?quizStart:main){   // keys: Home Practice w
     // the big button on the result of a test: the next theme, or the next step of this one
     if(mode==="test"&&onPath())w.studyTip=()=>tipRow(w);
     if(mode==="test"&&onPath())w.nextStep=()=>{const s=pathState(mineData()),on=s&&!s.end&&s.next;
-      return{text:!on?"My path ▶":s.u.p.id===pool.id?s.next.en+" ▶":"Next: "+s.u.p.name+" ▶",go:()=>{flush();newFrame();$("back").hidden=true;on?s.next.act(main):main()}}};
+      return{text:!on?"My path ▶":s.u.p.id===pool.id?s.next.en+" ▶":"Next: "+s.u.p.name+" ▶",tr:!on?"Çalışma yoluna dön":s.u.p.id===pool.id?s.next.tr:"Sıradaki tema",go:()=>{flush();newFrame();$("back").hidden=true;on?s.next.act(main):main()}}};
     d.addEventListener("click",()=>setTimeout(()=>{if(w.liveGame&&w.liveGame())$("next").hidden=true},50));   // a new game started on the result screen
     w.onBack=back;w.onDepth=n=>{if(w===$("game").contentWindow&&!$("back").hidden)steps(base+n)};
     if(w.testDone)w.onTest(w.testDone);
@@ -18132,6 +18197,8 @@ function quizStart(){
 // ---- MY PROGRESS: what the student did, what to do next and the mistakes, with the student's own code. Parents open it with …/?progress (link on the page for parents).
 // Needs the Google script with "mine". The page can be read in Turkish too, because parents use it.
 let mineTr=load1("sc_mine_tr")===true;
+// English with a small Turkish line for the student; only Turkish when the page is switched to Turkish (parents)
+const both=(tag,en,tr)=>mineTr?el(tag,tr):two(el(tag),en,tr);
 async function progress(parent,first){   // first: the results that came together with the code
   asked++;
   if(parent)mineTr=true;
@@ -18148,17 +18215,17 @@ async function progress(parent,first){   // first: the results that came togethe
   const me=++asked,T=(en,tr)=>mineTr?tr:en,head=()=>top3(T("My progress","Çalışma sonuçları"),el("button",mineTr?"English":"Türkçe",()=>{mineTr=!mineTr;write("sc_mine_tr",mineTr);draw()}),el("button",T("← Back","← Geri"),deskClose));
   let data=first||null,state="wait",draw=()=>{
     $("desk").lang=mineTr?"tr":"en";
-    if(!data)return deskShow(head(),el("p",state==="wait"?T("Loading… Sometimes it takes half a minute.","Yükleniyor… Bazen yarım dakika sürer."):state==="old"?T("This page is not ready yet. Your teacher will open it soon.","Bu sayfa henüz hazır değil. Öğretmen yakında açacak."):T("No connection.","Bağlantı yok.")),...(state==="off"?[el("button",T("↻ Try again","↻ Yeniden dene"),()=>progress())]:[]));
+    if(!data)return deskShow(head(),both("p",...(state==="wait"?["Loading… Sometimes it takes half a minute.","Yükleniyor… Bazen yarım dakika sürer."]:state==="old"?["This page is not ready yet. Your teacher will open it soon.","Bu sayfa henüz hazır değil. Öğretmen yakında açacak."]:["No connection.","Bağlantı yok."])),...(state==="off"?[el("button",T("↻ Try again","↻ Yeniden dene"),()=>progress())]:[]));
     mineShow(data,T,head());
   };
   // the results of the last visit are on the screen at once; the new ones replace them
   const keep=r=>{mineKeep(r);data=mineData()};
   if(!data)data=mineData();
   draw();if(first&&!read("sc_log").length)return keep(first);
-  const wait=data&&el("p",T("Looking for new results…","Yeni sonuçlara bakılıyor…"));if(wait){wait.setAttribute("role","status");$("desk").children[0].after(wait)}
+  const wait=data&&both("p","Looking for new results…","Yeni sonuçlara bakılıyor…");if(wait){wait.setAttribute("role","status");$("desk").children[0].after(wait)}
   await sendLog();   // the last game first
   const r=await api({a:"mine",code:user.code}).catch(()=>({error:"off"}));if(me!==asked||$("desk").hidden)return;
-  if(!r.ok&&data){if(wait)wait.textContent=T("No connection. These are the old results.","Bağlantı yok. Bunlar eski sonuçlar.");return}
+  if(!r.ok&&data){if(wait)wait.replaceChildren(...both("p","No connection. These are the old results.","Bağlantı yok. Bunlar eski sonuçlar.").childNodes);return}
   if(r.ok)keep(r);else state=r.error==="action"?"old":"off";
   draw();
 }
@@ -18279,7 +18346,7 @@ const TOPIC=new Map();
 Object.entries(TOPICS.lessons).forEach(([lesson,l])=>l.split(" ").forEach(h=>TOPIC.set(h,{lesson})));
 Object.entries(TOPICS.words).forEach(([id,o])=>Object.entries(o).forEach(([word,l])=>l.split(" ").forEach(h=>TOPIC.set(h,{word,id}))));
 const TIP=3;   // one or two wrong answers can be a slip
-const lessonOf=dir=>{for(const id in GRAMMAR){const x=GRAMMAR[id].find(l=>l[0]===dir);if(x)return{id,dir,name:x[1],about:x[2],video:!x[3]}}};
+const lessonOf=dir=>{for(const id in GRAMMAR){const x=GRAMMAR[id].find(l=>l[0]===dir);if(x)return{id,dir,name:x[1],tr:LESSON_TR[dir]||"Bu konuya çalış",about:x[2],video:!x[3]}}};
 // the last answer to every question with a topic: lessons {dir:{right,wrong:[questions]}}, words {theme:{word:{t,ok}}}. Blank answers say nothing.
 function topicsOf(data){
   const from=Date.now()-14*DAY,lessons={},words={};
@@ -18313,14 +18380,14 @@ function practiceOf(a){
 function study(a){
   const up=()=>study(a),p=POOLS.home.find(x=>x.id===a.id),file=x=>()=>play("grammar",{...p,src:`grammar/${a.dir}/${x}.html`},null,up),step=(n,en,tr,...b)=>{const d=el("div"),t=two(el("p"),n+". "+en,tr),r=row(...b);d.append(t,r);return d};
   const box=el("div"),list=el("div"),q=practiceOf(a);box.className="topic study";list.className="topics one";
-  box.append(el("h2",a.name),el("p",a.about),
+  box.append(el("h2",a.name),two(el("p"),a.about,a.tr),
     step(1,"See the lesson","Önce derse bak",...(a.video?[el("button","▶ Video",file("video"))]:[]),el("button","Slides",file("slides"))),
     step(2,`Answer ${q.keys.length} questions`,"Sonra soruları çöz",el("button","✏️ Practise",()=>play("home",q.pool,q.keys,up))));
   list.append(box);show(el("h1","Study this"),note(p.name),list,backTo(main));
 }
 // at most two buttons [English, Turkish, what it opens]
 const tips=data=>{const a=advice(data);if(!a)return[];
-  return[...(a.lesson?[["🧩 Study: "+a.lesson.name,"Bu konuya çalış",()=>study(a.lesson)]]:[]),
+  return[...(a.lesson?[["🧩 Study: "+a.lesson.name,a.lesson.tr,()=>study(a.lesson)]]:[]),
     ...(a.words?[[`🔤 Study ${a.words.list.length} words`,"Bu kelimelere çalış",()=>play("words",POOLS.words6.find(x=>x.id===a.words.id),{again:a.words.list},main)]]:[])]};
 // the same buttons on the result screen of a game (w = the window of the game)
 const tipRow=w=>{const l=tips(mineData());if(!l.length)return"";
@@ -18363,15 +18430,15 @@ $("next").textContent="My path ▶";$("next").onclick=()=>main();
 const unitOf=name=>{for(const[g]of GRADES){const p=unitsOf(g).find(x=>(x.sheet||x.name)===name);if(p)return{g,p}}return null};
 const unitById=id=>{const g=/^G(\d)/.exec(id),n=g?g[1]:"6",p=unitsOf(n).find(x=>x.id===id);return p?{g:n,p}:null};
 function mineShow(data,T,head){
-  const{parts,list}=works(data),today=trDay(Date.now()),mins=l=>{const s=sum(l,"secs");return s?Math.max(1,Math.round(s/60)):0},short=u=>u.replace(/^Grade \d – /,""),per=x=>{x=show100(x);return mineTr?x.replace(/(\d+)%/,"%$1"):x};
+  const{parts,list}=works(data),today=trDay(Date.now()),mins=l=>{const s=sum(l,"secs");return s?Math.max(1,Math.round(s/60)):0},short=u=>u.replace(/^Grade \d – /,""),trPer=x=>String(x).replace(/(\d+)%/,"%$1"),per=x=>{x=show100(x);return mineTr?trPer(x):x};
   const where=x=>(MODE[x.mode]||x.mode)+" · "+short(x.unit),week=parts.filter(x=>trDay(x.t)>today-7),right=sum(week,"right"),n=right+sum(week,"wrong");
-  const{miss,by}=missed(data);
+  const{miss,by}=missed(data),other=miss.filter(x=>!x.u).length;   // mistakes of a quiz, WordCraft and Rule the World have no button, only a place in the list
   const again=[...by.values()].sort((a,b)=>b.keys.length-a.keys.length),go=(mode,u,keys)=>{deskHide();u?play(mode,POOLS[poolKey(mode,u.g)].find(x=>x.id===u.p.id),keys,()=>progress()):grades(mode)};
   const P=pathState(data),last=P||!list.length?null:[...list].reverse().map(x=>unitOf(x.unit)).find(Boolean);   // without a clear class there is no path
-  const[say,label,act]=P?[T(P.next.en,P.next.tr)+" · "+P.u.p.name,T("▶ Continue","▶ Devam et"),()=>P.next.act(()=>progress())]
-    :[T("Learn the words of the theme that you have at school now.","Okulda işlediğiniz temanın kelimeleriyle başla."),"WordCraft",()=>go("words",last)];
-  const todo=el("div"),days=el("ul");todo.className="todo";todo.append(el("p",T("Next: ","Sırada: ")+say),el("button",label,act));
-  const tip=tips(data),study_=el("div");study_.className="todo";study_.append(el("p",T("From your mistakes: ","Yanlışlarına göre: ")),...tip.map(([en,,go_])=>el("button",en,()=>{deskHide();go_()})));days.className="week";
+  const[say,say_,label,act]=P?[P.next.en+" · "+P.u.p.name,P.next.tr+(mineTr?" · "+P.u.p.name:""),T("▶ Continue","▶ Devam et"),()=>P.next.act(()=>progress())]
+    :["Learn the words of the theme that you have at school now.","Okulda işlediğiniz temanın kelimeleriyle başla.","WordCraft",()=>go("words",last)];
+  const todo=el("div"),days=el("ul");todo.className="todo";todo.append(list.length?both("p","Next: "+say,"Sırada: "+say_):both("p","No work yet. Start here: "+say,"Henüz çalışma yok. Buradan başla: "+say_),el("button",label,act));
+  const tip=tips(data),study_=el("div");study_.className="todo";study_.append(both("p","From your mistakes:",mineTr?"Yanlışlara göre öneri:":"Yanlışlarına göre sana önerimiz:"),...tip.map(([en,tr,go_])=>{const b=both("button",en,tr);b.onclick=()=>{deskHide();go_()};return b}));days.className="week";
   for(let i=6;i>=0;i--){const m=mins(parts.filter(x=>trDay(x.t)===today-i)),d=el("li",new Date((today-i)*DAY).toLocaleDateString(T("en-GB","tr-TR"),{weekday:"short",timeZone:"UTC"}));d.append(el("b",m||"–"));if(m)d.className="on";d.setAttribute("aria-label",d.firstChild.data+": "+m+T(" minutes"," dakika"));days.append(d)}
   const groups=new Map();list.filter(w=>w.done).forEach(w=>{const k=where(w)+(w.part?" · "+w.part:"");groups.has(k)?groups.get(k).push(w):groups.set(k,[w])});
   const scores=[...groups].map(([k,l])=>{const r=l.map(w=>w.result);return{t:l[l.length-1].t,cells:[k,r.length,per(r[0]),per(r[r.length-1]),per(Math.max(...r))]}}).sort((a,b)=>b.t-a.t);
@@ -18380,12 +18447,13 @@ function mineShow(data,T,head){
     if(miss.length>k){const d=el("li");d.append(el("button",T(`Show more (${miss.length-k})`,`Devamını göster (${miss.length-k})`),()=>more(k+20)));box.append(d)}};
   more(10);
   deskShow(head,el("p",data.name+(data.cls?" · "+data.cls:"")),todo,...(tip.length?[study_]:[]),
-    el("h3",T("The last 7 days: minutes","Son 7 gün: dakika")),days,
-    el("p",week.length?T(`${mins(week)} min, ${n} questions, ${per(pct(right,n))} correct.`,`${mins(week)} dakika, ${n} soru, doğru oranı ${per(pct(right,n))}.`):T("No work in the last 7 days.","Son 7 günde çalışma yok.")),
-    el("h3",T("Results","Sonuçlar")),scores.length?grid([T("Work","Çalışma"),T("Tries","Deneme"),T("First","İlk"),T("Latest","Son"),T("Best","En iyi")],scores):el("p",T("Nothing finished yet.","Henüz biten çalışma yok.")),
-    el("h3",T("Mistakes to practise: ","Yeniden çalışılacak yanlışlar: ")+miss.length),
-    ...(miss.length?[...(again.length?[mini(...again.slice(0,6).map(e=>el("button",`🔁 ${e.p.name} (${e.keys.length})`,()=>go("home",e,e.keys))))]:[]),el("p",T("When you answer a question correctly, it leaves this list.","Bir soru doğru cevaplanınca bu listeden çıkar.")),box]:[el("p",T("No mistakes now.","Şu anda yanlış yok."))]),
-    note(T("Only you and your teacher can see this page. Keep your code secret.","Bu sayfayı yalnızca kodu bilen kişi ve öğretmen görür. Kodu başkasına vermeyin.")));
+    both("h3","The last 7 days: minutes",mineTr?"Son 7 gün: dakika":"Son 7 günde kaç dakika çalıştın"),days,
+    both("p",...(week.length?[`${mins(week)} min, ${n} questions, ${show100(pct(right,n))} correct.`,`${mins(week)} dakika, ${n} soru, doğru oranı ${trPer(show100(pct(right,n)))}.`]:["No work in the last 7 days.","Son 7 günde çalışma yok."])),
+    both("h3","Results",mineTr||!scores.length?"Sonuçlar":"Her çalışmanın ilk, son ve en iyi sonucu"),scores.length?grid([T("Work","Çalışma"),T("Tries","Deneme"),T("First","İlk"),T("Latest","Son"),T("Best","En iyi")],scores):both("p","Nothing finished yet.","Henüz biten çalışma yok."),
+    both("h3","Mistakes to practise: "+miss.length,"Yeniden çalışılacak yanlışlar: "+miss.length),
+    ...(miss.length?[...(again.length?[mini(...again.map(e=>el("button",`🔁 ${e.p.name} (${e.keys.length})`,()=>go("home",e,e.keys))))]:[]),...(other?[both("p",again.length?`${other} more from other parts (your teacher’s quiz, WordCraft …): see the list below.`:"These are from your teacher’s quiz, WordCraft or Rule the World.",again.length?`${other} yanlış da başka bölümlerden (öğretmenin quizi, WordCraft …): aşağıdaki listede.`:"Bunlar öğretmenin quizinden, WordCraft’tan ya da Rule the World’den.")]:[]),
+      both("p","When you answer a question correctly, it leaves this list.","Bir soru doğru cevaplanınca bu listeden çıkar."),box]:[both("p","No mistakes now.","Şu anda yanlış yok.")]),
+    (d=>{d.className="note";return d})(both("p","Only you and your teacher can see this page. Keep your code secret.","Bu sayfayı yalnızca kodu bilen kişi ve öğretmen görür. "+(mineTr?"Kodu başkasına vermeyin.":"Kodunu kimseye verme."))));
 }
 QUIZ?quizStart():new URLSearchParams(location.search).has("progress")&&!TRIAL?progress(true):main();
 </script></body></html>
