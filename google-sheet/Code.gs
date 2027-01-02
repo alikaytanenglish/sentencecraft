@@ -284,7 +284,7 @@ function path_(tid) {
 }
 function setPath_(t, r) {
   const cls = clean_(r.cls), unit = clean_(r.unit), tid = t.id || "-";
-  if (!/^((G5)?T[1-8]|G8U[1-9])?$/.test(unit) || !cls || !mine_(t).some(s => s.cls === cls)) return { error: "data" };
+  if (!/^((G5)?T[1-8]|G8U[1-9]|G4U([1-9]|10))?$/.test(unit) || !cls || !mine_(t).some(s => s.cls === cls)) return { error: "data" };
   locked_(() => {
     const book = SpreadsheetApp.getActiveSpreadsheet();
     let s = book.getSheetByName(PATH);

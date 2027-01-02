@@ -9,6 +9,10 @@ Sorular İngilizcedir. Öğrenci isterse karttaki "Türkçe" düğmesi yönergey
 Ana menüdeki kutuların İngilizce ve Türkçe açıklamaları `index.html` içindeki `WHAT` listesindedir. Menüye yeni bir bölüm eklenince oraya da bir satır yazın.
 `veli/` klasörü veliler için tamamen Türkçe bilgi sayfasıdır: https://enbika.com/veli/
 
+## 4. sınıf
+4. sınıfta yalnızca WordCraft vardır: 10 ünite, her ünitede 30 kelime (`index.html` içinde `GRADE 4 UNITS`, sesler `voice-words-g4u1.dat` … `voice-words-g4u10.dat`). Kitap gelecek yıl değişecek.
+4. sınıf için "Class theme" seçmek isteyen öğretmenin tablosunda yeni `google-sheet/Code.gs` bulunmalıdır. Gerisi eski betikle de çalışır.
+
 ## Öğrenci girişi ve kayıt
 Öğrenciler kendi koduyla girer. Liste, kodlar ve sonuçlar öğretmenin Google tablosunda durur; bu depoya öğrenci bilgisi konmaz.
 Tablonun betiği: `google-sheet/Code.gs`. Betik değişince: Apps Script > Dağıt > Dağıtımları yönet > Düzenle > Yeni sürüm (adres aynı kalır).
